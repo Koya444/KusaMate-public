@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict'),g=require('./gear'),m=require('./model')
+const s=g.init({...m.fresh(),total:10})
+const act=(type,id='straw',lv=s.levels[id]||0)=>g.change(s,{type,id,lv,hero:s.hero})
+assert(!act('buy'))
+s.grass=10000
+assert(act('buy'))
+assert.equal(s.grass,9920)
+assert(!act('buy'))
+assert(!act('up','straw',0))
+assert(m.play(s))
+assert.equal(s.pending.bonus,1)
+for(let i=1;i<5;i++)assert(act('up'))
+assert(!act('up'))
+assert.equal(s.grass,9320)
+for(let h=1;h<3;h++){
+ s.hero=h
+ assert.equal(g.bonus(s,[0,1,2]),0)
+ assert(act('wear'))
+ assert.equal(g.bonus(s,[0,1,2]),5)
+}
+assert(act('off'))
+assert.equal(s.outfits[1][0],'straw')
+assert(act('buy','crown')&&act('buy','sickle')&&act('buy','bow'))
+assert.equal(g.bonus(s,[0,1,2]),5)
+assert.equal(g.bonus(s,[0,0,0]),11)
+assert.equal(g.bonus(s,[4,4,4]),9)
+const restored=g.init(JSON.parse(JSON.stringify(s)))
+assert.deepEqual(restored,s)
+const value=s.grass+s.pending.value
+assert(m.finish(restored))
+assert.equal(restored.grass,value)
+assert(!m.finish(restored))
+console.log('OK')

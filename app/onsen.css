@@ -1,0 +1,24 @@
+#onsen{position:absolute;inset:5px 4px 7px;z-index:40;border-radius:20px;overflow:hidden;background:#1b2458;box-shadow:inset 0 0 0 3px #53362a;animation:onsenIn .45s ease-out}
+#onsen[hidden]{display:none}
+#onsen .hill,#onsen .pool,#onsen .rocks{position:absolute;left:0;width:100%}
+#onsen .hill{top:0;height:100%}
+#onsen .pool{bottom:0;height:56px;opacity:.9}
+#onsen .rocks{bottom:-6px;height:24px}
+#onsen .bathers{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:4px}
+#onsen .bather{position:relative;width:118px;height:118px;animation:onsenBob 2.2s ease-in-out infinite}
+#onsen .b1{animation-delay:-.7s}#onsen .b2{animation-delay:-1.4s}
+#onsen .bather img{width:100%;height:100%}
+#onsen .towel{position:absolute;left:50%;top:9%;width:36px;margin-left:-18px}
+#onsen .b0 .towel{top:7%}#onsen .b2 .towel{margin-left:-27px;top:13%}
+#onsen .steam i{position:absolute;bottom:34px;width:26px;height:26px;border-radius:50%;background:#fff;filter:blur(8px);opacity:0;animation:onsenSteam 4.4s linear infinite}
+#onsen .tripNo{position:absolute;left:12px;top:9px;padding:2px 11px;border-radius:12px;background:#9c3a2ce6;color:#fff3d0;font-size:12px}
+#onsen .story{position:absolute;left:50%;bottom:11px;translate:-50% 0;max-width:94%;padding:4px 16px;border-radius:14px;background:#2a1b2ee0;color:#fff7dc;font-size:15px;white-space:nowrap}
+.stacked #onsen .bathers{bottom:58px}
+.stacked #onsen .bather{width:98px;height:98px;margin:0 -12px}
+.stacked #onsen .pool{height:116px}
+.stacked #onsen .story{white-space:normal;width:90%;text-align:center;bottom:22px;font-size:13px;padding:4px 8px;text-wrap:balance;word-break:auto-phrase}
+#rival[data-tier='3']{width:106px;height:106px;filter:hue-rotate(150deg) saturate(.85) drop-shadow(0 0 5px #7fe6ff)}
+#rival[data-tier='4']{width:112px;height:112px;filter:hue-rotate(62deg) saturate(1.25) brightness(1.08) drop-shadow(0 0 7px #ffe36b)}
+@keyframes onsenIn{from{opacity:0;scale:.94}}
+@keyframes onsenBob{50%{translate:0 4px}}
+@keyframes onsenSteam{0%{opacity:0;transform:none}25%{opacity:.5}100%{opacity:0;transform:translate(14px,-110px) scale(2.1)}}

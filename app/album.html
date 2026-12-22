@@ -1,0 +1,31 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>草物語 ｜ シール帳</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="stickers.css">
+<style>
+@font-face{font-family:Zen;src:url(ZenMaruGothic-Bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box;user-select:none}
+body{margin:0;background:#fff4e2;color:#5a3827;font:700 13px Zen,Meiryo,sans-serif}
+header{height:50px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;background:#9c4a4a;color:#fff6d6;font-size:18px}
+#tally{font-size:13px;background:#6d2f36;border-radius:16px;padding:4px 13px}
+main{padding:10px 18px}
+#life{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+#life div{background:#fffdf5;border:2px solid #ecd4ae;border-radius:11px;text-align:center;padding:3px 0;font-size:14px;white-space:nowrap}
+#life small{display:block;font-size:11px;color:#94694b}
+nav{display:flex;gap:4px}
+button{font:inherit;color:inherit;border:none;cursor:pointer}
+nav button{flex:1;padding:6px 0;border-radius:11px 11px 0 0;background:#ecd9bd;font-size:12px}
+nav button[aria-pressed=true]{background:#fffdf5}
+nav button:disabled{opacity:.5;cursor:default}
+#page{background:#fffdf5;border-radius:0 0 16px 16px;padding:9px 12px 10px;box-shadow:0 2px 6px #6b3a2a22}
+#pageName{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 12px}
+#grid button{background:none;padding:0}
+#grid button>small{display:block;font-size:11px;line-height:15px;white-space:nowrap;overflow:hidden}
+#grid button[aria-pressed=true] .sticker{outline:3px solid #e07a4a}
+.hole{width:100%;aspect-ratio:1;border-radius:26%;border:2px dashed #dcc4a0;display:grid;place-items:center;color:#d3b994;font-size:22px}
+#detail{margin-top:8px;border-top:2px dotted #ecd4ae;padding-top:7px;height:48px;font-size:13px;line-height:20px}
+</style>
+<header>シール帳 <span id="tally"></span></header>
+<main><div id="life"></div><nav id="tabs"></nav>
+<div id="page"><div id="pageName"><span id="where"></span><span id="count"></span></div><div id="grid"></div><div id="detail"></div></div></main>
+<script src="panel.js"></script><script src="gear.js"></script><script src="stickers.js"></script><script src="debt.js"></script><script src="foes.js"></script><script src="sticker-art.js"></script><script src="album.js"></script></html>

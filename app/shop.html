@@ -1,0 +1,64 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>草物語 ｜ 装備のお店</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'unsafe-inline'">
+<style>
+@font-face{font-family:Zen;src:url(ZenMaruGothic-Bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box;user-select:none}
+body{margin:0;background:#fff9eb;color:#214939;font:700 14px Zen,Meiryo,sans-serif}
+header,nav,section,footer,article{display:flex;align-items:center;gap:8px}
+header{height:55px;background:#17493e;color:#fff6d6;padding:0 20px;justify-content:space-between;font-size:18px}
+#money{border-radius:20px;background:#0c372f;color:#ffdf90;padding:5px 14px;font-size:16px}
+main{padding:12px 18px}
+button{cursor:pointer;border:none;color:inherit;background:#efe9d7;border-radius:12px;font:inherit;flex:1;padding:7px 2px}
+button:hover:not(:disabled){filter:brightness(1.055);transform:translateY(-1px)}
+button[aria-pressed=true]{background:#296b52;color:white}
+button:disabled{cursor:default;background:#ddd9ca;color:#746f61}
+#heroes img{width:31px;vertical-align:middle;margin:-3px 6px -3px 0}
+section{height:178px;margin:10px 0;background:radial-gradient(ellipse 70% 46% at 24% 115%,#aaca68 99%,transparent),radial-gradient(ellipse 80% 46% at 78% 106%,#bcd986 99%,transparent),radial-gradient(circle at 12% 25%,#fff9cf 18px,transparent 19px),linear-gradient(#a8e5dd,#fff9d4);border-radius:18px;position:relative;justify-content:space-around}
+#doll{width:164px;height:164px;position:relative;filter:drop-shadow(0 4px 2px #25412733)}
+#doll img{width:100%}
+aside{width:173px}
+#badge{display:inline-block;background:#17493e;color:white;padding:3px 12px;border-radius:14px;font-size:12px}
+#list button{display:flex;width:100%;background:#fffef4e8;margin-top:4px;padding:4px 8px;align-items:center;gap:7px;font-size:13px}
+#list span{width:30px;height:28px}
+#cards{margin:9px 0 12px}
+#cards button{background:#fffef8;border:2px solid #e5dcc1;padding:7px 0;font-size:13px}
+#cards button[aria-pressed=true]{background:#fff1c8;border-color:#cb882e;color:#65420d}
+#cards span{display:block;height:55px;width:82px;margin:auto}
+small{display:block;color:#92601c;font-size:12px;margin-top:3px}
+article{justify-content:space-between;font-size:17px}
+#level{font-size:14px;color:#9a631a}
+#effect{margin:5px 0 10px;font-size:14px}
+footer button{height:44px;background:#21654c;color:white}
+footer button:last-child:enabled{background:#ffcb60;color:#583508;box-shadow:0 3px #cf8e2d}
+#msg{text-align:center;color:#62654e;margin:12px 0 0;font-size:13px}
+[hidden]{display:none!important}
+#slots button:last-child{color:#89542a;background:#ffdf91}
+#slots button:last-child[aria-pressed=true]{background:#694473;color:white}
+#cabinet{margin-top:8px}
+#stones{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:7px 0}
+#stones button{font-size:12px;border:2px solid #e8dbb8;background:#fffef7;color:#224537}
+#stones button[aria-pressed=true]{border-color:#89549e;background:#f3e5f5}
+#stones button span{display:block;height:33px}
+#stones small{font-size:11px;margin-top:0}
+#stones .unknown svg{filter:grayscale(1);opacity:.28}
+#stones .quality4{box-shadow:inset 0 0 14px #ffca55}
+#stoneInfo{font-size:13px;height:45px}
+#cabinet article{font-size:13px}
+#gemActions{margin-top:4px}
+#gemActions button{height:38px}
+#stoneHelp{font-size:12px;margin:7px 0;color:#6c614e}
+#badge{cursor:pointer}
+</style>
+<header>装備のお店 <span id="money"></span></header>
+<main>
+<nav id="heroes"></nav>
+<section><div id="doll"></div><aside><div id="badge"></div><div id="list"></div></aside></section>
+<nav id="slots"></nav><div id="cabinet" hidden>
+<article><span id="lastGem"></span><span id="dust"></span></article>
+<div id="stones"></div><div id="stoneInfo"></div><footer id="gemActions"></footer>
+<div id="stoneHelp">３匹で共有 ・ 重複は結晶に自動変換</div></div>
+<div id="regular"><nav id="cards"></nav>
+<article><span id="title"></span><span id="level"></span></article>
+<div id="effect"></div>
+<div id="stats" style="font-size:13px;margin:0 0 9px;color:#965023"></div><footer></footer><div id="msg" role="status"></div>
+</div></main><script src="panel.js"></script><script src="gear.js"></script><script src="wear.js"></script><script src="shop.js"></script></html>

@@ -1,0 +1,74 @@
+#buddy{left:4px;top:5px;width:236px;height:164px;display:block;isolation:isolate;border:2px solid #53362a;border-radius:22px;overflow:hidden;box-shadow:0 2px #53362a;background:#ffeece;--ridge:#88bdae;--hill:#6ea47b;--wood:#388265;--meadow:#bada65;--road:#f2d393;--verge:#86bd4a;--grass:#418747;--top:#65c5ec;--mist:#ffefaf}
+#buddy[data-sky="1"]{--top:#995d9a;--mist:#ffbc7a;--ridge:#cb7777;--hill:#aa575f;--wood:#703e5e;--meadow:#dc9558;--road:#ffc888;--verge:#b27346;--grass:#743946}
+#buddy[data-sky="2"]{--top:#101440;--mist:#666ec4;--ridge:#504e9b;--hill:#393875;--wood:#192656;--meadow:#38788b;--road:#738db3;--verge:#245070;--grass:#152f5c}
+#buddy[data-sky=gold],#buddy[data-sky=rush]{--top:#fa7864;--mist:#fff9aa;--ridge:#eda64e;--hill:#bd783b;--wood:#97432d;--meadow:#ffde56;--verge:#e7a53a;--grass:#ae5b1f}
+#buddy[data-sky=rush]{--top:#78277d;--mist:#ff8096;--wood:#782d58}
+#vista{position:absolute;inset:0;background:linear-gradient(var(--top),var(--mist) 58%);-webkit-app-region:drag}
+#vista span{position:absolute;left:154px;top:20px;width:30px;height:30px;background:#fffde2;border-radius:50%;box-shadow:0 0 30px 9px #fff4a9a6}
+#buddy[data-sky="2"] #vista span{mask-image:radial-gradient(circle 13px at 21px 10px,transparent 96%,#000 100%);box-shadow:none}
+#vista div{position:absolute;inset:0 auto 0 0;width:600px;display:flex;animation:travel 38s linear infinite paused}
+#vista svg{width:300px;height:160px}
+#vista .stars{position:absolute;fill:#fff6b9;opacity:.52}
+#vista .pine{animation-duration:21s}
+#vista .road{animation-duration:10s}
+#vista .flowers{animation-duration:7s}
+.moving #vista div{animation-play-state:running}
+@keyframes travel{to{transform:translateX(-300px)}}
+#walker{position:absolute;left:18px;bottom:25px;width:112px;height:112px;transition:left .36s;pointer-events:none}
+.fighting #walker,#buddy:has(#brush:not([hidden])) #walker{left:0}
+#walker:before,#rival:before{content:'';position:absolute;bottom:7%;left:18%;width:64%;height:8px;border-radius:50%;background:#3e27294a}
+#face{width:100%;height:100%;pointer-events:auto}
+.moving #face{animation:stride .87s ease-in-out infinite}
+.paused #face,.paused #rival svg{animation-play-state:paused}
+@keyframes stride{0%,50%,100%{translate:0 0}25%,75%{translate:0 -5px}0%,100%{rotate:-3deg}50%{rotate:3deg}}
+#rival{position:absolute;right:12px;bottom:34px;width:74px;height:74px;pointer-events:none}
+#rival[data-size=elite]{width:86px;height:86px;filter:drop-shadow(0 0 4px #ff9d3d)}
+#rival[data-size=boss]{width:100px;height:100px;right:6px}
+#rival svg{position:relative;transform-origin:bottom;animation:loom 1.4s ease-in-out infinite}
+@keyframes loom{50%{translate:0 -4px;rotate:3deg}}
+#strike{position:absolute;width:64px;height:64px;left:115px;top:49px;opacity:0;clip-path:polygon(50% 0,60% 35%,99% 11%,78% 48%,100% 69%,62% 65%,51% 100%,36% 71%,0 94%,25% 55%,0 31%,39% 39%);background:radial-gradient(white 23%,#ffe75c 46%,#ff6927 70%);pointer-events:none}
+#damage{position:absolute;right:22px;top:25px;opacity:0;color:#fff8a4;font:1000 italic 29px Bahnschrift,Zen;paint-order:stroke fill;-webkit-text-stroke:5px #702b26;pointer-events:none}
+#vitals{position:absolute;top:10px;left:13px;right:13px;display:flex;justify-content:space-between}
+#vitals div{width:43%;height:10px;border-radius:9px;background:#482d38;border:2px solid #422826;overflow:hidden;box-shadow:0 1px 0 #fff9}
+#vitals div:before{content:'';display:block;width:var(--life);height:100%;background:linear-gradient(#aafb97,#25ae6c);transition:width .38s var(--lag,.15s)}
+#vitals div+div:before{background:linear-gradient(#ffad75,#f33a42);margin-left:auto}
+#nameTag,#hunt,#fieldMode{position:absolute;bottom:6px;top:auto;height:24px;font:700 12px Zen;box-shadow:0 1px #482719;border:1.5px solid #53362a;padding:0 8px;white-space:nowrap}
+#nameTag{left:8px}
+#hunt{right:8px;width:auto;background:#fff5c9}
+#fieldMode{left:88px;width:54px;background:#25384a;color:white}
+#pop{left:50%;translate:-50%;top:8px;width:auto;min-width:70px;white-space:nowrap;padding:3px 10px;pointer-events:none}
+.fighting #pop{top:23px}
+#buddy #brush{right:-17px;top:auto;bottom:36px;scale:.72 1.28}
+#perk{top:10px;left:87px}
+
+#buddy .beam{height:82px;inset:36px -3px auto}
+#buddy .beam strong{font-size:34px;line-height:72px}
+#box.hands :is(.track,footer,#stopReel,#cue){display:none}
+#fieldStops{display:flex;height:38px;justify-content:space-around;align-items:center}
+#fieldStops button{width:33px;height:33px;border:3px solid #47332c;box-shadow:0 2px #7d432c,inset 0 2px #ffb390;background:radial-gradient(circle at 43% 25%,#ff9778,#ec3936 50%,#a31321)}
+#fieldStops button:disabled{filter:brightness(.52)}
+#fieldStops .aiming{box-shadow:0 0 0 3px #ffe44a,0 0 10px #ff9b22}
+#intro{z-index:20}
+.stacked #box{width:236px;right:4px}
+.stacked #slot canvas{width:33.333%;min-width:0}
+.stacked #intro{padding-top:23px}
+#report{position:absolute;inset:0;z-index:12;background:#142d2cf5;color:#fdf4d4;padding:10px 12px;font-size:12px;line-height:1.55}
+#reportTitle{display:block;margin-right:21px;color:#ffdb7a}
+#dismiss{position:absolute;right:7px;top:7px}
+#moveInfo{margin:5px 0}
+#retreat{background:#953e36;color:white;position:absolute;bottom:8px;right:12px}
+#charge{position:absolute;top:4px;left:104px;color:#fffded;font:900 11px/20px Zen;-webkit-text-stroke:2px #482336;paint-order:stroke fill}
+#charge.primed{left:107px;font-size:17px;color:#fff048;animation:glowCharge .8s infinite alternate}
+@keyframes glowCharge{to{filter:drop-shadow(0 0 4px gold);scale:1.16}}
+#magic{position:absolute;inset:0;pointer-events:none}
+#magic svg{width:100%;height:100%;overflow:hidden}
+#magic strong{position:absolute;top:39px;left:14px;color:#bbff96;paint-order:stroke fill;-webkit-text-stroke:4px #1f5129;font-size:24px;animation:restoreHp .85s 1.87s both}
+.wave{animation:crest .81s 1.72s both}
+.mote{animation:hearts .73s both}
+#magic[data-actor="1"] .mote{animation-name:spray}
+#magic[data-actor="2"] .mote{animation-name:acorns}
+@keyframes crest{0%{translate:-220px;opacity:0}48%{translate:0;opacity:.95}100%{translate:80px 60px;opacity:0}}
+@keyframes hearts{from{translate:0 25px;opacity:0}35%{opacity:1}to{translate:12px -65px;opacity:0}}
+@keyframes spray{from{translate:-58px 29px;opacity:0}40%{opacity:1}to{translate:22px -55px;opacity:0}}
+@keyframes acorns{0%{translate:-42px -120px;opacity:0}46%{translate:0 0;rotate:300deg;opacity:1}100%{translate:19px -25px;rotate:420deg;opacity:0}}
+@keyframes restoreHp{0%{opacity:0}30%,62%{opacity:1}100%{translate:0 -22px;opacity:0}}

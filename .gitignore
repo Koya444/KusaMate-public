@@ -1,0 +1,4 @@
+node_modules/
+*.zip
+progress.json
+bgm_*.js

@@ -1,0 +1,12 @@
+草物語 クリック（KusaMate）　ソースコードの利用条件
+Copyright (c) 2026 Koya444. All rights reserved.
+
+- ソースコードを読むこと、自分で動かすこと、個人で楽しむために改造することは自由です。
+- 改造版を含めて、ソースコードやゲームを配り直すこと、売ることは許可していません。
+- app/cast の絵と app/sound の音を、このゲーム以外の用途に使うことは許可していません。
+  ただし app/sound/free_*.mp3 は、app/sound/CREDITS.txt に書いた各曲のライセンスに従って
+  自由に使えます。
+- app/sound の声を機械学習に使うこと、声のクレジット表記を外して使うことは禁止です。
+- フォント（ZenMaruGothic-Bold.ttf）は SIL Open Font License 1.1 に従います（app/OFL.txt）。
+- 効果音と声の権利は、それぞれの制作者にあります（app/sound/CREDITS.txt）。
+- 無保証です。使って生じた損害について、作者は責任を負いません。

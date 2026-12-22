@@ -1,0 +1,54 @@
+草物語 クリックで使用している音声素材
+
+効果音：効果音ラボ  https://soundeffect-lab.info/
+  se_payout.mp3   お金がジャラジャラ
+  se_taiko.mp3    和太鼓でドドン
+  se_drumroll.mp3 ドラムロール
+  se_sparkle.mp3  きらきら輝く4
+  se_bet.mp3      公衆電話にお金を入れる
+  se_lever.mp3    レバーを倒す
+  se_stop.mp3     決定ボタンを押す50
+  se_paysmall.mp3 財布をジャラッ
+  se_replay.mp3   決定ボタンを押す49
+  se_voice0.mp3   決定ボタンを押す39（カッパ）
+  se_voice1.mp3   決定ボタンを押す42（もこ）
+  se_voice2.mp3   決定ボタンを押す45（くるり）
+  se_chance.mp3   決定ボタンを押す37
+  se_crow.mp3     ハシボソガラスの鳴き声
+  se_crowfar.mp3  カラスが鳴く夕方
+  se_hit.mp3      小パンチ
+  se_bighit.mp3   必殺技ヒット
+  se_miss.mp3     パンチ素振り
+  se_down.mp3     バタンと倒れる
+  se_grass.mp3    ほうきで落ち葉を掃く2
+  ※一部は短く切って使用
+
+自作の効果音
+  se_kyuin.mp3・se_kyuin5.mp3（AT確定）　se_beat.mp3（答えの直前の鼓動）　se_rise.mp3（前兆）
+  se_impact.mp3（重い一撃）　se_swell.mp3（一撃の前のタメ）　se_flare.mp3（輝き）
+  se_add.mp3・se_addbig.mp3（上乗せ）
+
+声「フィーバー！！」
+  se_fever.mp3    VOICEVOX:ずんだもん　VOICEVOX:四国めたん　VOICEVOX:白上虎太郎
+
+音楽：OpenTracks（旧DOVA-SYNDROME）  https://opentracks.com/
+  bgm_normal.js   通常時「Garden Farm」 まんぼう二等兵
+                  https://opentracks.com/bgm/detail/4983
+  bgm_at.js       AT「Endless Story」 Yosame Yu
+                  https://opentracks.com/bgm/detail/13583
+  bgm_gold.js     豊穣ラッシュ「ノルカソルカ」 Losstime Life（作曲：龍崎一　作詞：白井舞）
+                  https://opentracks.com/bgm/detail/24006
+  ※いずれも変換済みデータとして同梱し、ゲーム内でのみ再生します。
+
+ゲーム内の音声素材を抽出し、ゲームとは別の用途で利用することを禁止します。
+各素材の著作権は制作者に帰属します。素材ファイル単体での再配布・販売はできません。
+
+公開ソースに入れている音楽（上の3曲は、ソースには含まれません）
+  free_normal.mp3 通常時「Farm Music」 migfus20 （OGA-BY 4.0）
+                  https://opengameart.org/content/farm-music （音量を上げ、MP3を160kbpsに変換）
+  free_gold.mp3   豊穣ラッシュ「JRPG Epic Rock Battle Theme #1」 HydroGene （CC0）
+                  https://opengameart.org/content/jrpg-epic-rock-battle-theme-1
+  free_at.mp3     AT「Born Of The Sky」 Scott Buckley
+                  'Born Of The Sky' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+                  https://creativecommons.org/licenses/by/4.0/ （MP3を160kbpsに変換）
+  この音楽には、上の「抽出の禁止」は当てはまりません。表示されたライセンスに従って使えます。

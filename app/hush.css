@@ -1,0 +1,40 @@
+/* 前兆：空の色が育ち、仲間が１匹ずつ集まる */
+body{--omen:transparent}
+body[data-brew="1"]{--omen:#3aa2ff}
+body[data-brew="2"]{--omen:#33e58c}
+body[data-brew="3"]{--omen:#ff3b35}
+body[data-brew="4"]{--omen:#ffd84a}
+#brewing{position:absolute;inset:0;pointer-events:none}
+#brewing i{position:absolute;inset:0;height:100%;border-radius:0;background:linear-gradient(#0a0d2ccc,transparent 85%),radial-gradient(ellipse at 50% 105%,var(--omen),transparent 72%);opacity:0;transition:opacity 1s}
+#brewing[data-step="1"] i{opacity:.35}#brewing[data-step="2"] i{opacity:.55}#brewing[data-step="3"] i{opacity:.75}#brewing[data-step="4"] i{opacity:.88}#brewing[data-step="5"] i{opacity:1}
+#brewing img{position:absolute;bottom:31px;left:104px;width:72px;height:72px;opacity:0;translate:90px 0;transition:translate .8s cubic-bezier(.2,.8,.3,1),opacity .5s;filter:drop-shadow(0 0 5px var(--omen))}
+#brewing img+img{left:160px;bottom:37px}
+#brewing img.here{opacity:1;translate:0 0}
+body:not([data-brew=""])[data-brew] #slot{box-shadow:0 2px #d9ae7c,0 0 9px 1px var(--omen)}
+body[data-brew="4"] #brewing i{background:linear-gradient(#0a0d2c88,transparent 85%),linear-gradient(105deg,#fb007399,#ff922399,#ffd94299,#22dd8e99,#00acff99,#7044ee99)}
+/* 答えの直前：全部止まり、鼓動だけが残る。用意ができたら、左ボタンが光る */
+body.hush #buddy *,body.hush #buddy{animation-play-state:paused!important}
+body.hush :is(#vista,#harvest,#brewing){filter:brightness(.42) saturate(.7);transition:filter .35s}
+body.hush #box{filter:brightness(.34) saturate(.6);transition:filter .35s}
+#hush{position:absolute;inset:5px 4px 7px;z-index:34;border-radius:20px;pointer-events:none;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,transparent 16%,#04030ccc 78%);animation:closing .5s both}
+#hush b{position:absolute;width:74px;height:74px;border-radius:50%;border:3px solid var(--ring,#fff);box-shadow:0 0 18px var(--ring,#fff),inset 0 0 14px var(--ring,#fff);animation:pulse .98s .42s infinite both}
+body[data-brew]:not([data-brew=""]) #hush{--ring:var(--omen)}
+#hush[data-kind=judge]{--ring:#ff5a48}
+#hush[data-kind=curtain]{--ring:#d9dcef}
+#hush svg{width:30px;height:42px;opacity:0;scale:.6;transition:.3s}
+#hush.ready svg{opacity:1;scale:1}
+#hush .shell{fill:#fffaf0;stroke:#2b1b2c;stroke-width:3}
+#hush .seam{fill:none;stroke:#2b1b2c;stroke-width:2.5}
+#hush .key{fill:var(--ring,#ff5a48);animation:tapkey .98s infinite}
+@keyframes closing{from{opacity:0}}
+@keyframes pulse{0%{scale:.8;opacity:.35}12%{scale:1.16;opacity:1}26%{scale:.95}38%{scale:1.08;opacity:.9}100%{scale:.8;opacity:.35}}
+@keyframes tapkey{0%,45%{opacity:1}55%,100%{opacity:.25}}
+/* 確定の光 */
+#sure{position:absolute;inset:5px 4px 7px;z-index:50;border-radius:20px;overflow:hidden;pointer-events:none}
+#sure i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;border:9px solid transparent;background:conic-gradient(#fb0073,#ff9223,#ffe942,#22dd8e,#00acff,#7044ee,#fb0073) border-box;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);animation:sureRing 1s cubic-bezier(.1,.7,.3,1) both}
+#sure i.small{animation:sureBlink .3s ease-out both}
+@keyframes sureBlink{from{scale:.2;opacity:1}to{scale:3.4;opacity:0}}
+@keyframes sureRing{from{scale:.1;opacity:1}to{scale:9;opacity:0}}
+#award.blast{--shade:#1c0a52;--rim:#d3147d;--fire:#fff6a8}
+#award.blast .prize{animation:prizeIn 2.2s both,blastShake .09s 8 linear alternate}
+@keyframes blastShake{from{translate:-4px 2px}to{translate:4px -2px}}

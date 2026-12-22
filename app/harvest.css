@@ -1,0 +1,71 @@
+#harvest{position:absolute;inset:0;pointer-events:none;--pace: .61s;--sprint:5.2s}
+#buddy.parade #walker,#buddy.parade #rival,#buddy.parade #vitals,#buddy.parade .pine{display:none}
+#buddy.parade #vista .road{animation-duration:3.6s}
+#buddy.parade #vista .flowers{animation-duration:2.6s}
+#buddy.parade #vista .peaks{animation-duration:17s}
+#buddy.parade #pop{top:33px;left:20%;font-size:11px;min-width:52px;padding:1px 5px}
+#buddy.parade #hunt{max-width:152px}
+#harvest .mill{position:absolute;top:15px;left:0;width:72px;animation:byMill 12s linear infinite}
+@keyframes byMill{from{translate:240px}to{translate:-90px}}
+.mill g{transform-origin:40px 38px;animation:sails 4s linear infinite}
+@keyframes sails{to{rotate:360deg}}
+.wheat{position:absolute;display:flex;top:67px;left:0;width:560px;animation:wheat 4.1s linear infinite}
+.wheat svg{width:280px;height:40px}
+@keyframes wheat{to{transform:translateX(-280px)}}
+.pollen{position:absolute;inset:0}
+.pollen path{animation:twinkle 1.85s var(--beat) infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:0;translate:24px 11px}48%{opacity:1}80%{opacity:.3}100%{translate:-28px -24px}}
+.atTitle,.gainTitle,.gainSub{position:absolute;left:50%;translate:-50%;white-space:nowrap;text-align:center;font-weight:900}
+.atTitle{top:4px;letter-spacing:3px;color:#fff8bf;font-size:18px;paint-order:stroke fill;-webkit-text-stroke:4px #833210;filter:drop-shadow(0 2px #cf721b)}
+.runner{position:absolute;bottom:26px;left:var(--x);width:82px;height:82px;animation:dash var(--sprint) var(--wait) infinite ease-in-out}
+.r0{--x:-2px;--wait:-1.2s;--step:-.1s}
+.r1{--x:72px;--wait:-3.1s;--step:-.39s;bottom:35px}
+.r2{--x:144px;--wait:-4.7s;--step:-.22s}
+.runner:before{content:'';position:absolute;bottom:5px;left:21%;width:58%;height:7px;background:#7d351b55;border-radius:50%}
+.leap,.runner .body{position:absolute;inset:0}
+.leap{animation:leap var(--sprint) var(--wait) infinite}
+.runner .body{animation:gallop var(--pace) var(--step) linear infinite;transform-origin:50% 88%;filter:drop-shadow(0 2px #74281433)}
+.runner img,.pal img{position:absolute;inset:0;width:100%}
+@keyframes gallop{0%,50%,100%{translate:0 0;rotate:2deg}23%{translate:1px -7px;rotate:7deg}73%{translate:-1px -6px;rotate:-3deg}}
+@keyframes dash{0%,100%{translate:-6px 0}31%{translate:7px -3px}65%{translate:3px 3px}}
+@keyframes leap{0%,60%,83%,100%{transform:none}63%{transform:scale(1.04,.94)}72%{transform:translateY(-19px) rotate(-9deg)}80%{transform:translateY(2px) rotate(6deg)}}
+[data-sky=rush] #harvest{--pace:.4s;--sprint:2.53s}
+[data-sky=rush] .atTitle{color:#fff6ab;-webkit-text-stroke-color:#9b1144;filter:drop-shadow(0 1px #c20b6d) drop-shadow(0 0 4px #fff)}
+[data-sky=rush] .wheat{animation-duration:2s}
+[data-sky=rush] .mill{animation-duration:6s!important}
+[data-sky=rush] .pollen path{animation-duration:.8s;fill:#fffb78}
+[data-sky=rush] #harvest:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(175deg,transparent 0 13px,#fff9 14px,transparent 15px 28px);mask-image:linear-gradient(90deg,black,transparent 32% 65%,black);animation:gust .45s linear infinite}
+@keyframes gust{to{background-position:0 28px}}
+#buddy:not(.moving) #harvest *,#buddy:not(.moving) #harvest:after{animation-play-state:paused!important}
+#award{position:absolute;inset:5px 4px 7px;z-index:36;border-radius:20px;overflow:hidden;pointer-events:none;--shade:#8a1908;--rim:#ff8b08;--fire:#ffe26a}
+#award.festival{--shade:#50124c;--rim:#df1354;--fire:#ffb039}
+.prize{position:absolute;inset:0;isolation:isolate;overflow:hidden;border-radius:inherit;background:radial-gradient(ellipse at 58% 56%,var(--fire),var(--rim) 43%,var(--shade) 87%);animation:prizeIn 2.2s both}
+@keyframes prizeIn{0%{clip-path:inset(48% 50%);opacity:0}9%,85%{clip-path:inset(0);opacity:1}100%{clip-path:inset(48% 0);opacity:0}}
+.prize:after{content:'';position:absolute;inset:3px;border-radius:17px;box-shadow:inset 0 0 0 2px #ffea76,inset 0 0 0 4px #692022bb,inset 0 0 16px #ffef9a}
+.beams{position:absolute;inset:-170%;background:repeating-conic-gradient(#fffcd24d 0 3deg,transparent 3deg 9deg,#fffcad44 10deg 11deg,transparent 11deg 16deg);animation:sails 11s linear infinite}
+.prism{position:absolute;inset:9px;border:1px dashed #ffed92;border-radius:13px}
+.jackpot .prism{border:3px solid #ffffbb;box-shadow:0 0 7px #fff,inset 0 0 11px #fffc92}
+.confetti span{position:absolute;width:5px;height:11px;rotate:var(--turn);background:#ffed72;animation:flake 1.2s var(--dt) linear infinite}
+.confetti span:nth-child(3n){background:#fff}
+.confetti span:nth-child(4n){background:#fc7593}
+@keyframes flake{from{transform:translateY(-30px) rotate(0)}to{transform:translateY(47px) rotate(270deg)}}
+.medal{position:absolute;width:180px;height:138px;left:4px;top:13px;filter:drop-shadow(0 2px 2px #6d1226);animation:squad .65s both}
+.pal{position:absolute;width:89px;height:89px;top:4px;filter:drop-shadow(1px 0 white) drop-shadow(-1px 0 white)}
+.p0{left:4px;rotate:-12deg}
+.p1{right:3px;rotate:13deg}
+.p2{left:39px;top:42px;width:101px;height:101px}
+@keyframes squad{0%,10%{translate:-30px 80px;opacity:0}65%{translate:0 -6px;opacity:1}100%{translate:0 0}}
+.gain{position:absolute;width:257px;left:177px;top:25px;overflow:visible;filter:drop-shadow(0 4px #590523) drop-shadow(0 0 6px #fffba4);animation:slamNumber 2.2s both}
+@keyframes slamNumber{0%,10%{scale:2.3;opacity:0}21%{scale:.89;opacity:1}27%{scale:1.09}34%{scale:1}100%{scale:1.04}}
+.slamFlash{position:absolute;inset:0;z-index:9;opacity:0;background:radial-gradient(circle at 68% 50%,#fff 20%,#fffbd0cc 48%,#fff0 88%)}
+.slamRing{position:absolute;z-index:8;left:68%;top:52%;width:90px;height:90px;margin:-45px;border-radius:50%;border:7px solid #fffbd2;box-shadow:0 0 12px #ffd743,inset 0 0 10px #ff9e2e;opacity:0}
+.blast .slamRing{border-color:#fff;box-shadow:0 0 14px #ff4fa8,inset 0 0 12px #41d6ff}
+.gainTitle,.gainSub{left:68%;color:#fff9db;letter-spacing:2px;paint-order:stroke fill;-webkit-text-stroke:4px #591028}
+.gainTitle{top:10px;font-size:19px}
+.gainSub{bottom:12px;border-radius:16px;background:#451327de;border:1px solid #ffc745;font-size:13px;padding:1px 16px}
+.foilSweep{position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,#fffa,transparent 62%);animation:glide 1.6s both}
+.stacked .medal{left:28px;top:40px}
+.stacked .gainTitle,.stacked .gainSub{left:50%}
+.stacked .gainTitle{top:15px}
+.stacked .gain{left:4px;top:175px;width:228px}
+.stacked .gainSub{bottom:19px;font-size:15px}

@@ -1,0 +1,50 @@
+#grand{position:absolute;inset:5px 4px 7px;z-index:44;border-radius:20px;overflow:hidden;pointer-events:none;isolation:isolate;background:#7a2a05;box-shadow:inset 0 0 0 3px #53362a}
+#grand.rain{background:none;box-shadow:none}
+#grand>*{position:absolute}
+#grand .sky{inset:0;background:radial-gradient(ellipse at 50% 60%,#fffbd8,#ffd54a 26%,#f58a16 58%,#8f2408)}
+#grand .spokes{left:50%;top:60%;width:900px;height:900px;margin:-450px;background:repeating-conic-gradient(#fffbd0aa 0 6deg,transparent 6deg 18deg);mask:radial-gradient(circle,#000 8%,transparent 62%);animation:grandSpin 14s linear infinite}
+#grand .spokes.back{background:repeating-conic-gradient(#ff5a1a88 0 4deg,transparent 4deg 24deg);animation-duration:9s;animation-direction:reverse}
+#grand.rainbow .sky{background:radial-gradient(ellipse at 50% 60%,#fff,#fff2 34%,transparent 60%),conic-gradient(from 0deg at 50% 60%,#ff2d78,#ff9523,#ffe53d,#2ce391,#1fb4ff,#8450ff,#ff2d78);animation:grandHue 2.4s linear infinite}
+#grand.rainbow .spokes{background:repeating-conic-gradient(#fffc 0 5deg,transparent 5deg 15deg)}
+@keyframes grandSpin{to{rotate:360deg}}
+@keyframes grandHue{to{filter:hue-rotate(360deg)}}
+#grand.burst .spokes{animation-duration:4.5s}
+/* 虹だけ：３匹のアップが、画面を割って入る */
+#grand .strips{inset:0;z-index:3;display:flex}
+#grand .strip{position:relative;flex:1;margin:0 -9px;overflow:hidden;clip-path:polygon(17% 0,100% 0,83% 100%,0 100%);background:repeating-conic-gradient(from 5deg at 50% 50%,#fff6 0 2deg,transparent 2deg 9deg),var(--tint);translate:0 -105%;transition:translate .17s cubic-bezier(.2,.9,.3,1.1)}
+#grand .strip:nth-child(2){translate:0 105%}
+#grand .strip.in{translate:0 0}
+#grand .strip.q0{--tint:linear-gradient(#ff89ad,#d81f5f)}#grand .strip.q1{--tint:linear-gradient(#5fe6ff,#0a63c9)}#grand .strip.q2{--tint:linear-gradient(#ffd34a,#d3560c)}
+#grand .strip img{position:absolute;left:50%;top:50%;width:215px;margin:-96px -107px;filter:drop-shadow(0 0 7px #fff)}
+/* ３匹の着地 */
+#grand .cast{inset:0;z-index:4;transition:transform .34s cubic-bezier(.3,1.5,.5,1)}
+#grand .star{position:absolute;left:50%;bottom:9px;width:118px;height:118px;margin-left:-59px;opacity:0}
+#grand .star.in{opacity:1}
+#grand .s0{translate:-122px -7px}#grand .s1{translate:122px -7px}#grand .s2{z-index:2;scale:1.13;transform-origin:50% 100%}
+#grand .hop,#grand .body{position:absolute;inset:0;transform-origin:50% 95%}
+#grand .body{filter:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 3px 3px #7b2a0777)}
+#grand .body>img{position:absolute;inset:0;width:100%}
+#grand .star b{position:absolute;left:-12%;bottom:-3px;width:124%;height:26px;border-radius:50%;border:4px solid #fffbd9;opacity:0}
+#grand .star.in b{animation:grandRing .5s ease-out both}
+@keyframes grandRing{0%{scale:.2;opacity:0}25%{opacity:1}100%{scale:1.7;opacity:0}}
+#grand.burst .body{animation:grandHop .27s ease-out infinite alternate}
+#grand.burst .s0 .body{animation-delay:-.12s}#grand.burst .s1 .body{animation-delay:-.2s}
+@keyframes grandHop{from{translate:0 0;rotate:-4deg}to{translate:0 -17px;rotate:5deg}}
+#grand.burst .cast{transform:translate(-95px,-9px) scale(.68)}
+/* 回転数 */
+#grand .tally{z-index:5;right:8px;top:27px;width:200px;opacity:0}
+#grand .tally .gain{position:static;width:100%;animation:none;display:block}
+#grand.burst .tally{opacity:1;animation:grandSlam .5s cubic-bezier(.2,1,.4,1) both,grandThrob .54s .5s ease-in-out infinite alternate}
+@keyframes grandSlam{0%{scale:4;opacity:0;rotate:-14deg}55%{scale:.88;opacity:1;rotate:3deg}100%{scale:1;rotate:0deg}}
+@keyframes grandThrob{to{scale:1.07}}
+#grand canvas{inset:0;width:100%;height:100%;z-index:6;border:0;background:none}
+#grand .sweep{z-index:7;inset:-10% -60%;background:linear-gradient(105deg,transparent 30%,#fff8c8 44%,#fff 50%,#fff8c8 56%,transparent 70%);translate:-110% 0}
+#grand.leave .sweep{translate:0 0;transition:translate .5s ease-in}
+.stacked #grand .strips{flex-direction:column}
+.stacked #grand .strip{margin:-9px 0;clip-path:polygon(0 17%,100% 0,100% 83%,0 100%);translate:-105% 0}
+.stacked #grand .strip:nth-child(2){translate:105% 0}.stacked #grand .strip.in{translate:0 0}
+.stacked #grand .strip img{width:180px;margin:-84px -90px}
+.stacked #grand .star{bottom:70px}
+.stacked #grand .s0{translate:-56px -96px}.stacked #grand .s1{translate:56px -96px}
+.stacked #grand.burst .cast{transform:translateY(-34px) scale(.93)}
+.stacked #grand .tally{right:10px;top:212px;width:216px}

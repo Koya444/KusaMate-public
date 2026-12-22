@@ -1,0 +1,38 @@
+.burst{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:8;border-radius:16px}
+.impact{position:absolute;left:50%;top:50%;margin:-85px -209px;width:418px;height:170px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 23% 54%,white 2%,var(--light) 12%,var(--mid) 34%,var(--ink) 78%);animation:reveal var(--duration,1.72s) both;scale:var(--zoom,1)}
+.impact:after,.impact:before{content:'';position:absolute;left:-10px;width:450px;height:16px;rotate:-3deg;background:#130e23;border:2px solid #ffc964;box-shadow:0 0 8px white;z-index:4}
+.impact:before{top:-12px}.impact:after{bottom:-12px}
+.rays,.bits,.glint{position:absolute;inset:0;width:100%;height:100%}
+.rays{transform-origin:23% 50%;animation:surge var(--duration,1.72s) ease-out both}
+.bits{animation:scatter var(--duration,1.72s) ease-out both;z-index:1}
+.halo{position:absolute;width:128px;height:128px;left:24px;top:21px;border-radius:50%;border:4px double #fff;box-shadow:0 0 12px var(--light),inset 0 0 24px white;animation:ring var(--duration,1.72s) both}
+.fighter{position:absolute;left:8px;top:3px;height:167px;width:167px;filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white) drop-shadow(0 4px var(--ink));animation:charge var(--duration,1.72s) both;z-index:2}
+.fighter img{width:100%}
+.shout{position:absolute;top:36px;left:161px;width:237px;transform:rotate(-9deg) skew(-9deg);z-index:3;text-align:center;animation:slam var(--duration,1.72s) both}
+.legend{display:inline-block;padding:1px 19px 3px;letter-spacing:3px;color:#fffbd0;font:700 15px Zen,sans-serif;background:#160e26dd;border-block:1px solid #ffe8a1;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%)}
+.move{position:relative;font:700 36px/1.42 Zen,sans-serif;letter-spacing:-2px;color:#fff;white-space:nowrap;-webkit-text-stroke:8px #211027;paint-order:stroke fill;filter:drop-shadow(0 4px #10071e) drop-shadow(0 0 3px var(--light))}
+.move:after{content:attr(data-title);position:absolute;inset:0;color:transparent;background:linear-gradient(white 30%,#fff299 49%,#ffac25 53%,#ffe571 77%,white 85%);background-clip:text;-webkit-text-stroke:1px #fff699}
+.slash{height:7px;transform:rotate(-3deg);background:white;clip-path:polygon(2% 94%,48% 22%,100% 0,80% 66%,28% 94%)}
+.glint{z-index:4;background:linear-gradient(112deg,transparent 33%,#fffd 50%,transparent 63%);animation:glide var(--duration,1.72s) both}
+@keyframes reveal{0%{clip-path:inset(49% 0);opacity:0}9%{opacity:1;clip-path:inset(44% 0)}19%,84%{clip-path:inset(0);opacity:1}100%{clip-path:inset(50% 0);opacity:0}}
+@keyframes surge{from{transform:scale(.77)}to{transform:scale(1.75)}}
+@keyframes scatter{from{transform:scale(.5) rotate(-9deg)}to{transform:scale(1.3) rotate(7deg)}}
+@keyframes ring{from{scale:.2}to{scale:1.4;opacity:.2}}
+@keyframes charge{0%,10%{transform:translate(-130px,16px) rotate(-21deg)}34%{transform:translate(6px) scale(1.07)}46%{transform:none}100%{transform:scale(1.1)}}
+@keyframes slam{0%,19%{opacity:0;translate:200px;scale:1.6}32%{opacity:1;translate:-5px;scale:1.08}37%{translate:3px 3px}41%{translate:0;scale:1}100%{scale:1.035}}
+@keyframes glide{0%,32%{translate:-100%}65%,100%{translate:100%}}
+#cinema{inset:5px 4px 7px;--zoom:1;z-index:35;border-radius:20px}
+#cinema .impact{inset:0;width:auto;height:auto;margin:0;scale:1}
+#cinema .fighter{left:14px}
+#cinema .shout{left:181px;top:36px}
+#cinema .impact:after,#cinema .impact:before{width:115%}
+.stacked #cinema .shout{left:0;width:100%;top:205px;transform:rotate(-6deg) skew(-6deg)}
+.stacked #cinema .move{font-size:31px}
+.stacked #cinema .fighter{top:6px;left:22px;width:197px;height:197px}
+.stacked #cinema .halo{left:54px;top:45px}
+.stacked #cinema .rays{width:460px;height:338px;left:-31px;top:-60px}
+.stacked #cinema .bits{height:100%;width:100%}
+#cinema .impact{animation-name:burstWide}
+.stacked #cinema .impact{animation-name:burstTall}
+@keyframes burstWide{0%{clip-path:polygon(0 56%,0 56%,0 57%,0 57%)}18%,83%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{clip-path:polygon(100% 44%,100% 44%,100% 45%,100% 45%)}}
+@keyframes burstTall{0%{clip-path:polygon(55% 0,56% 0,56% 0,55% 0)}18%,83%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{clip-path:polygon(45% 100%,46% 100%,46% 100%,45% 100%)}}

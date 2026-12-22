@@ -1,0 +1,9 @@
+#blackout{position:fixed;inset:0;z-index:1000;background:#030306;pointer-events:all;display:grid;place-items:center;-webkit-app-region:no-drag}
+#thaw{position:fixed;inset:0;z-index:999;border-radius:18px;pointer-events:none;background:radial-gradient(ellipse,#fff 30%,#fff3a8 70%,#ff9ad0)}
+#thaw[hidden]{display:none}
+#blackout[hidden]{display:none}
+#blackout div{width:100%;height:100%;background:#fcffff;box-shadow:0 0 8px 3px #cdfaff,0 0 28px 5px #5b9fff}
+#blackout dialog{display:none}
+#blackout.round{border-radius:18px;overflow:hidden}
+#blackout .point{width:5px;height:5px;position:absolute;border-radius:50%;background:white;box-shadow:0 0 12px 4px #c2fbff,0 0 40px 10px #409bff}
+
