@@ -19,6 +19,10 @@ a.equal(cry('win',{notice:'rush',at:15,rush:3,added:3,chain:[3]}),1);a.equal(cry
 for(const notice of ['','at','add','rushEnd','end','failed'])a.equal(cry('win',{notice,at:9,added:3,chain:[3],result:'freeze',faces:[4,4,4]}),0,notice)
 for(const event of ['open','reveal','spin','scene'])a.equal(cry(event,{notice:event==='reveal'?'return':'at',at:9}),0,event)
 for(const f of ['scenes.js','onsen.js','ui.js','harvest.js','heat.js','bgm.js','hush.js','grand.js'])a(!src(f).includes('kyuin'),f)
+// 「やったー！！」は、AT突入と引き戻しのときだけ
+const glad=(event,x,b)=>{run(event,x,b);return played.filter(n=>n==='yatta').length}
+a.equal(glad('open',{notice:'at',at:12},{brew:{grade:4,step:3}}),1);a.equal(glad('win',{notice:'at',at:12,fight,lastBattleSpin:5}),1);a.equal(glad('win',{notice:'at',at:12,result:'freeze',faces:[4,4,4],amount:200}),1);a.equal(glad('reveal',{notice:'return',at:6}),1)
+for(const notice of ['','cz','rush','add','rushEnd','end','failed','curtain','over'])for(const event of ['win','open','reveal'])a.equal(glad(event,{notice,at:9,added:3,chain:[3]}),0,event+notice)
 // 次の回転は、二次演出が終わるまで待つ
 for(const special of [false,true]){const f={special,status:'won'};a(reelRules.after({spins:1,lastBattleSpin:1,notice:'at',fight:f},{})>reelRules.ceremony(3,f))}
 a(reelRules.returnHold>reelRules.ceremony(3)-1000);a(reelRules.ceremony(5)>reelRules.ceremony(3)+1500)

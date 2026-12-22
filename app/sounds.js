@@ -3,7 +3,7 @@
 const sounds=(()=>{
  const levels={off:0,small:.3,mid:.6,large:1},pools={},live=new Set()
  let level=0
- for(const name of ['payout','impact','swell','flare','add','addbig','fever','taiko','drumroll','sparkle','bet','lever','stop','paysmall','replay','voice0','voice1','voice2','chance','crow','crowfar','hit','bighit','miss','down','grass','kyuin','kyuin5','beat','rise'])pools[name]=Array.from({length:name==='stop'?4:2},()=>{
+ for(const name of ['payout','impact','swell','flare','add','addbig','fever','yatta','taiko','drumroll','sparkle','bet','lever','stop','paysmall','replay','voice0','voice1','voice2','chance','crow','crowfar','hit','bighit','miss','down','grass','kyuin','kyuin5','beat','rise'])pools[name]=Array.from({length:name==='stop'?4:2},()=>{
   const a=new Audio('sound/se_'+name+'.mp3')
   a.preload='auto'
   return a

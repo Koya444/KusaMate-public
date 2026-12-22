@@ -28,8 +28,9 @@
   se_impact.mp3（重い一撃）　se_swell.mp3（一撃の前のタメ）　se_flare.mp3（輝き）
   se_add.mp3・se_addbig.mp3（上乗せ）
 
-声「フィーバー！！」
-  se_fever.mp3    VOICEVOX:ずんだもん　VOICEVOX:四国めたん　VOICEVOX:白上虎太郎
+声「フィーバー！！」「やったー！！」
+  se_fever.mp3・se_yatta.mp3
+                  VOICEVOX:ずんだもん　VOICEVOX:四国めたん　VOICEVOX:白上虎太郎
 
 音楽：OpenTracks（旧DOVA-SYNDROME）  https://opentracks.com/
   bgm_normal.js   通常時「Garden Farm」 まんぼう二等兵
