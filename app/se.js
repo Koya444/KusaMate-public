@@ -21,7 +21,7 @@ const se=(()=>{
   // 祝うのは曲（bgm.js が同じ瞬間に、一番盛り上がる所から流す）。ここは、タメと一撃だけ
   if(n===5)snd(t0+500,'swell',.5)
   snd(t-1100,'swell',.6);snd(t,'impact',.95);snd(t+140,'payout',.4);snd(t+1000,'payout',.36,1.12)
-  // 突入も引き戻しも、噴き上がりに３匹の「やったー！！」を重ねる（フィーバーより少し控えめに）
+  // 突入も引き戻しも、噴き上がりに３匹の喜ぶ声を重ねる。言葉も出だしも、わざとそろえない（そろえると機械っぽい）
   snd(t+240,'yatta',.85)
   snd(t0+reelRules.sure.end(n)-650,'sparkle',.4,1.2)
  }
@@ -95,6 +95,10 @@ const se=(()=>{
   if(s.notice==='rush')snd(260,'fever',1)
   if(s.result==='freeze'&&won){}
   else if(s.result==='freeze'){snd(0,'flare',.6);for(let i=0;i<3;i++)snd(180+i*170,'voice'+(s.hero+1+i)%3,.45,1.1+.06*i);for(let i=0;i<4;i++)snd(250+i*620,'payout',.55-.06*i,1+i*.06)}
+  else if(reelRules.windfall(s)){
+   snd(0,'impact',.9);snd(90,'flare',.6);for(let i=0;i<5;i++)snd(220+i*560,'payout',.62-.05*i,1+i*.07)
+   snd(1300,'sparkle',.4,1.2)
+  }
   else if(same&&s.faces[0]===4){if(s.notice!=='rush'&&!s.added)snd(0,'impact',.8);snd(250,'payout',.45)}
   else if(!turn&&s.amount){
    if(s.result==='perfect'){snd(0,'flare',.45);snd(180,'payout',.4)}

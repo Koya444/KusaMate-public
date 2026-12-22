@@ -39,7 +39,10 @@ function play(s,draw=randomInt){
   s.pending.rescue=s.back===1&&draw(8)===0
  }else s.pending.next=fortune.next(phase,(s.age||0)+1,draw)
  fortune.show(s.pending,draw)
- if(s.at&&!s.rush)s.pending.rushHit=cycle.ticket(s.pending,draw)
+ if(s.at&&!s.rush){
+  s.pending.rushHit=cycle.ticket(s.pending,draw)
+  cycle.temper(s,s.pending)
+ }
  if(battle.active(s))Object.assign(s.pending,{run:s.run,...gear.total(s)})
  const gem=gear.gem(s)
  if(gem?.id===2)s.pending.pairGem=gem.power

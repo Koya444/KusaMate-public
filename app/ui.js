@@ -217,7 +217,7 @@ mate.listen(s=>{
    $('box').animate([{filter:'brightness(1)'},{filter:'drop-shadow(0 0 5px #ffbb33) brightness(1.12)'},{filter:'brightness(1)'}],820)
   }
   $('hunt').animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],230)
- }else if(s.amount)say('＋'+s.amount+' くさ')
+ }else if(s.amount)say('＋'+s.amount.toLocaleString()+' くさ')
  if(s.find?.spin===s.spins){
   const drop=s.find
   say(drop.dust&&!drop.best?'結晶 ＋'+drop.dust:'◆ '+gear.gems[drop.id].name)

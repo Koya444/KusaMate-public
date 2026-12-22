@@ -3,6 +3,13 @@ const battle=require('./battle')
 const odds=[145,98,57],ceiling=150,fakes=45,roam=[16,12,9]
 // ATは珍しく、そのぶん１回転の配当が重い
 const pay=5,games=12
+// 残りが rich を超えたら、7は回転ではなく大量のくさで返す（ラッシュ突入のときは別）。稼ぎを変えずに、残りがちゃんと減るようにする
+const rich=30,jackpot=2500
+function temper(s,p){
+ if(s.rush||s.at<=rich)return
+ p.boosts.cherry=[]
+ if(p.faces[0]===4&&!p.rushHit){p.boosts.seven=[];p.value+=jackpot}
+}
 // Keep the entry draw with the spin, including potential skill-stop triples.
 function ticket(p,draw){
  return p.faces[0]===4&&draw(p.mode==='freeze'?3:20)===0
@@ -140,4 +147,4 @@ function complete(s,p,draw){
   else if(draw(roam[p.phase??0])===0&&battle.encounter(s,draw))s.notice='encounter'
  }
 }
-module.exports={complete,ticket,reveal,open,boosts,pay,games,ceiling,tables}
+module.exports={complete,ticket,reveal,open,boosts,temper,rich,pay,games,ceiling,tables}

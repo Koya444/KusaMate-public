@@ -21,12 +21,14 @@ const reelRules=(()=>{
   if(p.mode==='aim')return end
   return 1080+delay(p)
  }
+ // 残りが多いATの7。回転は増えず、大量のくさが降る（cycle.temper）
+ const windfall=s=>s.at>0&&!s.added&&!!s.faces?.every(x=>x===4)
  function after(s,p){
   const battle=s.lastBattleSpin===s.spins
   const special=battle&&s.fight?.special
   return Math.max(740,
    s.notice==='at'?ceremony(p.mode==='freeze'?5:3,battle?s.fight:null)+150:0,
-   s.result?1050:0,p.cue?1060:0,
+   s.result?1050:0,windfall(s)?4000:0,p.cue?1060:0,
    p.replaying?1620:0,p.mode==='freeze'?4100:0,
    battle?1250:0,battle&&s.fight.status!=='active'?2450:0,
    special?3320:0,s.notice?2300:0,s.added?2940+850*((s.chain?.length||1)-1):0,
@@ -75,6 +77,6 @@ const reelRules=(()=>{
   p.mode=delta===0?'perfect':'miss'
   return true
  }
- return {sure,calls,ceremony,ice,curtain,returnHold,skill,skillHit,duration,after,restore,rise,rewind,landAt,revealEnd,shown,delay,mask,canStop,press,open,step,end,freeze,position,index,land}
+ return {windfall,sure,calls,ceremony,ice,curtain,returnHold,skill,skillHit,duration,after,restore,rise,rewind,landAt,revealEnd,shown,delay,mask,canStop,press,open,step,end,freeze,position,index,land}
 })()
 if(typeof module!=='undefined')module.exports=reelRules

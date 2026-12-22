@@ -40,7 +40,7 @@ const hushView=(()=>{
   if(s.event==='win'&&s.notice==='at'||s.event==='open'&&s.notice==='at'||s.event==='reveal'&&s.notice==='return'){
    const n=reelRules.calls(s,grade)
    confirm(n);grandView.play(s,n,s.event==='win'&&s.lastBattleSpin===s.spins?s.fight:null)
-  }else if(s.event==='win'&&s.result==='freeze')grandView.fever(s)
+  }else if(s.event==='win'&&(s.result==='freeze'||reelRules.windfall(s)))grandView.fever(s)
   else if(s.event==='spin'||!s.active)grandView.clear()
   grade=s.brew?.grade||0
   if(!s.active)sure.hidden=true
