@@ -25,9 +25,17 @@
 
 ## ソースから動かす
 
+Windows用です。先に [Node.js](https://nodejs.org/) を入れてください。
+
+1. このページの「Code」→「Download ZIP」でソースをダウンロードして展開（または `git clone`）
+2. 展開したフォルダ（`README.md` のある場所）でターミナルを開いて、次を実行
+
 ```
 npx electron@45.8.2 app
 ```
+
+初回だけ、Electron のダウンロードに少し時間がかかります。
+セーブは Releases のZIP版と共通です。同時には起動できないので、ZIP版が動いていたら先に終了してください。
 
 Releases のZIPで流れる曲は再配布できないため、このソースには入っていません。
 代わりに、再配布できる曲（`app/sound/free_*.mp3`）が流れます。
