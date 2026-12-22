@@ -32,19 +32,7 @@
   se_fever.mp3・se_yatta.mp3
                   VOICEVOX:ずんだもん　VOICEVOX:四国めたん　VOICEVOX:白上虎太郎
 
-音楽：OpenTracks（旧DOVA-SYNDROME）  https://opentracks.com/
-  bgm_normal.js   通常時「Garden Farm」 まんぼう二等兵
-                  https://opentracks.com/bgm/detail/4983
-  bgm_at.js       AT「Endless Story」 Yosame Yu
-                  https://opentracks.com/bgm/detail/13583
-  bgm_gold.js     豊穣ラッシュ「ノルカソルカ」 Losstime Life（作曲：龍崎一　作詞：白井舞）
-                  https://opentracks.com/bgm/detail/24006
-  ※いずれも変換済みデータとして同梱し、ゲーム内でのみ再生します。
-
-ゲーム内の音声素材を抽出し、ゲームとは別の用途で利用することを禁止します。
-各素材の著作権は制作者に帰属します。素材ファイル単体での再配布・販売はできません。
-
-公開ソースに入れている音楽（上の3曲は、ソースには含まれません）
+音楽
   free_normal.mp3 通常時「Farm Music」 migfus20 （OGA-BY 4.0）
                   https://opengameart.org/content/farm-music （音量を上げ、MP3を160kbpsに変換）
   free_gold.mp3   豊穣ラッシュ「JRPG Epic Rock Battle Theme #1」 HydroGene （CC0）
@@ -52,4 +40,7 @@
   free_at.mp3     AT「Born Of The Sky」 Scott Buckley
                   'Born Of The Sky' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
                   https://creativecommons.org/licenses/by/4.0/ （MP3を160kbpsに変換）
-  この音楽には、上の「抽出の禁止」は当てはまりません。表示されたライセンスに従って使えます。
+
+音楽の3曲は、それぞれのライセンスに従って自由に使えます。
+効果音と声を取り出して、このゲーム以外の用途に使うことや、素材として配ることはできません。
+各素材の権利は、それぞれの制作者にあります。

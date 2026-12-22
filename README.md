@@ -42,16 +42,17 @@ Releases のZIPで流れる曲は再配布できないため、このソース�
 
 ## クレジット
 
-- 音楽（ソース・通常時）：[Farm Music](https://opengameart.org/content/farm-music) by migfus20（OGA-BY 4.0、音量を上げて160kbpsに変換）
-- 音楽（ソース・豊穣ラッシュ）：[JRPG Epic Rock Battle Theme #1](https://opengameart.org/content/jrpg-epic-rock-battle-theme-1) by HydroGene（CC0）
-- 音楽（ソース・AT）：'Born Of The Sky' by Scott Buckley - released under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). www.scottbuckley.com.au （160kbpsに変換）
-- 音楽（ZIP）：[OpenTracks（旧DOVA-SYNDROME）](https://opentracks.com/)
-  - 「Garden Farm」まんぼう二等兵 ／ 「Endless Story」Yosame Yu
-  - 「ノルカソルカ」Losstime Life（作曲：龍崎一　作詞：白井舞）
-- 効果音：[効果音ラボ](https://soundeffect-lab.info/)、一部は自作
 - 声：VOICEVOX:ずんだもん ／ VOICEVOX:四国めたん ／ VOICEVOX:白上虎太郎
-- フォント：Zen Maru Gothic（SIL Open Font License 1.1）
-- 絵：画像生成AIを使用
-- 開発：Claude Code を使用
+- 音楽（ソース）
+  - [Farm Music](https://opengameart.org/content/farm-music) by migfus20（OGA-BY 4.0）
+  - 'Born Of The Sky' by Scott Buckley - released under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). www.scottbuckley.com.au
+  - [JRPG Epic Rock Battle Theme #1](https://opengameart.org/content/jrpg-epic-rock-battle-theme-1) by HydroGene（CC0）
+- 音楽（ZIP）：[OpenTracks](https://opentracks.com/)
+  - 「Garden Farm」まんぼう二等兵
+  - 「Endless Story」Yosame Yu
+  - 「ノルカソルカ」Losstime Life
+- 効果音：[効果音ラボ](https://soundeffect-lab.info/)、自作
+- フォント：Zen Maru Gothic（[SIL Open Font License 1.1](app/OFL.txt)）
+- 絵：AIで作成
 
-利用条件は [LICENSE](LICENSE) と、ZIPの中の `利用条件.txt` を見てください。
+素材ごとのくわしい出典は [CREDITS.txt](app/sound/CREDITS.txt)、利用条件は [LICENSE](LICENSE) にあります。
