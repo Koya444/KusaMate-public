@@ -308,33 +308,36 @@ function action(a){
  else return
  save();send();menu()
 }
+// 画面にボタンがあるもの（店・相棒・計測・くさ回し）は、ここに並べない
 function menu(){
- const m=Menu.buildFromTemplate([{label:'草物語を表示',click:()=>action('home')},
- {label:'演出控えめ（消音）',type:'checkbox',checked:!!s.quiet,click:()=>action('quiet')},
- {label:'画面の配置',submenu:[{label:'横並び',type:'radio',checked:s.layout!=='vertical',click:()=>arrange('horizontal')},{label:'縦並び',type:'radio',checked:s.layout==='vertical',click:()=>arrange('vertical')}]},
- {label:'効果音の音量',submenu:[['off','切'],['small','小'],['mid','中'],['large','大']].map(([value,label])=>({label,type:'radio',checked:(s.sound??'mid')===value,click:()=>action({type:'sound',value})}))},
- {label:'効果音を鳴らす場面',submenu:[['scene','取り立て・シール・旅行などの場面だけ'],['play','戦闘・予告・ATも'],['all','リールの音も（すべて）']].map(([value,label])=>({label,type:'radio',checked:(s.seScope??'all')===value,click:()=>action({type:'seScope',value})}))},
- {label:'BGMの音量',submenu:[['off','切'],['small','小'],['mid','中'],['large','大']].map(([value,label])=>({label,type:'radio',checked:(s.bgm??'small')===value,click:()=>action({type:'bgm',value})}))},
- {label:'BGMを流す場面',submenu:[['rush','豊穣ラッシュだけ'],['at','ATと豊穣ラッシュ'],['all','通常時も流す']].map(([value,label])=>({label,type:'radio',checked:(s.bgmScope??'at')===value,click:()=>action({type:'bgmScope',value})}))},
- {label:'フリーズ効果音',type:'checkbox',checked:!!s.freezeSound,click:()=>action('freezeSound')},
- {label:'目押しチャンス',type:'checkbox',checked:s.aim!==false,click:()=>action('aimToggle')},
- {label:'ぽんの店（装備）',click:()=>action('shop')},
- {label:'くさの通帳と日記',click:()=>action('counter')},
- {label:'今日の設定示唆',submenu:daily.history(s).map(label=>({label,enabled:false}))},
- {label:'シール帳',click:()=>action('album')},
- {type:'separator'},
- {label:'くさ回し（ストックが切れたら、くさで回す）',type:'checkbox',checked:!!s.burn,click:()=>action('burn')},
- {label:'くさ回しの止めどき',submenu:[['half','半分まで減ったら止める'],['tenth','１割まで減ったら止める'],['all','なくなるまで回す']].map(([value,label])=>({label,type:'radio',checked:s.stopAt===value,click:()=>action({type:'stopAt',value})}))},
- {label:'取り立てに足りないとき、３匹が最後の勝負に出る',type:'checkbox',checked:s.stand,click:()=>action('standToggle')},
- {type:'separator'},
- ...names.map((name,i)=>({label:name,type:'radio',checked:s.hero===i,click:()=>action(i)})),
- {type:'separator'},{label:active?'計測を一時停止':s.asked?'計測を再開':'計測の説明を開く',click:()=>action(s.asked?'pause':'intro')},
- {label:'常に手前に表示',type:'checkbox',checked:s.top,click:()=>action('top')},
- {label:'トレイにしまう',click:()=>action('hide')},{label:'終了',click:()=>app.quit()}])
- tray.setContextMenu(m)
+ const pick=(key,now,rows)=>rows.map(([value,label])=>({label,type:'radio',checked:now===value,click:()=>action({type:key,value})}))
+ const check=(label,checked,click)=>({label,type:'checkbox',checked:!!checked,click})
+ const line={type:'separator'},title=label=>({label,enabled:false})
+ const volume=[['off','切'],['small','小'],['mid','中'],['large','大']]
+ const items=[
+  {label:'シール帳',click:()=>action('album')},
+  {label:'くさの通帳と日記',click:()=>action('counter')},
+  {label:'今日の設定示唆',submenu:daily.history(s).map(title)},
+  line,
+  check('演出控えめ（消音）',s.quiet,()=>action('quiet')),
+  {label:'効果音',submenu:[title('音量'),...pick('sound',s.sound??'mid',volume),line,
+   title('鳴らす場面'),...pick('seScope',s.seScope??'all',[['scene','取り立て・シール・旅行などの場面だけ'],['play','戦闘・予告・ATも'],['all','リールの音も（すべて）']]),line,
+   check('フリーズ効果音',s.freezeSound,()=>action('freezeSound'))]},
+  {label:'BGM',submenu:[title('音量'),...pick('bgm',s.bgm??'small',volume),line,
+   title('流す場面'),...pick('bgmScope',s.bgmScope??'at',[['rush','豊穣ラッシュだけ'],['at','ATと豊穣ラッシュ'],['all','通常時も流す']])]},
+  {label:'設定',submenu:[check('縦並び',s.layout==='vertical',()=>arrange(s.layout==='vertical'?'horizontal':'vertical')),
+   check('常に手前に表示',s.top,()=>action('top')),line,
+   check('目押しチャンス',s.aim!==false,()=>action('aimToggle')),
+   check('取り立てに足りないとき、３匹が最後の勝負に出る',s.stand,()=>action('standToggle')),line,
+   title('くさ回しの止めどき'),...pick('stopAt',s.stopAt,[['half','半分まで減ったら止める'],['tenth','１割まで減ったら止める'],['all','なくなるまで回す']])]},
+  line,
+  {label:'トレイにしまう',click:()=>action('hide')},{label:'終了',click:()=>app.quit()}]
+ // 画面をしまっていても使えるように、トレイにだけ「表示」と「計測」を足す
+ tray.setContextMenu(Menu.buildFromTemplate([{label:'草物語を表示',click:()=>action('home')},
+  {label:active?'計測を一時停止':s.asked?'計測を再開':'計測の説明を開く',click:()=>action(s.asked?'pause':'intro')},line,...items]))
  tray.setImage(trayIcons[active?1:0])
  tray.setToolTip('草物語 ｜ '+names[s.hero]+(active?' ・ 計測中':' ・ 停止中'))
- return m
+ return Menu.buildFromTemplate(items)
 }
 if(!app.requestSingleInstanceLock())app.quit()
 else{
