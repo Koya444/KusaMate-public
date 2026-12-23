@@ -1,0 +1,35 @@
+@font-face{font-family:Zen;src:url(ZenMaruGothic-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;user-select:none}
+html{min-height:100%;background:#081f1e}body{min-height:100vh;margin:0;padding:9px 13px 12px;background:linear-gradient(#123630,#081f1e);color:#fffae6;font:700 12px/1.35 Zen,Meiryo,sans-serif}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#48756b;border-radius:5px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:4px 9px;border-radius:7px}button:hover{background:#ffffff18}
+header,.row,h1,.signs{display:flex;align-items:center}header,.row{justify-content:space-between}h1{margin:0;font-size:17px;gap:8px}
+time{color:#a7c8bc;font-size:12px}
+section{margin-top:8px}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.meters div,.graph,.guide{border:1px solid #35594f;border-radius:12px;background:#0a211f}
+.meters div{padding:6px 1px;color:var(--ink);background:radial-gradient(#ffffff08 1px,transparent 1px) 0 0/4px 4px,#071c1b;border-top:2px solid var(--ink)}
+.meters div:first-child{--ink:#ffdb85}.meters div:nth-child(2){--ink:#74f5c0}.meters div:last-child{--ink:#8cceff}
+.meters b{display:block;font:bold 26px/34px Consolas,monospace;letter-spacing:-1px;text-shadow:0 0 12px color-mix(in srgb,var(--ink) 28%,transparent)}
+.meters span,#caption,#help,.strip,.guide span{color:#a1c5b9;font-size:11px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin:8px 0 10px}
+.strip div+div{border-left:1px solid #35594f}
+.strip b{display:block;font-size:15px;color:#fff6de}
+.graph,.guide{padding:7px 11px}
+#amount{font:700 21px Consolas,monospace;letter-spacing:-1px;color:#76efb6}
+#amount small{font:700 12px Zen;letter-spacing:0}
+.tabs{background:#1e413a;padding:2px;border-radius:9px;white-space:nowrap}
+.tabs [aria-pressed=true]{color:#132e28;background:#b2ebc9}
+#chart{display:block;width:100%;touch-action:none;cursor:crosshair;overflow:visible}
+#chart text{font:11px Consolas,monospace;fill:#a9ccbf}
+#chart #tip text{fill:#132e28;font-family:Zen;font-weight:700}
+.guide .row{justify-content:start;gap:3px}
+.guide button{color:#a2c6bb}
+.guide .selected{color:#ffdb85;background:#ffdc8515}
+.guide span{margin-left:auto}
+table{border-collapse:collapse;width:100%;text-align:center;font-size:12px;margin:3px 0;font-variant-numeric:tabular-nums}
+th{color:#a5c6bc;font-size:11px}th,td{padding:1px 4px;height:19px}
+tbody tr:nth-child(odd){background:#183631}
+td:first-child{color:#ffdb85}
+.signs{gap:10px;padding:3px 4px;color:#ffdb85}
+.signs b{white-space:nowrap}#hints{color:#e1f1db;display:flex;gap:3px 10px;flex-wrap:wrap}

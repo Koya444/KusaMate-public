@@ -1,12 +1,38 @@
 'use strict'
 const battle=require('./battle')
-const odds=[145,98,57],ceiling=150,fakes=45,roam=[16,12,9]
+const daily=require('./daily')
+const ceiling=450,fakes=45,roam=[16,12,9]
 // ATは珍しく、そのぶん１回転の配当が重い
 const pay=5,games=12
 // 残りが rich を超えたら、7は回転ではなく大量のくさで返す（ラッシュ突入のときは別）。稼ぎを変えずに、残りがちゃんと減るようにする
 const rich=30,jackpot=2500
+const upperCap=50,upperEntry=5,perGame=300
+// Converted games pay once, after the final stop determines the symbol.
+function exchange(s,games){
+ const amount=games*perGame
+ s.grass+=amount
+ s.atTotal+=amount
+ return amount
+}
+function migrateUpper(s){
+ if(!s.upper||s.at<=upperCap)return 0
+ const amount=exchange(s,s.at-upperCap)
+ s.at=upperCap
+ return amount
+}
+function limitChain(s,before){
+ let room=before>rich?0:upperCap-s.at
+ const kept=[]
+ for(const n of s.chain){
+  const accepted=Math.min(n,Math.max(0,room))
+  if(accepted)kept.push(accepted)
+  room-=accepted
+  if(n>accepted)s.converted+=exchange(s,n-accepted)
+ }
+ s.chain=kept
+}
 function temper(s,p){
- if(s.rush||s.at<=rich)return
+ if(s.upper||s.rush||s.at<=rich)return
  p.boosts.cherry=[]
  if(p.faces[0]===4&&!p.rushHit){p.boosts.seven=[];p.value+=jackpot}
 }
@@ -32,22 +58,26 @@ function chain(table,draw){
  return out
 }
 // 目押しの結果で変わる分も含めて、回転の始めに全部決めておく
-function boosts(draw,rush){
+function boosts(draw,rush,upper=false){
+ if(upper&&rush)return {miss:[1],triple:[2],seven:[5]}
  return rush?{miss:chain(tables.rush,draw),triple:chain(tables.rushTriple,draw),seven:chain(tables.rushSeven,draw)}
   :{miss:[],cherry:draw(12)===0?chain(tables.cherry,draw):[],seven:chain(tables.seven,draw)}
 }
 function startAT(s){
+ s.upper=false;s.challenged=false
  s.at=games;s.atTotal=0;s.rush=0;s.rushTotal=0;s.notice='at'
 }
 function settleAT(s,p,draw){
+ const before=s.at
  s.atTotal+=p.value
  const symbol=p.faces.every(v=>v===p.faces[0])?p.faces[0]:-1
- const all=p.boosts??boosts(draw,!!s.rush)
+ const all=p.boosts??boosts(draw,!!s.rush,s.upper)
  if(s.rush>0)s.chain=symbol===4?all.seven:symbol>=0?all.triple:all.miss
  else{
   s.at--
   s.chain=symbol===4?all.seven:symbol===2?all.cherry:[]
  }
+ if(s.upper)limitChain(s,before)
  s.added=s.chain.reduce((a,b)=>a+b,0)
  if(s.rush>0){
   s.rushTotal+=s.added
@@ -59,7 +89,8 @@ function settleAT(s,p,draw){
   }
  }
  s.at+=s.added
- if(!s.at){s.back=5;s.notice='end'}
+ if(s.at&&!s.added&&p.kingHit&&battle.king(s))s.notice='king'
+ if(!s.at){s.upper=false;s.back=5;s.notice='end'}
 }
 // 前兆。３〜５回転かけて、空の色が育ち、仲間が集まる。結果は始まりの時点で決まっている。
 // grade：1青 2緑 3赤 4虹。虹はAT直撃のときだけ。
@@ -106,7 +137,7 @@ function reveal(s){
  return true
 }
 function complete(s,p,draw){
- s.notice='';s.added=0;s.chain=[]
+ s.notice='';s.added=0;s.chain=[];s.converted=0
  if(p.backRoll!==undefined){
   const games=comeback(p)
   if(s.back===1){
@@ -114,6 +145,17 @@ function complete(s,p,draw){
    s.returnGames=games;s.notice='curtain'
   }else if(games)restore(s,games)
   else s.back--
+  return
+ }
+ // 黄金獣戦の配当だけを計上。残りGと上乗せ抽選は休止。
+ if(p.at&&p.run!==undefined&&p.run===s.run&&s.fight?.king){
+  s.atTotal+=p.value
+  if(s.fight.status==='won'){
+   s.upper=true;s.rush=3;s.rushTotal=0;s.notice='upper'
+   s.entryG=Math.min(upperEntry,Math.max(0,upperCap-s.at))
+   s.at+=upperEntry
+   s.converted=migrateUpper(s)
+  }else if(s.fight.status==='lost')s.notice='escape'
   return
  }
  if(p.at){
@@ -135,7 +177,7 @@ function complete(s,p,draw){
  if(s.brew){brew(s);return}
  if(!s.reserved){
   s.drought=(s.drought||0)+1
-  s.reserved=s.drought>=ceiling||draw(odds[p.phase??0])===0
+  s.reserved=s.drought>=ceiling||draw(daily.rules(s).odds[p.phase??0])===0
  }
  if(battle.active(s))return
  if(s.reserved){
@@ -147,4 +189,4 @@ function complete(s,p,draw){
   else if(draw(roam[p.phase??0])===0&&battle.encounter(s,draw))s.notice='encounter'
  }
 }
-module.exports={complete,ticket,reveal,open,boosts,temper,rich,pay,games,ceiling,tables}
+module.exports={upperCap,migrateUpper,complete,ticket,reveal,open,boosts,temper,rich,pay,games,ceiling,tables}

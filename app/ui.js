@@ -19,7 +19,7 @@ function roll(){
  if(!state.active||!state.pending)return
  const t=Date.now()-state.started,p=state.pending
  const faces=reelRules.shown(p,t)
- paint(faces,t,p.mode,p)
+ paint(faces,t,p.mode,p,state.quiet)
  if(p.replaying){
   $('box').classList.toggle('hit',t>=reelRules.landAt)
  }
@@ -40,11 +40,11 @@ function roll(){
   }
   $('stopReel').style.setProperty('--time',Math.max(0,(reelRules.end-t)/(reelRules.end-reelRules.open)*100)+'%')
  }else if(p.mode==='freeze'&&t>=reelRules.ice.out){
-  if(!freezeShown){
+  if(!freezeShown&&!state.quiet){
    freezeShown=true
    $('box').classList.add('ice')
   }
-  if(t>=reelRules.ice.reverse){
+  if(!state.quiet&&t>=reelRules.ice.reverse){
    const all=reelRules.mask(p,t)===7
    $('box').classList.toggle('back',!all);$('box').classList.toggle('hit',all)
   }
@@ -64,11 +64,12 @@ function react(id,ms=370){
  clearTimeout(reset);clearTimeout(nap)
  motion?.cancel();pose(id)
  const dir=state.hero===2?10:state.hero===1?-6:4
- motion=$('face').animate([{transform:'translateY(0)'},{transform:'translateY(-'+(id===2?19:9)+'px) rotate('+dir+'deg)'},{transform:'translateY(0)'}],{duration:Math.min(ms,360),easing:'ease-out'})
+ if(!state.quiet)motion=$('face').animate([{transform:'translateY(0)'},{transform:'translateY(-'+(id===2?19:9)+'px) rotate('+dir+'deg)'},{transform:'translateY(0)'}],{duration:Math.min(ms,360),easing:'ease-out'})
  reset=setTimeout(()=>pose(0),ms)
  nap=setTimeout(()=>{if(!state.active)pose(8)},45000)
 }
 function say(t){
+ if(state?.quiet)return
  $('pop').textContent=t
  $('pop').animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,offset:.12},{opacity:1,offset:.78},{opacity:0,transform:'translateY(-6px)'}],1050)
 }
@@ -94,12 +95,13 @@ function undergrowth(s){
  lookTimer=setTimeout(()=>{
   $('perk').textContent='？';$('perk').hidden=false
   react(5,2200)
-  motion.cancel()
+  if(state.quiet)return
+  motion?.cancel()
   motion=$('face').animate([{transform:'none'},{transform:'translate(-6px,-13px) rotate(-8deg)',offset:.24},{transform:'translate(5px,-2px) rotate(7deg)',offset:.55},{transform:'translate(7px) rotate(5deg)'}],{duration:850,fill:'forwards'})
  },540)
  if(s.rustle===2)secondTimer=setTimeout(()=>{
   $('perk').textContent='！'
-  $('perk').animate([{transform:'scale(.6)'},{transform:'scale(1.4)'},{transform:'none'}],320)
+  if(!state.quiet)$('perk').animate([{transform:'scale(.6)'},{transform:'scale(1.4)'},{transform:'none'}],320)
   react(5,1200)
  },1450)
 }
@@ -110,10 +112,12 @@ function target(id){
 }
 // 言葉の代わりの光。n が大きいほど強い
 function flash(el,n=1){
+ if(state?.quiet)return
  el.animate([{filter:'none'},{filter:'brightness('+(1.25+n*.2)+') drop-shadow(0 0 '+(3+n*3)+'px #ffd23c)'},{filter:'none'}],{duration:300,iterations:Math.min(3,n)})
 }
 // 敵の登場。ヌシは暗転と地響きで、強いほど長く大きく揺れる
 function arrive(power){
+ if(state.quiet)return
  const stage=$('buddy'),big=2+power*1.6
  if(!power){stage.animate([0,-3,3,0].map(x=>({translate:x+'px 0'})),230);return}
  $('vista').animate([{filter:'none'},{filter:'brightness(.25) saturate(1.6)',offset:.12},{filter:'brightness(.35) saturate(1.6)',offset:.7},{filter:'none'}],1100+power*150)
@@ -129,7 +133,7 @@ mate.listen(s=>{
  harvest(s)
  const turn=s.event==='win'&&b&&b.turn&&s.lastBattleSpin===s.spins
  $('hunt').hidden=!s.eventOpen
- $('hunt').textContent=s.back?'残照 '+(s.notice==='curtain'?0:s.back)+'G':s.rush?'豊穣 '+s.rush+'G　AT '+s.at+'G':s.at?'AT '+s.at+'G':b?.cz?'CZ '+Math.max(1,8-b.turn)+'G':'⚔'
+ $('hunt').textContent=battle.active(s)&&b.king?'黄金獣 '+(b.limit-b.turn)+'G':s.back?'残照 '+(s.notice==='curtain'?0:s.back)+'G':s.rush?'豊穣 '+s.rush+'G　AT '+s.at+'G':s.at?(s.upper?'極AT ':'AT ')+s.at+'G':b?.cz?'CZ '+Math.max(1,8-b.turn)+'G':battle.active(s)&&b.limit?'強敵 '+(b.limit-b.turn)+'G':'⚔'
  $('hunt').classList.toggle('gold',!!s.at)
  $('hunt').classList.toggle('chance',battle.active(s)&&b.id===2)
  if(s.event==='intro')seen=false
@@ -151,15 +155,15 @@ mate.listen(s=>{
  pause.dataset.mode=String(s.active)
  const need=debt.bill(s),rest=debt.left(s),price=debt.price(s)
  $('info').textContent=s.err||(!s.active?'計測停止':s.spins%2&&rest||s.burn?.last?'返済 '+need.toLocaleString():'取立まで '+rest+'回')
- $('info').title=(s.dun+1)+'回目の取り立て　あと'+rest+'回転 ・ '+need.toLocaleString()+' くさ'+(s.grass<need?'（あと '+(need-s.grass).toLocaleString()+' 足りない）':'（足りています）')
+ $('info').title='クリックでデータカウンターを開く ｜ '+(s.dun+1)+'回目の取り立て　あと'+rest+'回転 ・ '+need.toLocaleString()+' くさ'+(s.grass<need?'（あと '+(need-s.grass).toLocaleString()+' 足りない）':'（足りています）')
  $('info').classList.toggle('short',s.active&&rest<=60&&s.grass<need)
  const spare=Math.floor(s.total/10)+(s.extra||0)-s.spins-Number(!!s.pending)
  // くさ回し中でも、ストックが残っている間はそちらを先に使う
  $('stock').textContent=s.burn&&(s.burn.last||spare<1)?(debt.free(s)?'無料':'−'+price)+'／回':'ストック '+spare
  $('stock').title=s.burn?.last?'３匹が最後の勝負中':s.burn?'くさ回し中（ストックが切れたら1回 '+price+' くさ） ・ 押すと止まる':'押すと、くさ回し（１回 '+price+' くさ。AT中は無料）'
  $('stock').classList.toggle('burning',!!s.burn)
- if(s.event==='burn')$('stock').animate([{transform:'scale(.8)'},{transform:'scale(1.18)'},{transform:'none'}],300)
- if(s.event==='burnNo')for(const el of [$('cash'),$('stock')])el.animate([0,-5,5,-4,3,0].map(x=>({translate:x+'px 0',color:'#d5322c'})),420)
+ if(!s.quiet&&s.event==='burn')$('stock').animate([{transform:'scale(.8)'},{transform:'scale(1.18)'},{transform:'none'}],300)
+ if(!s.quiet&&s.event==='burnNo')for(const el of [$('cash'),$('stock')])el.animate([0,-5,5,-4,3,0].map(x=>({translate:x+'px 0',color:'#d5322c'})),420)
  $('progress').textContent=s.total%10+' / 10'
  $('progress').title='累計 '+s.total.toLocaleString()+' クリック'
  ;[...$('meter').children].forEach((el,i)=>el.classList.toggle('on',i<s.total%10))
@@ -176,6 +180,7 @@ mate.listen(s=>{
    roll()
   }
  }
+ if(s.exchanged)cue('超過分 ＋'+s.exchanged.toLocaleString()+'くさ',4800)
  if(s.rustle!==wasRustling){
   undergrowth(s)
   if(wasRustling&&!s.rustle)react(0,300)
@@ -187,22 +192,24 @@ mate.listen(s=>{
  }
  if(s.event==='open'&&s.notice==='at')react(2,2600)
  else if(s.event==='uncover'||s.event==='open'){
-  if(s.notice==='encounter'||s.notice==='cz'){
+  if(s.notice==='king'||s.notice==='encounter'||s.notice==='cz'){
    react(4,1320)
-   arrive(s.notice==='cz'?1+b.tier:0)
-   $('hunt').animate([{transform:'scale(.65)',opacity:0},{transform:'scale(1.06)'},{transform:'none',opacity:1}],330)
+   arrive(b.king?5:s.notice==='cz'?1+b.tier:0)
+   if(b.king)cue('黄金獣グランガ',1600)
+   else if(b.cz&&b.charm)cue('牙のお守り　攻撃＋15',1600)
+   if(!s.quiet)$('hunt').animate([{transform:'scale(.65)',opacity:0},{transform:'scale(1.06)'},{transform:'none',opacity:1}],330)
   }else{
    react(7,570);say('……')
   }
  }
  if(s.event==='reveal'){
-  if(s.notice==='over')cue('＋'+s.atTotal.toLocaleString()+' くさ',2050)
-  else react(2,1900)
+  if(s.notice==='over'&&(!s.hint||s.quiet))cue('＋'+s.atTotal.toLocaleString()+' くさ',2050)
+  else if(s.notice==='return')react(2,1900)
  }
  if(s.event==='win'){
  resetSlot()
  const triple=s.faces.every(x=>x===s.faces[0])
- if(triple){
+ if(triple&&!s.quiet){
   $('box').classList.add('hit')
   reels.forEach((c,i)=>c.canvas.animate([{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'none'}],{duration:340,delay:i*80}))
  }
@@ -211,18 +218,20 @@ mate.listen(s=>{
  react(s.amount>=20?2:s.amount>=10?6:1,700)
  if(turn){
   react(b.status==='won'?2:b.status==='lost'?3:4,680)
-  if(b.special){
+  if(b.special&&!s.quiet){
    impact($('cinema'),s,b.actor)
    say(b.move+'！')
    $('box').animate([{filter:'brightness(1)'},{filter:'drop-shadow(0 0 5px #ffbb33) brightness(1.12)'},{filter:'brightness(1)'}],820)
   }
-  $('hunt').animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],230)
+  if(!s.quiet)$('hunt').animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],230)
  }else if(s.amount)say('＋'+s.amount.toLocaleString()+' くさ')
  if(s.find?.spin===s.spins){
   const drop=s.find
   say(drop.dust&&!drop.best?'結晶 ＋'+drop.dust:'◆ '+gear.gems[drop.id].name)
   flash($('pop'),1+drop.rank)
  }
+ if(s.converted&&!s.quiet&&!s.added&&s.notice!=='upper')cue('換算 ＋'+s.converted.toLocaleString()+'くさ',1950)
+ if(s.notice==='escape')cue('黄金獣逃走　AT継続',2150)
  if(s.notice==='end')cue('＋'+s.atTotal.toLocaleString()+' くさ',1930)
  if(s.notice==='curtain')react(3,reelRules.curtain)
  $('box').classList.add('win')
@@ -239,6 +248,7 @@ $('pause').onclick=e=>{
  if(!e.detail)mate.act(state.active?'pauseKey':state.asked?'resume':'intro')
 }
 $('start').onclick=()=>mate.act('pause')
+$('info').onclick=()=>mate.act('counter')
 $('stock').onclick=()=>mate.act('burn')
 $('later').onclick=()=>{seen=true;$('intro').hidden=true}
 $('closeApp').onclick=()=>mate.act('exit')

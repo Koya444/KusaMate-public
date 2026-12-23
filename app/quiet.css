@@ -1,0 +1,19 @@
+#quietNote{position:absolute;z-index:12;top:6px;left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;padding:2px 10px;background:#213934ef;color:#fff9dc;font:700 13px/17px Zen,Meiryo,sans-serif;border-radius:12px}
+#buddy.fighting #quietNote{top:23px;font-size:12px}
+body.quiet :is(#blackout,#thaw,#cinema,#award,#grand,#sure,#magic,#strike,#pop,#scene,#onsen,#stuck,.forecast,.pollen,.firmament i,.crownRay,.mill),body.quiet #harvest:after{display:none!important}
+body.quiet :is(#buddy,#box,#hush),body.quiet :is(#buddy,#box,#hush) *{animation:none!important;transition:none!important}
+body.quiet :is(#buddy,#box,#slot)::after,body.quiet #buddy *::before,body.quiet #buddy *::after{animation:none!important}
+body.quiet #buddy .runner{bottom:25px}
+body.quiet #buddy:has(#quietNote:not([hidden])) .skyLabel{visibility:hidden}
+body.quiet #box #slot{box-shadow:0 2px #d9ae7c}
+body.quiet #box.hit #slot,body.quiet #box.aim #slot{border-color:#b47b1e}
+body.quiet #box:has(#stopReel:not([hidden])) #slot{box-shadow:0 0 0 2px #e1a542}
+body.quiet:not([data-brew=""])[data-brew] #box #slot{border-color:var(--omen)}
+body.quiet.hush :is(#vista,#harvest,#brewing,#box),body.quiet.curtain :is(#slot,#face,#vista,#walker){filter:none!important}
+body.quiet #hush{inset:29px auto auto 104px;height:36px;width:36px;border-radius:50%;background:#263f39;opacity:1}
+body.quiet #hush:not(.ready),body.quiet #hush b{display:none}
+body.quiet #hush svg{height:26px;width:19px}
+body.quiet[data-hint="1"] #box #slot{border-color:#518dc6}
+body.quiet[data-hint="2"] #box #slot{border-color:#46925b}
+body.quiet[data-hint="3"] #box #slot{border-color:#c45548}
+body.quiet[data-hint="4"] #box #slot{border-color:#a271bc}

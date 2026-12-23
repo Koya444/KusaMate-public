@@ -3,7 +3,7 @@ const fresh=()=>b.init(g.init(m.fresh()))
 for(const phase of [0,1,2]){
  const s=fresh()
  for(const enemy of [0,1,2])a(!b.change(s,{type:'hunt',enemy,run:s.run}))
- const draws=[[145,98,57][phase],45,[16,12,9][phase],100]
+ const draws=[[200,137,80][phase],45,[16,12,9][phase],100]
  const tickets=[1,1,0,0]
  c.complete(s,{phase},n=>{a.equal(n,draws.shift());return tickets.shift()})
  a.equal(s.notice,'encounter');a.equal(s.fight.id,0);a.equal(s.fight.elite,0)

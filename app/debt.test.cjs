@@ -3,16 +3,16 @@ const make=x=>d.init(b.init(g.init({...m.fresh(),...x})))
 // 初期化は古いセーブの中身を変えない
 const old=make({grass:12345,levels:{crown:3},packed:true,trips:2})
 a.equal(old.grass,12345);a.equal(old.town,1);a.equal(old.packed,undefined);a.equal(old.trips,2)
-// 回数：くさ回しは数えない
+// くさ回しと通常回転で同じように期限が近づく
 const s=make({grass:0})
-d.tick(s,{burn:true});a.equal(d.left(s),200);d.tick(s,{});a.equal(d.left(s),199)
+d.tick(s,{burn:true});a.equal(d.left(s),199);d.tick(s,{});a.equal(d.left(s),198)
 a.equal(d.collect(s,()=>0),null)
 // 返済
 s.clock=200;s.grass=d.bill(s)+10
 for(const x of [{at:2},{back:1},{omen:{}},{pending:{}},{notice:'curtain'},{burn:{last:true}},{fight:{status:'active'}}])a(!d.due({...s,...x}))
 a(d.due({...s,burn:{}}),'普段のくさ回しでは延ばせない')
 let x=d.collect(s,()=>30)
-a.equal(x.type,'paid');a.equal(s.grass,10);a.equal(s.dun,1);a.equal(s.best,1);a.equal(s.clock,0);a.equal(s.packs,1);a.equal(d.bill(s),20000)
+a.equal(x.type,'paid');a.equal(s.grass,10);a.equal(s.dun,1);a.equal(s.best,1);a.equal(s.clock,0);a.equal(s.packs,1);a.equal(d.bill(s),5500)
 s.dun=2;s.clock=200;s.grass=1e6;d.collect(s,()=>30);a.equal(s.packed,true);a.equal(s.packs,3)
 // 返済額は回を追って上がる
 const bills=Array.from({length:15},(_,dun)=>d.bill({dun,mood:100}));a.deepEqual(bills,[...bills].sort((p,q)=>p-q))
@@ -33,9 +33,9 @@ a.deepEqual(t.album,{'0-1':[1,0,0,0]});a.deepEqual(t.memos,{seven:1},'シール�
 const u=make({clock:200,grass:0});u.stones[0]={rank:3,plus:1};u.socket[0]=0
 x=d.collect(u,()=>0);a.equal(x.type,'flee');a.deepEqual(u.stones[0],{rank:3,plus:1});a.equal(u.socket[0],0)
 a.equal(d.collect(make({clock:200}),()=>0).keep,null)
-a.equal(d.collect(make({clock:200,grass:4000,stand:false}),()=>0).type,'flee')
+a.equal(d.collect(make({clock:200,grass:2000,stand:false}),()=>0).type,'flee')
 // 手動のくさ回し：止めどき・無料のAT・届いたら終わり
-const v=make({grass:4000});a(d.toggle(v));a.equal(v.burn.floor,2000)
+const v=make({grass:4000,dun:1});a(d.toggle(v));a.equal(v.burn.floor,2000)
 while(d.fuel(v));a(v.grass>=2000)
 v.at=5;const keep=v.grass;a(d.fuel(v));a.equal(v.grass,keep,'AT中は無料');v.at=0
 v.grass=1e5;a.equal(d.burnEnd(v),'goal');a(!d.fuel(v));a(d.toggle(v));a.equal(v.burn,null)

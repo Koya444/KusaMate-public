@@ -23,7 +23,7 @@
 @keyframes stride{0%,50%,100%{translate:0 0}25%,75%{translate:0 -5px}0%,100%{rotate:-3deg}50%{rotate:3deg}}
 #rival{position:absolute;right:12px;bottom:34px;width:74px;height:74px;pointer-events:none}
 #rival[data-size=elite]{width:86px;height:86px;filter:drop-shadow(0 0 4px #ff9d3d)}
-#rival[data-size=boss]{width:100px;height:100px;right:6px}
+#rival[data-size=boss]{width:100px;height:100px;right:6px;bottom:29px}
 #rival svg{position:relative;transform-origin:bottom;animation:loom 1.4s ease-in-out infinite}
 @keyframes loom{50%{translate:0 -4px;rotate:3deg}}
 #strike{position:absolute;width:64px;height:64px;left:115px;top:49px;opacity:0;clip-path:polygon(50% 0,60% 35%,99% 11%,78% 48%,100% 69%,62% 65%,51% 100%,36% 71%,0 94%,25% 55%,0 31%,39% 39%);background:radial-gradient(white 23%,#ffe75c 46%,#ff6927 70%);pointer-events:none}
@@ -72,3 +72,18 @@
 @keyframes spray{from{translate:-58px 29px;opacity:0}40%{opacity:1}to{translate:22px -55px;opacity:0}}
 @keyframes acorns{0%{translate:-42px -120px;opacity:0}46%{translate:0 0;rotate:300deg;opacity:1}100%{translate:19px -25px;rotate:420deg;opacity:0}}
 @keyframes restoreHp{0%{opacity:0}30%,62%{opacity:1}100%{translate:0 -22px;opacity:0}}
+
+#rival[data-tier="0"]{width:88px;height:88px}
+#rival[data-tier="2"]{width:104px;height:104px}
+#rival[data-tier="3"]{width:103px;height:103px;filter:drop-shadow(0 0 4px #89faff)}
+#rival[data-tier="4"]{width:104px;height:104px;filter:drop-shadow(0 0 5px #ffed99)}
+#rival[data-tier="5"]{width:104px;height:104px;filter:drop-shadow(0 0 5px #ffbb36)}
+#rival .sprig{transform-origin:64px 55px;animation:foeSway 1.9s ease-in-out infinite}
+#rival .peepers{transform-box:fill-box;transform-origin:center;animation:foeBlink 4.4s ease-in-out infinite}
+#rival .glimmer{transform-box:fill-box;transform-origin:center;animation:foeShine 1.7s ease-in-out infinite}
+#rival .glimmer:last-child{animation-delay:-.67s}
+#buddy.paused #rival *{animation-play-state:paused}
+@keyframes foeSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes foeBlink{0%,72%,76%,100%{transform:scaleY(1)}74%{transform:scaleY(.08)}}
+@keyframes foeShine{0%,100%{opacity:.35;transform:scale(.6)}50%{opacity:1;transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){#rival svg,#rival svg *{animation:none}}

@@ -28,7 +28,11 @@ const sounds=(()=>{
  }
  const hush=(ms=320)=>{for(const a of live)if(!a.paused)fade(a,ms);else live.delete(a)}
  mate.listen(s=>{
-  level=levels[s.sound]??levels.mid
+  level=s.quiet?0:(levels[s.sound]??levels.mid)
+  if(s.quiet&&s.event==='quiet'){
+   for(const pool of Object.values(pools))for(const a of pool)if(!a.paused)fade(a,120)
+   return
+  }
   if(!level||!s.active&&s.event!=='sound')hush(120)
   if(s.event==='sound')play('chance',.5,{loose:true})
  })

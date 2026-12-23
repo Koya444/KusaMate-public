@@ -4,7 +4,7 @@ let timer,ev=[]
 const ctx={Date:{now:()=>1000},require:n=>n==='electron'?{app:{getPath:()=>'.',setPath(){}}}:require(n),setTimeout:(fn,ms)=>{timer={fn,ms};return 1},clearTimeout:()=>{timer=null},ev}
 vm.runInNewContext(source+`
 save=()=>true;win={isDestroyed:()=>false,webContents:{send:(_,data)=>ev.push(data)}}
-s.total=10;debt.init(battle.init(gear.init(s)))
+s.total=10;debt.init(battle.init(gear.init(s)));daily.roll(s,()=>80)
 active=true;const roll=[1,1,0,99,0],orig=omen.settle
 omen.settle=(s,p)=>orig(s,p,()=>roll.shift())
 play(s,n=>n-1);pump()

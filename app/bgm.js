@@ -87,7 +87,7 @@ const bgm=(()=>{
   const certain=s.notice==='at'&&(s.event==='win'||s.event==='open')||s.notice==='return'&&s.event==='reveal',n=reelRules.calls(s,grade)
   grade=s.brew?.grade||0
   const battle=s.event==='win'&&s.lastBattleSpin===s.spins?s.fight:null
-  level=levels[s.bgm??'small']??levels.small
+  level=s.quiet?0:(levels[s.bgm??'small']??levels.small)
   // 突入の瞬間に待たせないよう、当たりうる場面に入ったら読み込んでおく
   if(level&&s.active){
    if((s.bgmScope??'at')!=='rush'&&(s.brew||s.back||s.fight?.status==='active'))load('at')
@@ -106,7 +106,7 @@ const bgm=(()=>{
    if(certain)sleepTimer=setTimeout(()=>{awake=drop=true;wanted=choose(s);apply()},reelRules.sure.lead(n,battle)+reelRules.sure.burst(n))
    else if(!s.pending)sleepTimer=setTimeout(()=>{awake=false;wanted=null;quick=false;apply()},6500)
   }else if(s.event==='scene'&&s.scene?.type!=='burnEnd'){awake=false;clearTimeout(sleepTimer)}
-  quick=certain||!s.active||!s.shown||s.pending?.mode==='freeze'||s.event==='scene'||!!s.hush
+  quick=s.quiet||certain||!s.active||!s.shown||s.pending?.mode==='freeze'||s.event==='scene'||!!s.hush
   wanted=choose(s)
   apply()
  })

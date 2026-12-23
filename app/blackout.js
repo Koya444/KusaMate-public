@@ -38,7 +38,7 @@ const blackout=(()=>{
   for(const a of shutter.getAnimations({subtree:true}))a.cancel()
  }
  return s=>{
-  const start=s.active&&!s.pending?.landed&&s.pending?.mode==='freeze'?s.started:0
+  const start=!s.quiet&&s.active&&!s.pending?.landed&&s.pending?.mode==='freeze'?s.started:0
   if(epoch===start)return
   epoch=start;clear()
   if(!start)return

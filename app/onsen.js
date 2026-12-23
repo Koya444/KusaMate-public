@@ -19,8 +19,7 @@ const onsen=(()=>{
   const rumor=s.slain>=4?'':s.slain>=3?(s.trips===1?'宿の噂：世界樹のヌシが目を覚ましたらしい':''):s.slain>=2?'宿の噂：千年のヌシが目を覚ましたらしい':'宿の噂：古代のヌシの奥に、もっと強いのがいるらしい'
   const story=stories[(s.trips-1)%stories.length]
   const lines=['温泉郷へ、ようこそ。',...story,rumor||'また、みんなで。']
-  const cast=[['Pappa','07_love'],['Moko','03_joy'],['Kururi','07_love']]
-  host.innerHTML=back+'<div class="bathers">'+cast.map(([d,p],i)=>'<div class="bather b'+i+'"><img draggable="false" alt="" src="cast/'+d+'/'+p+'.png">'+towel+'</div>').join('')+'</div>'+pool+'<div class="steam">'+many(9,i=>'<i style="left:'+(5+i*11)+'%;animation-delay:-'+i*.63+'s"></i>')+'</div><div class="tripNo">♨ ３匹の旅　'+s.trips+'回目</div><div class="story"></div>'
+  host.innerHTML=poolScene()+'<div class="tripNo">♨ ３匹の旅　'+s.trips+'回目'+(s.scene?.destination?'　→ '+s.scene.destination:'')+'</div><div class="story"></div>'
   const story_=host.querySelector('.story')
   host.hidden=false
   // 湯けむりのきらきらと、３匹のくつろいだ声
@@ -32,5 +31,9 @@ const onsen=(()=>{
   },i*1800)))
   timers.push(setTimeout(()=>host.animate([{opacity:1},{opacity:0}],{duration:380}),debt.hold.trip-400),setTimeout(clear,debt.hold.trip-30))
  }
- return {play,clear}
+ function poolScene(){
+  const cast=[['Pappa','07_love'],['Moko','03_joy'],['Kururi','07_love']]
+  return back+'<div class="bathers">'+cast.map(([d,p],i)=>'<div class="bather b'+i+'"><img draggable="false" alt="" src="cast/'+d+'/'+p+'.png">'+towel+'</div>').join('')+'</div>'+pool+'<div class="steam">'+many(9,i=>'<i style="left:'+(5+i*11)+'%;animation-delay:-'+i*.63+'s"></i>')+'</div>'
+ }
+ return {play,clear,poolScene}
 })()

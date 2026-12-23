@@ -28,7 +28,7 @@ const signal=(()=>{
   document.body.dataset.sky=p?.phase??(s.back?1:s.phase??0)
   document.body.classList.toggle('afterglow',!!s.back)
   document.body.classList.toggle('curtain',s.notice==='curtain')
-  if(!s.active||p?.mode==='freeze'){
+  if(s.quiet||!s.active||p?.mode==='freeze'){
    cancel();epoch=undefined;document.body.dataset.heat='';return
   }
   if((s.event==='reveal'||s.event==='win')&&s.notice==='return'){

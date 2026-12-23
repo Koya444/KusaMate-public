@@ -6,8 +6,8 @@ const fortune=(()=>{
   {name:'夕暮れ',seven:3,triple:30,pair:65},
   {name:'夜',seven:6,triple:55,pair:85}
  ]
- function next(phase,age,draw){
-  const advance=phase===0?(age>=14||age>=8&&draw(4)===0):age>=(phase===1?3:5)
+ function next(phase,age,draw,nightExit=22){
+  const advance=phase===0?(age>=14||age>=8&&draw(4)===0):phase===1?age>=3:age>=10||age>=2&&draw(100)<nightExit
   return advance?{phase:(phase+1)%3,age:0}:{phase,age}
  }
  // Weights out of 10,000 spins. Rows: 777, triple, pair, miss.

@@ -20,7 +20,7 @@ const say=async x=>{hear({...base,...x});await settle();run(1000);return ctx.bgm
  a.equal(await say({at:12,rush:3}),'gold');a.equal(ctx.bgm.tracks.gold.el.currentTime,29);a(at.paused)
  a.equal(await say({at:9,rushTotal:7}),'gold','ラッシュ後もATが終わるまで歌')
  a.equal(await say({at:9,bgmScope:'rush'}),null);a.equal(await say({back:3}),'at')
- for(const x of [{at:5,bgm:'off'},{at:5,shown:false},{at:5,active:false},{at:5,pending:{mode:'freeze'}},{back:1,notice:'curtain'},{at:5,event:'scene',scene:{type:'paid'}}]){a.equal(await say({at:5}),'at');a.equal(await say(x),null,JSON.stringify(x));a(at.paused)}
+ for(const x of [{at:5,quiet:true,event:'quiet'},{at:5,bgm:'off'},{at:5,shown:false},{at:5,active:false},{at:5,pending:{mode:'freeze'}},{back:1,notice:'curtain'},{at:5,event:'scene',scene:{type:'paid'}}]){a.equal(await say({at:5}),'at');a.equal(await say(x),null,JSON.stringify(x));a(at.paused)}
  a.equal(await say({at:5}),'at');a.equal(await say({at:5,event:'win',pending:null}),'at')
  run(4000);a.equal(ctx.bgm.playing(),'at','演出の間は続く');run(3500);a.equal(ctx.bgm.playing(),null,'ストック切れで消える');a(at.paused)
  a.equal(await say({at:5,event:'tap',pending:null}),null,'クリックだけでは鳴らない')

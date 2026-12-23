@@ -1,11 +1,12 @@
 const cycle=require('./cycle')
-const fortune=require('./fortune')
+const fortune=require('./fortune'),daily=require('./daily')
 const battle=require('./battle'),gear=require('./gear')
 const {randomInt}=require('node:crypto')
 const fresh=()=>({hero:0,enabled:false,asked:false,top:true,total:0,grass:0,spins:0,faces:[0,2,3],pending:null})
 const stock=s=>Math.floor(s.total/10)+(s.extra||0)-s.spins
 function play(s,draw=randomInt){
  if(s.omen||s.brew?.ripe||s.notice==='curtain'||s.pending||stock(s)<1)return false
+ const config=daily.rules(s)
  const phase=s.at?2:s.back?1:s.phase??0
  // 通常時は、夜でも静かに回る。夜の熱さはヌシの来やすさのほうにある
  const calm=!s.at&&!s.back&&!battle.active(s),luck=calm?0:phase
@@ -32,22 +33,24 @@ function play(s,draw=randomInt){
  s.pending.whiff=row===3&&s.pending.cue>0
  if(s.at){
   s.pending.at=true
-  for(const item of [s.pending,s.pending.triple,s.pending.other])if(item)item.value*=cycle.pay
-  s.pending.boosts=cycle.boosts(draw,!!s.rush)
+  for(const item of [s.pending,s.pending.triple,s.pending.other])if(item)item.value*=cycle.pay*(s.upper?2:1)
+  s.pending.boosts=cycle.boosts(draw,!!s.rush,s.upper)
  }else if(s.back){
-  s.pending.backRoll=draw(96)
-  s.pending.rescue=s.back===1&&draw(8)===0
- }else s.pending.next=fortune.next(phase,(s.age||0)+1,draw)
+  s.pending.backRoll=draw(config.back)
+  s.pending.rescue=s.back===1&&draw(config.back)<12
+ }else s.pending.next=fortune.next(phase,(s.age||0)+1,draw,config.nightExit)
  fortune.show(s.pending,draw)
- if(s.at&&!s.rush){
+ if(s.at&&!s.rush&&!battle.active(s)){
   s.pending.rushHit=cycle.ticket(s.pending,draw)
   cycle.temper(s,s.pending)
+  if(s.at>1&&!s.upper&&!s.challenged&&a>=seven)s.pending.kingHit=draw(s.lure?5:10)===0
  }
  if(battle.active(s))Object.assign(s.pending,{run:s.run,...gear.total(s)})
  const gem=gear.gem(s)
  if(gem?.id===2)s.pending.pairGem=gem.power
  if(gem?.id===3)s.pending.healGem=gem.power
- if(battle.active(s)&&s.fight.cz){s.pending.atk+=12;s.pending.guts=draw(4)===0}
+ if(battle.active(s)&&s.fight.king)s.pending.atk+=12
+ if(battle.active(s)&&s.fight.cz){s.pending.atk+=s.fight.charm?27:12;s.pending.guts=draw(100)<config.guts}
  return true
 }
 function finish(s,draw=randomInt){

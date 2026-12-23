@@ -14,15 +14,13 @@ const stickerArt=(()=>{
  // 取り立て屋のカラス。丸めがね・帽子・帳簿。
  const crow=(happy=true)=>'<svg viewBox="0 0 120 120" width="100%" height="100%"><g stroke="#1d1626" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#f0a63a" d="M46 104L40 114M52 106V115M70 106V115M76 104L82 114"/><path fill="#4a4262" d="M60 26Q96 26 97 70Q96 108 60 108Q24 108 23 70Q24 26 60 26Z"/><path fill="#6b6189" stroke="none" d="M60 62Q80 62 80 84Q78 102 60 102Q42 102 40 84Q40 62 60 62Z"/><path fill="#3a3350" d="M24 66Q6 74 10 96Q24 98 32 84Z"/><path fill="#3a3350" d="M96 66Q112 72 106 90Q96 94 88 82Z"/><path fill="#27203a" d="M30 32H90V39H30ZM40 32L43 8H77L80 32Z"/><path fill="#e2574c" stroke="none" d="M42 24H78L79 30H41Z"/><circle cx="46" cy="52" r="10" fill="#fff"/><circle cx="74" cy="52" r="10" fill="#fff"/><path fill="none" d="M56 51Q60 48 64 51"/>'+(happy?'<path fill="none" d="M41 53Q46 47 51 53M69 53Q74 47 79 53"/>':'<path stroke-width="6" d="M48 53V54M72 53V54"/><path fill="none" d="M37 41L53 46M83 41L67 46"/>')+'<path fill="#f0a63a" d="M50 62Q60 56 70 62L60 76Z"/><path fill="#c9503f" d="M78 74L104 70 107 96 81 100Z"/><path fill="#fff6dc" stroke-width="2.5" d="M83 79L101 76 102 84 84 87Z"/></g></svg>'
  const hero=(h,p)=>'<img alt="" draggable="false" src="cast/'+dirs[h]+'/'+files[p]+'.png">'
- const memoArt={saved:()=>hero(2,2),old:()=>foe(2),thousand:()=>foe(2),world:()=>foe(2),seven:()=>'<b>777</b>',freeze:()=>hero(0,5),rush:()=>hero(1,2),back:()=>hero(2,4),trip:()=>hero(0,6),paid:()=>crow(),tough:()=>crow(false),flee:()=>hero(1,3)}
- const tint={old:0,thousand:150,world:62}
+ const memoArt={saved:()=>hero(2,2),old:()=>foe(2,2),thousand:()=>foe(2,3),world:()=>foe(2,4),seven:()=>'<b>777</b>',freeze:()=>hero(0,5),rush:()=>hero(1,2),back:()=>hero(2,4),trip:()=>hero(0,6),paid:()=>crow(),tough:()=>crow(false),flee:()=>hero(1,3)}
  function town(t,i,finish=0){
   const v=stickers.info(t,i),[a,b]=stickers.towns[t].sky
   return '<div class="sticker f'+finish+'" style="--a:'+a+';--b:'+b+'"><div>'+(v.kind==='hero'?hero(v.hero,v.pose):v.kind==='foe'?foe(v.id):marks[t])+'</div></div>'
  }
  function memo(id){
-  const turn=tint[id]
-  return '<div class="sticker memo"><div'+(turn?' style="filter:hue-rotate('+turn+'deg)"':'')+'>'+memoArt[id]()+'</div></div>'
+  return '<div class="sticker memo"><div>'+memoArt[id]()+'</div></div>'
  }
  return {town,memo,marks,crow,hero}
 })()

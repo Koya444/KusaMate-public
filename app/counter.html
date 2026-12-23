@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><title>データカウンター</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="counter.css">
+<header><h1><svg width="23" height="21" viewBox="0 0 23 21"><path d="M2 18h19M3 14l6-7 4 4 7-9M14 2h6v6" fill="none" stroke="#ffda85" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>データカウンター</h1><time id="date"></time></header>
+<section class="meters">
+ <div>AT初当たり<b id="rate"></b><span id="at"></span></div>
+ <div>CZ突破率<b id="cz"></b><span id="wins"></span></div>
+ <div>引き戻し率<b id="back"></b><span id="returns"></span></div>
+</section>
+<section class="strip">
+ <div>総回転<b id="games"></b></div><div>通常区間<b id="normal"></b></div><div>初当たり間<b id="since"></b></div><div>極AT<b id="upper"></b></div>
+</section>
+<section class="graph">
+ <div class="row"><strong id="amount"></strong><div class="tabs"><button id="wallet" aria-pressed="true">所持増減</button><button id="play" aria-pressed="false">遊技収支</button></div></div>
+ <svg id="chart" viewBox="0 0 394 133" role="img" aria-label="くさの増減グラフ。黄色い三角は直近のAT初当たり"></svg>
+ <div id="caption"></div>
+</section>
+<section class="guide">
+ <div class="row"><button class="selected" id="compare">設定別の目安</button><button id="log">初当たり履歴</button><span id="tag"></span></div>
+ <table><thead id="head"></thead><tbody id="rows"></tbody></table>
+ <div id="help"></div>
+</section>
+<section class="signs"><b>今日の設定示唆</b><div id="hints"></div></section>
+<script src="counter-view.js"></script></html>

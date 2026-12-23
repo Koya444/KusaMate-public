@@ -22,11 +22,12 @@ const reelRules=(()=>{
   return 1080+delay(p)
  }
  // 残りが多いATの7。回転は増えず、大量のくさが降る（cycle.temper）
- const windfall=s=>s.at>0&&!s.added&&!!s.faces?.every(x=>x===4)
+ const windfall=s=>s.at>0&&!(s.fight?.king&&s.lastBattleSpin===s.spins)&&!s.added&&!!s.faces?.every(x=>x===4)
  function after(s,p){
   const battle=s.lastBattleSpin===s.spins
   const special=battle&&s.fight?.special
   return Math.max(740,
+   s.notice==='upper'?6550:0,
    s.notice==='at'?ceremony(p.mode==='freeze'?5:3,battle?s.fight:null)+150:0,
    s.result?1050:0,windfall(s)?4000:0,p.cue?1060:0,
    p.replaying?1620:0,p.mode==='freeze'?4100:0,

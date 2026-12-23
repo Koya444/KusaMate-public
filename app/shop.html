@@ -48,6 +48,13 @@ footer button:last-child:enabled{background:#ffcb60;color:#583508;box-shadow:0 3
 #gemActions button{height:38px}
 #stoneHelp{font-size:12px;margin:7px 0;color:#6c614e}
 #badge{cursor:pointer}
+#slots button{font-size:13px}
+#charms{margin-top:14px}
+#charms button{display:flex;align-items:center;text-align:left;width:100%;padding:14px 9px;margin:9px 0;gap:9px;background:#fff2cb;border:2px solid #ebc36c}
+#charms button:disabled{background:#f3efe5;border-color:#ddd6c4}
+#charms strong{margin-left:auto;font-size:13px}
+#charms b{font-size:23px}
+#charms p{font-size:12px;text-align:center}
 </style>
 <header>装備のお店 <span id="money"></span></header>
 <main>
@@ -57,7 +64,7 @@ footer button:last-child:enabled{background:#ffcb60;color:#583508;box-shadow:0 3
 <article><span id="lastGem"></span><span id="dust"></span></article>
 <div id="stones"></div><div id="stoneInfo"></div><footer id="gemActions"></footer>
 <div id="stoneHelp">３匹で共有 ・ 重複は結晶に自動変換</div></div>
-<div id="regular"><nav id="cards"></nav>
+<div id="charms" hidden></div><div id="regular"><nav id="cards"></nav>
 <article><span id="title"></span><span id="level"></span></article>
 <div id="effect"></div>
 <div id="stats" style="font-size:13px;margin:0 0 9px;color:#965023"></div><footer></footer><div id="msg" role="status"></div>

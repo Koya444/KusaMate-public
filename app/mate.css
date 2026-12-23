@@ -86,3 +86,7 @@ header button svg{pointer-events:none}
 @keyframes perk{from{scale:.2}60%{scale:1.3}}
 #brush.quiet{animation:quietTufts .5s ease-in both}
 @keyframes quietTufts{to{opacity:0;scale:1 .12;translate:0 3px}}
+
+#info{background:transparent;color:inherit;padding:0;line-height:19px;white-space:nowrap}
+#info:hover{text-decoration:underline}
+#dock div{display:flex;white-space:nowrap}

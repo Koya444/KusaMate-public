@@ -17,8 +17,6 @@
 .stacked #onsen .bather{width:98px;height:98px;margin:0 -12px}
 .stacked #onsen .pool{height:116px}
 .stacked #onsen .story{white-space:normal;width:90%;text-align:center;bottom:22px;font-size:13px;padding:4px 8px;text-wrap:balance;word-break:auto-phrase}
-#rival[data-tier='3']{width:106px;height:106px;filter:hue-rotate(150deg) saturate(.85) drop-shadow(0 0 5px #7fe6ff)}
-#rival[data-tier='4']{width:112px;height:112px;filter:hue-rotate(62deg) saturate(1.25) brightness(1.08) drop-shadow(0 0 7px #ffe36b)}
 @keyframes onsenIn{from{opacity:0;scale:.94}}
 @keyframes onsenBob{50%{translate:0 4px}}
 @keyframes onsenSteam{0%{opacity:0;transform:none}25%{opacity:.5}100%{opacity:0;transform:translate(14px,-110px) scale(2.1)}}

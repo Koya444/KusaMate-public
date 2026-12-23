@@ -13,9 +13,9 @@ function buttons(el,rows,fn,selected){
   return b
  }))
 }
-let gemView=false,focusGem=0
+let charmView=false,gemView=false,focusGem=0
 function showGem(id){
- gemView=true;focusGem=id;trying=false;render()
+ charmView=false;gemView=true;focusGem=id;trying=false;render()
 }
 function renderGems(){
  const v=gear.gem(s,focusGem),h=s.hero,held=s.socket[h],last=s.find
@@ -35,7 +35,17 @@ function renderGems(){
  buttons(bar,[on?'外す':'装備する',cost?'研磨　◆ '+cost:'研磨 MAX'],i=>mate.act({type:i?'polish':on?'removeGem':'socket',hero:h,gem:focusGem,rank:v.rank,plus:v.plus}))
  bar.lastChild.disabled=!cost||s.dust<cost
 }
+function renderCharms(){
+ const bar=$('charms')
+ buttons(bar,gear.charms.map(({name,effect,key,price},i)=>'<b>'+(i?'🔔':'🧧')+'</b><span>'+name+'<small>'+effect+'</small></span><strong>'+(s[key]?'準備済み':price+' くさ')+'</strong>'),i=>mate.act({type:'charm',key:gear.charms[i].key}))
+ gear.charms.forEach(({key,price},i)=>bar.children[i].disabled=!!s[key]||s.grass<price)
+ const note=document.createElement('p')
+ note.textContent='各１個まで。対象の敵が決まると自動で使います。'
+ bar.append(note)
+}
 function select(slot){
+ charmView=slot===4
+ if(charmView){gemView=trying=false;return render()}
  if(slot===3)return showGem(s.find?.id??s.socket[s.hero]??0)
  gemView=false
  pick=item(s.outfits[s.hero][slot])||gear.items.find(it=>it.slot===slot)
@@ -53,9 +63,11 @@ function render(){
  const stone=gear.gem(s)
  if(stone&&!trying)$('badge').textContent=names[h]+' ・ '+stone.name
  $('badge').onclick=()=>showGem(stone?.id??s.find?.id??0)
- buttons($('slots'),[...gear.slots,'◆ 魔石'],select,gemView?3:slot)
- $('regular').hidden=gemView
+ buttons($('slots'),[...gear.slots,'◆ 魔石','お守り'],select,charmView?4:gemView?3:slot)
+ $('regular').hidden=gemView||charmView
  $('cabinet').hidden=!gemView
+ $('charms').hidden=!charmView
+ if(charmView)return renderCharms()
  if(gemView)return renderGems()
  const rows=gear.items.filter(i=>i.slot===slot)
  buttons($('cards'),rows.map(it=>{
@@ -78,6 +90,10 @@ mate.listen(data=>{
  s=data
  $('money').textContent=s.grass.toLocaleString()+' くさ'
  if(old&&old.town!==s.town)return select(pick?.slot||0)
+ if(charmView){
+  if(old.hero!==s.hero||old.grass!==s.grass||old.fang!==s.fang||old.lure!==s.lure)render()
+  return
+ }
  if(gemView){
   if(old.hero!==s.hero||old.find?.spin!==s.find?.spin||s.event==='gear'||s.event==='rejected')render()
   return

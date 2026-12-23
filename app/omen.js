@@ -4,12 +4,12 @@ const cycle=require('./cycle'),battle=require('./battle')
 function settle(s,p,draw){
  const previous=s.fight,run=s.run
  cycle.complete(s,p,draw)
- const real=s.notice==='encounter'
+ const real=s.notice==='king'||s.notice==='encounter'
  if(s.brew)return
  if(!real){
   if(s.notice||p.at||p.backRoll!==undefined||p.run!==undefined||battle.active(s)||s.reserved||draw(20)!==0)return
  }
- const chance=real?50:20
+ const chance=s.notice==='king'?100:real?50:20
  s.omen={strong:draw(100)<chance,notice:s.notice}
  if(real){
   s.omen.fight=s.fight

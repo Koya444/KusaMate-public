@@ -7,7 +7,12 @@ const harvest=(()=>{
  const windmill='<svg class="mill" viewBox="0 0 80 80"><path fill="#bd5222" d="M24 79L29 33 40 20 51 33 56 79Z"/><path fill="#fff2a3" d="M28 77L32 38H48L52 77Z"/><path fill="#89422d" d="M36 77V64Q40 58 44 64V77"/><g fill="#fff7cb" stroke="#914424" stroke-width="1.5">'+many(4,i=>'<path transform="rotate('+i*90+' 40 38)" d="M40 38V3H50L46 29H40"/>')+'<circle cx="40" cy="38" r="4" fill="#f6a33c"/></g></svg>'
  const wheat='<svg viewBox="0 0 280 40">'+field+'</svg>'
  const glitter='<svg class="pollen" viewBox="0 0 232 160" fill="#fffcca">'+many(21,i=>'<g transform="translate('+(i*83%232)+' '+(8+i*71%131)+') scale('+(0.32+i%4*.16)+')" style="--beat:-'+(i*.31)+'s">'+ray+'</g>')+'</svg>'
- scene.innerHTML=windmill+'<div class="wheat">'+wheat+wheat+'</div><div class="team"></div>'+glitter
+ function clouds(speed){
+  const tile='<svg viewBox="0 0 260 80">'+many(13,i=>'<circle cx="'+(10+i*20)+'" cy="'+(45+Math.sin(i*1.45)*12)+'" r="'+(20+i%3*4)+'" fill="currentColor"/>')+'<path fill="currentColor" d="M0 51H260V80H0Z"/></svg>'
+  return '<div class="bank '+speed+'">'+tile+tile+'</div>'
+ }
+ const sky='<div class="firmament"><div class="corona"></div><div class="aurora"></div>'+many(7,i=>'<i style="--y:'+(5+i*10)+'px;--lag:-'+i*.83+'s;--speed:'+(3+i%3*.71)+'s"></i>')+clouds('far')+clouds('near')+'</div>'
+ scene.innerHTML=sky+windmill+'<div class="wheat">'+wheat+wheat+'</div><div class="team"></div>'+glitter+'<div class="skyLabel">天穹草原 <b>×10</b></div>'
  const team=scene.querySelector('.team')
  let links=[],signature='',entry,clearAward,previous
  function cast(s,h,joy){
@@ -37,10 +42,10 @@ const harvest=(()=>{
  }
  function panel(s,sum,n){
   const last=s.notice==='rushEnd',start=s.notice==='rush',rush=!!s.rush||last
-  const header=start?'豊穣ラッシュ突入':last?'豊穣ラッシュ 最終G':rush?'豊穣ラッシュ':'黄金草原'
+  const header=start?'豊穣ラッシュ突入':last?'豊穣ラッシュ 最終G':rush?'豊穣ラッシュ':s.upper?'天穹草原':'黄金草原'
   // ラッシュは残り回転を玉で、合計を数字で見せる
-  const sub=rush?'●'.repeat(s.rush||0)+'○'.repeat(3-(s.rush||0))+(start?'':'　＋'+(s.rushTotal-s.added+sum)+'G'):'AT '+(s.at-s.added+sum)+'G'
-  award.className=(rush?'festival ':'')+(sum>=10?'jackpot ':'')+(sum>=30?'blast':'')
+  const sub=s.converted?'上限分 ＋'+s.converted.toLocaleString()+'くさ':rush?'●'.repeat(s.rush||0)+'○'.repeat(3-(s.rush||0))+(start?'':'　＋'+(s.rushTotal-s.added+sum)+'G'):'AT '+(s.at-s.added+sum)+'G'
+  award.className=(s.upper?'heaven ':'')+(rush?'festival ':'')+(sum>=10?'jackpot ':'')+(sum>=30?'blast':'')
   award.setAttribute('aria-label',header+' ＋'+s.added+'G　'+sub)
   award.innerHTML='<div class="prize"><div class="beams"></div><div class="prism"></div><div class="confetti">'+many(32,i=>'<span style="left:'+i*47%101+'%;top:'+i*61%97+'%;--turn:'+i*97+'deg;--dt:-'+(i%9)*.13+'s"></span>')+'</div><div class="medal">'+many(3,i=>'<div class="pal p'+i+'">'+cast(s,(s.hero+i+1)%3,true)+'</div>')+'</div>'+number(sum)+'<div class="gainSub">'+sub+'</div><div class="foilSweep"></div></div>'
   award.hidden=false
@@ -57,28 +62,39 @@ const harvest=(()=>{
   }
   prize.animate(Array.from({length:10},(_,i)=>({translate:i%9?(i%2?1:-1)*power*(1-i/10)+'px '+((i%3)-1)*power*.8*(1-i/10)+'px':'0 0'})),{duration:power>8?460:280,delay})
  }
+ function ascend(s){
+  const bonus=s.entryG===0?'上限50G':'＋'+(s.entryG??5)+'G'
+  award.className='ascension'
+  award.setAttribute('aria-label','天穹草原　'+bonus+'　配当10倍　豊穣ラッシュ３G')
+  award.innerHTML='<div class="zenith">'+sky+'<div class="crownRay"></div><strong>天穹草原</strong><div class="skyTeam">'+many(3,i=>'<div class="pal" style="--i:'+i+'">'+cast(s,(s.hero+2+i)%3,true)+'</div>')+'</div><b>'+bonus+'　×10</b><small>豊穣ラッシュ ３G'+(s.converted?'　＋'+s.converted.toLocaleString()+'くさ':'')+'</small></div>'
+  award.hidden=false
+  clearTimeout(clearAward)
+  clearAward=setTimeout(()=>{award.hidden=true;award.replaceChildren()},3750)
+ }
  function show(s){
+  stage.classList[s.upper?'add':'remove']('celestial')
   dress(s)
   scene.hidden=false
   stage.classList.add('parade')
  }
  const update=s=>{
-  if(!s.active||s.pending||!s.at){
+  if(s.quiet||!s.active||s.pending||!s.at){
    award.hidden=true
    clearTimeout(clearAward);links.forEach(clearTimeout)
   }
-  if(!s.at){
+  if((s.quiet||!s.active)&&entry){clearTimeout(entry);entry=null}
+  if(!s.at||s.rustle||s.fight?.king&&s.fight.status==='active'){
    clearTimeout(entry);entry=null;signature='';previous=0
-   stage.classList.remove('parade')
+   stage.classList.remove('parade','celestial')
    scene.hidden=true
    return
   }
-  if(s.notice==='at'&&s.event==='win'&&!previous){
-   const ms=s.fight?.special?2600:930
-   entry=setTimeout(()=>{entry=null;show(s)},ms)
+  if(!s.quiet&&s.event==='win'&&(s.notice==='upper'||s.notice==='escape'||s.notice==='at'&&!previous)){
+   const ms=s.fight?.special?2600:1000
+   entry=setTimeout(()=>{entry=null;show(s);if(s.active&&s.notice==='upper')ascend(s)},ms)
   }else if(!entry)show(s)
   previous=s.at
-  if(s.event==='win'&&s.added>0)announce(s)
+  if(!s.quiet&&s.event==='win'&&s.added>0)announce(s)
  }
  return Object.assign(update,{number,cast})
 })()

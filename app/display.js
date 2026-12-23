@@ -5,10 +5,10 @@ function stopped(t,mode){
  if(mode==='freeze')return reelRules.ice.stops.filter(x=>t>=x).length
  return t>=850?(mode==='aim'||t<1030?2:3):t>=680?1:0
 }
-function paint(ids,elapsed=2000,mode,pending){
+function paint(ids,elapsed=2000,mode,pending,quiet=false){
  reels.forEach((c,i)=>{
  const f=Math.min(1,elapsed/(680+175*i+(pending?reelRules.delay(pending):0)))
- let y=8*(1-f)**1.65,face=ids[i],size=5
+ let y=(quiet?2:8)*(1-f)**1.65,face=ids[i],size=5
  if(mode==='aim'&&i===2){
   face=ids[0];size=3
   y=reelRules.position(elapsed)+Math.max(0,900-elapsed)/130

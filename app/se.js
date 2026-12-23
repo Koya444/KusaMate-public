@@ -93,7 +93,13 @@ const se=(()=>{
   const wait=!turn?0:won?(f.special?reelRules.skillHit:0)+1300:fight(s,f)+(f.status==='active'?0:1300)
   // 「フィーバー！！」と叫ぶのは、豊穣ラッシュに突入した瞬間だけ
   if(s.notice==='rush')snd(260,'fever',1)
-  if(s.result==='freeze'&&won){}
+  if(s.notice==='upper'){
+   const lead=f.special?2600:1000
+   snd(lead,'swell',.48);snd(lead+720,'flare',.64)
+   for(let i=0;i<3;i++)snd(lead+970+i*175,'sparkle',.36,.85+i*.2)
+   snd(lead+1640,'addbig',.6);snd(lead+2180,'yatta',.5)
+  }
+  else if(s.result==='freeze'&&won){}
   else if(s.result==='freeze'){snd(0,'flare',.6);for(let i=0;i<3;i++)snd(180+i*170,'voice'+(s.hero+1+i)%3,.45,1.1+.06*i);for(let i=0;i<4;i++)snd(250+i*620,'payout',.55-.06*i,1+i*.06)}
   else if(reelRules.windfall(s)){
    snd(0,'impact',.9);snd(90,'flare',.6);for(let i=0;i<5;i++)snd(220+i*560,'payout',.62-.05*i,1+i*.07)
@@ -132,7 +138,7 @@ const se=(()=>{
  mate.listen(s=>{
   const before=now
   now=s
-  if(!s.active){clear();clearInterval(ticker);spinKey='';return}
+  if(s.quiet||!s.active){clear();clearInterval(ticker);spinKey='';return}
   if(s.pending&&['spin','revive'].includes(s.event))spin(s)
   // 最後の１つを手で止めると、すぐ結果に進むので、ここで止まる音を鳴らす
   if(s.event==='win'&&before?.pending&&mask!==7&&s.result!=='freeze'&&reelsOn(s)){play('stop',.34*soft(s),.9);mask=7}
@@ -167,6 +173,7 @@ const se=(()=>{
   if(s.event==='reveal'){
    clear()
    if(s.notice==='return'){sure(false);grand(s,3)}
+   else if(s.hint)play('sparkle',.4,s.hint==='nap'||s.hint==='bath'?.86:1.16)
    else play('replay',.32,.55)
   }
   if(before&&s.event==='switch')play('voice'+s.hero,.4)

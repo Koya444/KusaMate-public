@@ -5,7 +5,7 @@ const debt=(()=>{
  const album=typeof stickers==='undefined'?require('./stickers'):stickers
  const period=200,packGap=100,tripAt=3
  // 前半は装備づくりの余裕を残し、後半は普段の収入ぎりぎりで少しずつ苦しくなる
- const bills=[5000,20000,32000,37000,40000,43000],rise=1.06
+ const bills=[2300,5500,11000,17000,24000,30000],rise=1.06
  const round=n=>n<10000?Math.round(n/100)*100:Math.round(n/1000)*1000
  // 取り立て屋の機嫌で±30%ぶれる。金額は前回の取り立て直後に決まっていて、ずっと見えている。
  const bill=s=>{const n=s.dun||0;return round((bills[n]??bills.at(-1)*rise**(n-bills.length+1))*(s.mood??100)/100)}
@@ -17,13 +17,22 @@ const debt=(()=>{
  function init(s){
   if(s.town===undefined)delete s.packed
   s.town??=1;s.dun??=0;s.clock??=0;s.best??=0;s.flights??=0;s.extra??=0
-  s.burn??=null;s.stopAt??='half'
+  s.burn??=null
+  if(s.burn?.goal)s.burn.goal=bill(s)
+  s.stopAt??='half'
   s.stand??=true;s.stood??=false
   return album.init(s)
  }
- // くさ回しの回転は数えない。数えると、締切前に回す意味がなくなる。
- function tick(s,p){
-  if(!p.burn)s.clock=(s.clock||0)+1
+ // 消費元によらず、停止した１回転につき１つ進む。決着待ちも最後の勝負も期限は０のまま。
+ function tick(s){
+  s.clock=Math.min(period,(s.clock||0)+1)
+ }
+ function travel(s){
+  if(!s.packed||busy(s))return null
+  s.packed=false
+  s.trips=(s.trips||0)+1
+  s.town++
+  return {type:'trip',destination:album.towns[album.page(s)].name}
  }
  const packCost=s=>3000+500*(s.dun||0)
  // 次の取り立て分は必ず残し、余ったくさだけでシール袋を買う
@@ -45,7 +54,7 @@ const debt=(()=>{
   const out={type:'flee',bill:bill(s),grass:s.grass,dun:s.dun,record:s.dun>s.best,keep,from:album.page(s)}
   s.best=Math.max(s.best,s.dun)
   Object.assign(s,{grass:0,levels:{},outfits:[0,1,2].map(()=>[null,null,null]),stones:Array(6).fill(null),socket:[null,null,null],dust:0,find:null,
-   wins:[0,0,0],cleared:[0,0],bossLosses:0,fight:null,reserved:false,drought:0,brew:null,burn:null,stood:false,packed:false,packs:0,dun:0,clock:0,town:s.town+1,flights:s.flights+1})
+   fang:false,lure:false,challenged:false,upper:false,wins:[0,0,0],cleared:[0,0],bossLosses:0,fight:null,reserved:false,drought:0,brew:null,burn:null,stood:false,packed:false,packs:0,dun:0,clock:0,town:s.town+1,flights:s.flights+1})
   delete s.slain
   temper(s,draw)
   if(keep?.id){s.levels[keep.id]=keep.lv;s.outfits[s.hero][gears.items.find(i=>i.id===keep.id).slot]=keep.id}
@@ -70,7 +79,7 @@ const debt=(()=>{
   const record=s.dun>s.best
   s.best=Math.max(s.best,s.dun)
   s.packs+=1+Math.floor(s.dun/3)
-  if(s.dun===tripAt)s.packed=true
+  if(s.dun%tripAt===0)s.packed=true
   return {type:'paid',cost,dun:s.dun,record,next:bill(s)}
  }
  // くさ回し１回の値段。着けている装備の実測の見返りより、少しだけ高くしてある（ev-burn.cjsで確認できる）。
@@ -104,6 +113,6 @@ const debt=(()=>{
  }
  // 場面の長さ（ミリ秒）。この間は回転を待ち、クリックはストックに貯まる。
  const hold={paid:4600,flee:9000,pack:3800,stand:3000,trip:7600}
- return {hold,period,tripAt,packGap,init,bill,left,busy,due,tick,packCost,canPack,buyPack,gift,collect,price,free,toggle,burnEnd,fuel}
+ return {hold,period,tripAt,packGap,init,bill,left,busy,due,tick,travel,packCost,canPack,buyPack,gift,collect,price,free,toggle,burnEnd,fuel}
 })()
 if(typeof module!=='undefined')module.exports=debt

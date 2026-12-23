@@ -8,7 +8,7 @@ a.deepEqual(hit(80,{},2).boosts,b(),'ラッシュの最中は変えない')
 p=hit(80,{faces:[2,2,2]});a.deepEqual(p.boosts.cherry,[]);a.equal(p.value,500)
 // 実際に回して、残り80からの長さと、７のくさを確かめる
 let seed=7;const draw=n=>Math.floor(((seed=Math.imul(seed,1664525)+1013904223>>>0)/2**32)*n);let spins=0,rain=0;const N=400
-for(let i=0;i<N;i++){const s={...m.fresh(),total:1e9,at:80,atTotal:0}
+for(let i=0;i<N;i++){const s={...m.fresh(),total:1e9,challenged:true,at:80,atTotal:0}
  while(s.at){const left=s.at,rush=s.rush;a(m.play(s,draw));const p=s.pending;m.finish(s,draw);c.complete(s,p,draw);spins++
   if(r.windfall(s)){rain++;a(left>c.rich&&!rush&&p.value>=3000);a(r.after(s,p)>=4000)}}}
 a(rain>N);a(spins/N>105&&spins/N<160,'残り80から平均'+spins/N)

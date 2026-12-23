@@ -5,7 +5,7 @@ const gear=require('./gear'),debt=require('./debt'),stickers=require('./stickers
 const battle=require('./battle')
 const cycle=require('./cycle'),omen=require('./omen')
 const {randomInt}=require('node:crypto')
-const rules=require('./reels')
+const rules=require('./reels'),daily=require('./daily'),counter=require('./counter')
 let rustling=false,resting=null
 // 答えの直前。画面を止め、次のクリックで開く。judged：もう開いた回転
 let hush=null,judged=-1
@@ -18,6 +18,7 @@ const file=path.join(dir,'progress.json'),names=['もこ','カッパ','くるり
 let s=fresh(),win,tray,proc,active=false,quitting=false,err='',timer,queue,loadError=false
 function save(){
  if(loadError)return
+ counter.sample(s)
  try{fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(file+'.tmp',JSON.stringify(s));fs.renameSync(file+'.tmp',file);return true}
  catch{err='保存できません'}
 }
@@ -27,7 +28,7 @@ function resumeField(){
  pump()
 }
 function send(event='state',amount=0,extra){
- if(win&&!win.isDestroyed())win.webContents.send('data',{...s,fieldHand,omen:undefined,brew:s.brew?{step:s.brew.step,total:s.brew.total,grade:s.brew.grade}:null,hush:hush?.kind||'',rustle:rustling?(s.omen.strong?2:1):0,eventOpen:inEvent(),view,active,err,event,amount,started,shown:win.isVisible?.()!==false&&!win.isMinimized?.(),scene:null,stuck:null,warn:0,...extra})
+ if(win&&!win.isDestroyed())win.webContents.send('data',{...s,daily:undefined,report:view==='counter'&&event!=='tap'?counter.report(s):undefined,fieldHand,omen:undefined,brew:s.brew?{step:s.brew.step,total:s.brew.total,grade:s.brew.grade}:null,hush:hush?.kind||'',rustle:rustling?(s.omen.strong?2:1):0,eventOpen:inEvent(),view,active,err,event,amount,started,shown:win.isVisible?.()!==false&&!win.isMinimized?.(),scene:null,stuck:null,warn:0,...extra})
 }
 function dimensions(layout){
  return layout==='vertical'?{width:244,height:342}:{width:450,height:176}
@@ -79,18 +80,19 @@ function settle(){
   return
  }
  if(judged!==s.spins&&battle.decisive(s)){hold('judge');return}
- const p=s.pending,reward=p.value
+ const p=s.pending,reward=p.value,before=s.grass
  finish(s)
  omen.settle(s,p,randomInt)
+ counter.settled(s,p,before)
  if(!battle.active(s))fieldHand=false
- if(p.run===s.run&&s.lastBattleSpin===s.spins&&s.fight?.id===2&&!battle.active(s)){
+ if(p.run===s.run&&s.lastBattleSpin===s.spins&&s.fight?.cz&&!battle.active(s)){
   s.bossLosses=s.fight.status==='lost'?(s.bossLosses||0)+1:0
   s.nextRank=battle.rank(randomInt,s.bossLosses,s)
  }
- debt.tick(s,p)
+ debt.tick(s)
  const stuck=stickers.commemorate(s)
  const warn=!s.burn&&debt.left(s)===30&&s.grass<debt.bill(s)?debt.bill(s)-s.grass:0
- save();send('win',reward,{stuck,warn})
+ save();send('win',reward+s.converted,{stuck,warn})
  queue=setTimeout(resumeField,s.notice==='curtain'?900:rules.after(s,p))
 }
 function beginRustle(){
@@ -134,13 +136,16 @@ function hold(kind){
 }
 function open(kind){
  hush=null
- const rainbow=s.brew?.grade===4
+ const rainbow=s.brew?.grade===4,before=s.grass
  if(kind==='judge'){judged=s.spins;settle();return}
  if(kind==='curtain'){if(!cycle.reveal(s))return}
  else if(!cycle.open(s))return
  const stuck=stickers.commemorate(s)
- save();send(kind==='curtain'?'reveal':'open',0,{stuck})
- queue=setTimeout(resumeField,kind==='curtain'?(s.notice==='return'?rules.returnHold:2450):s.notice==='at'?rules.ceremony(rainbow?5:3)+150:s.notice?1900:1100)
+ const hint=kind==='curtain'?daily.award(s,randomInt):''
+ counter.opened(s,before)
+ if(hint)menu()
+ save();send(kind==='curtain'?'reveal':'open',0,{stuck,hint})
+ queue=setTimeout(resumeField,kind==='curtain'?(s.notice==='return'?rules.returnHold:hint?4500:2450):s.notice==='at'?rules.ceremony(rainbow?5:3)+150:s.notice?1900:1100)
 }
 // 取り立て・夜逃げ・シール袋・旅行。回転の合間に自動で起きる。
 // お店を開いている間や、しまっている間は起こさない（見逃さないように）。
@@ -150,10 +155,10 @@ function happen(){
  if(!seen)return due // 取り立ての時だけ、戻ってくるまで回転も待つ
  const old=structuredClone(s)
  let scene=null
- if(due)scene=debt.collect(s,randomInt)
- else if(s.burn)return false
- else if(s.packs>0)scene=debt.gift(s,randomInt)
- else if(s.packed){s.packed=false;s.trips=(s.trips||0)+1;scene={type:'trip'}}
+ // 返済で受け取った袋は元の町で開き、くさ回し中でも旅立てる。
+ if(s.packs>0)scene=debt.gift(s,randomInt)
+ else if(s.packed)scene=debt.travel(s)
+ else if(due)scene=debt.collect(s,randomInt)
  else if(debt.canPack(s))scene=debt.buyPack(s,randomInt)
  if(!scene)return false
  if(scene.type==='flee')s.nextRank=battle.rank(randomInt,0,s)
@@ -181,9 +186,11 @@ function pump(){
  if(s.brew?.ripe){hold('brew');return}
  if(!s.pending){
   if(happen())return
-  const burning=refuel()
+  const before=s.grass,burning=refuel()
   if(!burning&&happen())return
+  if(stock(s)>0&&daily.roll(s,randomInt))menu()
   if(!play(s))return
+  if(burning)counter.init(s,before).net+=s.grass-before
   s.pending.burn=burning
  }
  s.pending.hand=manual()
@@ -232,9 +239,13 @@ function action(a){
   return
  }
  if(a==='resume'){if(proc||active)return;a='pause'}
+ if(a==='quiet'){
+  s.quiet=!s.quiet
+  save();send('quiet');menu();return
+ }
  if(a==='freezeSound'){s.freezeSound=!s.freezeSound;save();menu();return}
  if(active&&s.pending?.mode==='freeze'&&Date.now()-started<rules.ice.unlock){
-  if(Number.isInteger(a)||a==='shop'||a==='album'||a==='reelStop'||a?.type==='brake'||a?.type==='retreat')return
+  if(Number.isInteger(a)||a==='shop'||a==='album'||a==='counter'||a==='reelStop'||a?.type==='brake'||a?.type==='retreat')return
  }
  if(a==='fieldMode'){
   if(view!=='mini'||!battle.active(s)||s.fight.id!==2||s.pending?.replaying||s.pending?.mode==='freeze')return
@@ -263,7 +274,7 @@ function action(a){
  }
  if(a==='aimToggle'){s.aim=s.aim===false;save();menu();return}
  if(a==='intro')return switchView('mini','intro')
- if(a==='shop'||a==='mini'||a==='album')return switchView(a)
+ if(a==='shop'||a==='mini'||a==='album'||a==='counter')return switchView(a)
  if(a==='burn'){
   const ok=debt.toggle(s)
   if(ok)save()
@@ -288,6 +299,7 @@ function action(a){
 }
 function menu(){
  const m=Menu.buildFromTemplate([{label:'草物語を表示',click:()=>action('home')},
+ {label:'演出控えめ（消音）',type:'checkbox',checked:!!s.quiet,click:()=>action('quiet')},
  {label:'画面の配置',submenu:[{label:'横並び',type:'radio',checked:s.layout!=='vertical',click:()=>arrange('horizontal')},{label:'縦並び',type:'radio',checked:s.layout==='vertical',click:()=>arrange('vertical')}]},
  {label:'効果音の音量',submenu:[['off','切'],['small','小'],['mid','中'],['large','大']].map(([value,label])=>({label,type:'radio',checked:(s.sound??'mid')===value,click:()=>action({type:'sound',value})}))},
  {label:'効果音を鳴らす場面',submenu:[['scene','取り立て・シール・旅行などの場面だけ'],['play','戦闘・予告・ATも'],['all','リールの音も（すべて）']].map(([value,label])=>({label,type:'radio',checked:(s.seScope??'all')===value,click:()=>action({type:'seScope',value})}))},
@@ -296,6 +308,8 @@ function menu(){
  {label:'フリーズ効果音',type:'checkbox',checked:!!s.freezeSound,click:()=>action('freezeSound')},
  {label:'目押しチャンス',type:'checkbox',checked:s.aim!==false,click:()=>action('aimToggle')},
  {label:'装備のお店',click:()=>action('shop')},
+ {label:'データカウンター',click:()=>action('counter')},
+ {label:'今日の設定示唆',submenu:daily.history(s).map(label=>({label,enabled:false}))},
  {label:'シール帳',click:()=>action('album')},
  {type:'separator'},
  {label:'くさ回し（ストックが切れたら、くさで回す）',type:'checkbox',checked:!!s.burn,click:()=>action('burn')},
@@ -322,6 +336,19 @@ app.whenReady().then(async()=>{
  s.trips??=0
  debt.init(battle.init(gear.init(s)))
  rules.restore(s.pending)
+ let exchanged=0
+ if(s.upper&&!loadError){
+  if(s.at>cycle.upperCap){
+   try{
+    fs.copyFileSync(file,path.join(dir,'progress-before-v0.38-'+Date.now()+'.json'),fs.constants.COPYFILE_EXCL)
+    exchanged=cycle.migrateUpper(s)
+    save()
+   }catch{loadError=true;err='移行前の控えを保存できません'}
+  }
+  // A rush saved before the update still uses its original reel result.
+  if(s.rush&&s.pending?.at)s.pending.boosts=cycle.boosts(randomInt,true,true)
+ }
+ if(!loadError&&(daily.roll(s,randomInt)||!s.daily.counter))save()
  s.nextRank??=s.fight?.id===2&&battle.active(s)?1:battle.rank(randomInt,0,s)
  const a=screen.getPrimaryDisplay().workArea
  const size=dimensions(s.layout)
@@ -338,7 +365,7 @@ app.whenReady().then(async()=>{
  tray.on('click',()=>win.isVisible()?win.hide():win.showInactive())
  ipcMain.on('action',(_,a)=>action(a));menu()
  await win.loadFile('index.html')
- send()
+ send('state',0,{exchanged})
  if(s.asked&&s.enabled)start()
  win.showInactive()
 })

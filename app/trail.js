@@ -29,6 +29,7 @@ const trail=(()=>{
  }
  let stepMotion
  function step(){
+  if(current?.quiet)return
   stepMotion?.cancel()
   stepMotion=walk.animate([{translate:'0 0'},{translate:'2px -3px',offset:.4},{translate:'0 0'}],180)
  }
@@ -37,22 +38,26 @@ const trail=(()=>{
   if(!s.eventOpen||s.view!=='mini'||s.event==='spin'||s.event==='win')box.hidden=true
   charge.hidden=!active
   if(!s.eventOpen)return
-  el('retreat').hidden=!active||!!s.pending?.replaying
+  el('retreat').hidden=!active||!!f?.king||!!s.pending?.replaying
   if(active){
    const n=f.gauge[s.hero],e=battle.opponent(f.id,f.tier,f.elite),v=gear.total(s)
    charge.textContent=n===2?'★':n===1?'◆◇':'◇◇'
    charge.classList.toggle('primed',n===2)
    charge.title=skill.name+'まであと'+(3-n)+'回命中'
-   el('reportTitle').textContent=e.name+'　HP '+f.left+'/'+e.hp
-   el('numbers').textContent='味方 '+f.hp+'/40　攻 '+(v.atk+(f.cz?12:0))+'　守 '+v.def
+   el('reportTitle').textContent=e.name+'　HP '+f.left+'/'+(f.maxLife||e.hp)
+   el('numbers').textContent='味方 '+f.hp+'/40　攻 '+(v.atk+(f.cz&&f.charm?27:f.cz||f.king?12:0))+'　守 '+v.def
    el('moveInfo').textContent=skill.name+'（あと'+(3-n)+'回）　'+skill.detail
   }else{
-   el('reportTitle').textContent=s.back?'残照　残り '+s.back+'G':s.rush?'豊穣ラッシュ　残り '+s.rush+'G':'黄金草原　残り '+s.at+'G'
+   el('reportTitle').textContent=s.back?'残照　残り '+s.back+'G':s.rush?'豊穣ラッシュ　残り '+s.rush+'G':(s.upper?'天穹草原':'黄金草原')+'　残り '+s.at+'G'
    el('numbers').textContent='AT獲得　'+s.atTotal+' くさ'
-   el('moveInfo').textContent=s.back?'777で12G復帰。最終回転は救済抽選あり。':s.rush?'ATを消費せず毎回上乗せ。計 ＋'+s.rushTotal+'G':'777で上乗せ、チェリー揃いでも時々。配当5倍。'
+   el('moveInfo').textContent=s.back?'777で12G復帰。最終回転は救済抽選あり。':s.upper&&s.at>30?'上乗せは1Gにつき300くさに換算':s.rush?'ATを消費せず毎回上乗せ。計 ＋'+s.rushTotal+'G':s.upper?'配当10倍・残り上限50G':s.challenged?'黄金草原・配当５倍':'黄金獣を倒すと上位ATへ。配当５倍。'
   }
  }
  function attack(f){
+  if(current.quiet){
+   if(f.status==='won')enemy.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'})
+   return
+  }
   const delay=f.special?reelRules.skillHit:0
   if(f.special)finisher(el('magic'),f)
   walk.animate([{translate:'0 0'},{translate:'-7px 2px',offset:.2},{translate:'55px -10px',rotate:'10deg',offset:.5},{translate:'0 0'}],{duration:470,delay})
@@ -89,21 +94,21 @@ const trail=(()=>{
    if(prevRun!==s.run){
     clearTimeout(vanish)
     enemy.getAnimations().forEach(a=>a.cancel())
-    enemy.innerHTML=foe(f.id)
+    enemy.innerHTML=foe(f.id,f.tier,f.elite)
     enemy.hidden=false
     enemy.dataset.tier=f.id===2?f.tier:''
     enemy.dataset.size=f.id===2?'boss':f.elite?'elite':'small'
-    enemy.animate([{translate:'64px 10px',opacity:0},{translate:'-7px -16px',opacity:1,offset:.6},{translate:'0 0'}],470)
+    if(!s.quiet)enemy.animate([{translate:'64px 10px',opacity:0},{translate:'-7px -16px',opacity:1,offset:.6},{translate:'0 0'}],470)
     prevRun=s.run
    }
    const e=battle.opponent(f.id,f.tier,f.elite)
    hp.hidden=false
-   if(hit)hp.style.setProperty('--lag',f.special?'2s':'.16s')
-   ;[f.hp/battle.max,f.left/e.hp].forEach((ratio,i)=>hp.children[i].style.setProperty('--life',100*ratio+'%'))
+   if(hit)hp.style.setProperty('--lag',!s.quiet&&f.special?'2s':'.16s')
+   ;[f.hp/battle.max,f.left/(f.maxLife||e.hp)].forEach((ratio,i)=>hp.children[i].style.setProperty('--life',100*ratio+'%'))
    hp.title='HP '+f.hp+' ／ '+e.name+' '+f.left
    if(hit){
     attack(f)
-    if(!active)vanish=setTimeout(()=>{enemy.hidden=hp.hidden=true},f.special?2600:930)
+    if(!active)vanish=setTimeout(()=>{enemy.hidden=hp.hidden=true},!s.quiet&&f.special?2600:930)
    }
   }else if(s.event==='spin'||s.event==='quest'||!f||f.status==='retreat'){
    enemy.hidden=hp.hidden=true

@@ -14,7 +14,7 @@ const gear = (()=>{
  }
  function drop(s,f,draw){
   const id=f.id*2+draw(2),roll=draw(100)
-  const quality=f.id===2?2+f.tier:(f.elite||0)
+  const quality=f.king?6:f.id===2?2+f.tier:(f.elite||0)
   const [legend,high,rare]=[[1,6,25],[3,15,50],[7,35,100],[14,60,100],[25,100,100],[45,100,100],[70,100,100]][quality]
   const rank=roll<legend?4:roll<high?3:roll<rare?2:1
   const old=s.stones[id],best=!old||rank>old.rank
@@ -72,7 +72,17 @@ const gear = (()=>{
   return s
  }
  function cost(it,lv){return lv===0?it.price:Math.ceil(it.price*lv*.75)}
+ const charms=[
+  {key:'fang',name:'牙のお守り',price:900,effect:'次のCZの間、攻撃＋15'},
+  {key:'lure',name:'黄金の鈴',price:2400,effect:'黄金獣２倍・＋２G・被ダメ上限６'}
+ ]
  function change(s,op){
+  if(op.type==='charm'){
+   const it=charms.find(v=>v.key===op.key)
+   if(!it||s[it.key]||s.grass<it.price)return false
+   s.grass-=it.price;s[it.key]=true
+   return true
+  }
   if(['socket','removeGem','polish'].includes(op.type))return socket(s,op)
   const it=items.find(i=>i.id===op.id)
   if(!it||op.hero!==s.hero)return false
@@ -95,6 +105,6 @@ const gear = (()=>{
   const v=gem(s)
   return (v?.id===5&&count===1?v.power:0)+items.reduce((n,it)=>n+(s.outfits[s.hero][it.slot]===it.id&&check[it.when]?it.power*s.levels[it.id]:0),0)
  }
- return {gem,gems,ranks,drop,costGem,stats,total,items,slots,init,cost,change,bonus}
+ return {charms,gem,gems,ranks,drop,costGem,stats,total,items,slots,init,cost,change,bonus}
 })()
 if(typeof module!=='undefined')module.exports=gear

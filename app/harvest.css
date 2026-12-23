@@ -69,3 +69,41 @@
 .stacked .gainTitle{top:15px}
 .stacked .gain{left:4px;top:175px;width:228px}
 .stacked .gainSub{bottom:19px;font-size:15px}
+
+/* 天穹草原 */
+#harvest .firmament,.skyLabel,.celestial .mill,.celestial .wheat{display:none}
+.celestial #harvest .firmament,.celestial .skyLabel{display:block}
+.firmament{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 65% 85%,#fff6a2 4%,#ffbbcb 29%,#9276e9 55%,#39389a 76%,#131847)}
+.corona{position:absolute;width:55px;height:55px;left:58%;top:29%;border-radius:50%;background:#fffdeb;box-shadow:0 0 12px #fff,0 0 40px 15px #ffed97}
+.aurora{position:absolute;inset:0;background:linear-gradient(115deg,transparent 12%,#5affef80 28%,transparent 32%,#b1fff660 47%,#ff95d444 50%,transparent 62%);animation:veil 7s ease-in-out infinite alternate}
+@keyframes veil{to{translate:12% -10%;opacity:.42}}
+.bank{position:absolute;width:520px;display:flex;bottom:0;color:#fffefa;animation:driftBank 5s linear infinite;filter:drop-shadow(0 -4px 0 #ffe1f1)}
+.bank svg{width:260px;flex:none}
+.bank.far{bottom:20px;color:#fedaf6;filter:drop-shadow(0 -3px 0 #fff6cf);animation-duration:13s}
+@keyframes driftBank{to{transform:translateX(-260px)}}
+.firmament i{position:absolute;left:100%;top:var(--y);height:4px;width:108px;background:linear-gradient(90deg,white,#ffde47,#ff67ab,#b970ff,#40faff,transparent);box-shadow:0 0 6px #ffffff75;animation:meteor var(--speed) var(--lag) linear infinite;opacity:0}
+.firmament i:before{content:'';position:absolute;left:-6px;top:-5px;width:13px;height:13px;background:white;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes meteor{0%{transform:translate(30px,-40px) rotate(-22deg)}6%,29%{opacity:1}42%,100%{transform:translate(-560px,190px) rotate(-22deg);opacity:0}}
+.skyLabel{position:absolute;top:6px;left:50%;translate:-50%;white-space:nowrap;font:bold 18px Zen,Meiryo,sans-serif;letter-spacing:2px;color:#fffde4;text-shadow:0 2px 3px #421c89;paint-order:stroke fill;-webkit-text-stroke:3px #472085}
+.skyLabel b{color:#fff476;letter-spacing:0}
+.celestial .runner:before{background:#7561c355}
+#buddy.celestial .pollen path{fill:white}
+#award.heaven{--shade:#361464;--rim:#68ecff;--fire:#e3bbff}
+.zenith{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;color:white;font-weight:900;animation:skyOpen 3.75s both}
+.zenith .firmament{z-index:-2}
+.zenith .bank{bottom:-22px;animation:partClouds 1.25s ease-out both}
+@keyframes partClouds{from{translate:0 -66px;opacity:.88}to{translate:0 0;opacity:1}}
+.zenith .far{bottom:0}
+.crownRay{position:absolute;width:600px;height:600px;z-index:-1;background:repeating-conic-gradient(#fff7a655 0 5deg,transparent 6deg 15deg);animation:orbitSky 14s linear infinite}
+@keyframes orbitSky{to{rotate:360deg}}
+@keyframes skyOpen{0%{clip-path:ellipse(0% 2%);filter:brightness(3)}18%{clip-path:ellipse(80% 80%);filter:brightness(1.6)}35%,88%{filter:brightness(1);opacity:1}100%{opacity:0;filter:brightness(2)}}
+.zenith strong,.zenith b{font:900 34px/1.12 Zen,Meiryo,sans-serif;letter-spacing:3px;paint-order:stroke fill;-webkit-text-stroke:5px #452073;filter:drop-shadow(0 2px #ffb143);animation:skyLand .6s .48s both}
+.zenith b{letter-spacing:0;font-size:25px;color:#fff383;animation-delay:1.6s}
+.zenith small{align-self:center;color:#46237c;font:bold 13px Zen,Meiryo,sans-serif;margin-top:3px;animation:skyLand .45s 1.95s both}
+.skyTeam{display:flex;height:64px}
+.zenith .skyTeam .pal{position:relative;inset:auto;width:68px;height:68px;animation:skyLand .7s calc(.85s + var(--i)*.175s) both}
+@keyframes skyLand{0%{transform:translateY(-65px) scale(.3);opacity:0}58%{transform:translateY(3px) scale(1.12,.92);opacity:1}78%{transform:translateY(-4px) scale(.98,1.05)}100%{transform:none;opacity:1}}
+.stacked .zenith strong{font-size:38px}
+.stacked .skyTeam{margin:14px 0}
+.stacked .zenith .bank{transform-origin:left bottom;scale:1 1.8}
+@media(prefers-reduced-motion:reduce){.firmament i,.crownRay,.bank,.aurora{animation:none}}

@@ -2,7 +2,7 @@
 // 取り立て・最後の勝負・夜逃げ・シール袋の場面。結果は本体で確定済みで、ここでは見せるだけ。
 const scenes=(()=>{
  const el=id=>document.getElementById(id),host=el('scene'),stuck=el('stuck'),num=n=>n.toLocaleString()
- let timers=[],stuckTimer
+ let timers=[],stuckTimer,memoTimer
  const later=(fn,ms)=>timers.push(setTimeout(fn,ms))
  const snd=(ms,...a)=>later(()=>sounds.play(...a),ms)
  function clear(){timers.forEach(clearTimeout);timers=[];if(!host.hidden)sounds.hush();host.hidden=true;host.replaceChildren()}
@@ -77,6 +77,11 @@ const scenes=(()=>{
  mate.listen(s=>{
   const t=stickers.page(s)
   if(town!==t){town=t;el('buddy').dataset.town=t;mark.innerHTML=stickerArt.marks[t]}
+  if(s.quiet){
+   clearTimeout(memoTimer);clearTimeout(stuckTimer);stuck.hidden=true
+   if(s.event==='quiet'){clear();onsen.clear()}
+   return
+  }
   const x=s.scene
   if(x?.type==='trip')onsen.play(s)
   else if(x?.type==='paid')paid(x)
@@ -96,7 +101,7 @@ const scenes=(()=>{
   // 確定の光や、直前の静けさには重ねない
   if(s.stuck?.length){
    const wait=s.notice==='at'||s.notice==='return'?7000:0,ids=s.stuck
-   if(wait)setTimeout(()=>commemorate(ids),wait);else commemorate(ids)
+   if(wait)memoTimer=setTimeout(()=>commemorate(ids),wait);else commemorate(ids)
   }
   if(!s.active&&!host.hidden)clear()
  })
