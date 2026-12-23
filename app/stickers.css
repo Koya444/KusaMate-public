@@ -1,17 +1,16 @@
-.sticker{position:relative;width:100%;aspect-ratio:1;border-radius:26%;padding:6%;background:#fff;box-shadow:0 2px 3px #3a201a55;overflow:hidden}
-.sticker>div{position:relative;width:100%;height:100%;border-radius:22%;overflow:hidden;background:linear-gradient(var(--a),var(--b));display:grid;place-items:center}
-.sticker img,.sticker svg{width:92%;height:92%;object-fit:contain;display:block}
-.sticker.memo{border-radius:50%;background:linear-gradient(135deg,#ffe9a0,#e0a030)}
-.sticker.memo>div{border-radius:50%;background:radial-gradient(#fffbe6,#ffd98a)}
-.sticker.memo img,.sticker.memo svg{width:80%;height:80%}
-.sticker b{font-size:1.5em;color:#e2412f;-webkit-text-stroke:1px #7a1a10}
-.sticker.f1:after,.sticker.f2:after,.sticker.f3:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit}
-.sticker.f1{background:linear-gradient(135deg,#e8f4ff,#b9d8f5,#fff,#c6cff0)}
-.sticker.f1:after{background:radial-gradient(circle at 24% 24%,#fff 0 3%,transparent 5%),radial-gradient(circle at 76% 32%,#fff 0 2.5%,transparent 4%),radial-gradient(circle at 70% 78%,#fff 0 3%,transparent 5%),linear-gradient(115deg,transparent 34%,#ffffffb0 46%,transparent 58%)}
-.sticker.f2{background:linear-gradient(135deg,#fff3b0,#e5a81e,#fff6c8,#c98612)}
-.sticker.f2>div{background:radial-gradient(#fff7c9,#ffd34f 60%,#eea528)}
-.sticker.f2:after{background:linear-gradient(115deg,transparent 30%,#fffbe0c0 45%,transparent 60%)}
-.sticker.f3{background:conic-gradient(#ff7a7a,#ffd84f,#7fe08a,#6cc4ff,#c08bff,#ff7a7a)}
-.sticker.f3>div{background:conic-gradient(from 40deg,#ffd0d0,#fff3b8,#c9f5cf,#c7e8ff,#e6d2ff,#ffd0d0)}
-.sticker.f3:after{background:linear-gradient(115deg,transparent 25%,#fff9 42%,transparent 50%,#fff7 62%,transparent 72%);background-size:220% 100%;animation:holo 2.6s linear infinite}
-@keyframes holo{from{background-position:160% 0}to{background-position:-60% 0}}
+/* 型ぬきシール。ふちの色で仕上げが分かる：白・氷・金・虹 */
+.sticker{position:relative;width:100%;aspect-ratio:1;filter:drop-shadow(0 2px 1.5px #3a201a88)}
+.sticker>div{width:100%;height:100%;display:grid;place-items:center;filter:drop-shadow(1.6px 0 #fff) drop-shadow(-1.6px 0 #fff) drop-shadow(0 1.6px #fff) drop-shadow(0 -1.6px #fff)}
+.sticker img,.sticker svg{width:88%;height:88%;object-fit:contain;display:block}
+.sticker.f1>div{filter:drop-shadow(1.4px 0 #fff) drop-shadow(-1.4px 0 #fff) drop-shadow(0 1.4px #fff) drop-shadow(0 -1.4px #fff) drop-shadow(1.3px 1.3px #7cc0f3) drop-shadow(-1.3px -1.3px #b9e2ff)}
+.sticker.f2>div{filter:drop-shadow(1.4px 0 #fff3b0) drop-shadow(-1.4px 0 #fff3b0) drop-shadow(0 1.4px #ffcf45) drop-shadow(0 -1.4px #ffe681) drop-shadow(1.5px 1.5px #d9920f) drop-shadow(-1.5px -1.5px #f7bd2f)}
+.sticker.f3>div{filter:drop-shadow(1.4px 0 #fff) drop-shadow(-1.4px 0 #fff) drop-shadow(0 1.4px #fff) drop-shadow(0 -1.4px #fff) drop-shadow(2px 0 #56c8ff) drop-shadow(-2px 0 #ff7f9c) drop-shadow(0 -2px #ffd84f) drop-shadow(0 2px #8d7bff)}
+.sticker.f1:after,.sticker.f2:after,.sticker.f3:after,.sticker.f3:before{content:'';position:absolute;width:24%;height:24%;right:2%;top:3%;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:twinkle 2.6s infinite}
+.sticker.f2:after{background:#fff6b8;width:30%;height:30%}
+.sticker.f3:before{right:auto;left:0;top:62%;background:#fff3a6;animation-delay:-1.2s}.sticker.f3:after{width:32%;height:32%}
+@keyframes twinkle{0%,100%{scale:.45;opacity:.55}45%{scale:1.1;opacity:1}}
+.sticker.f3>div{animation:rainbowEdge 5s linear infinite}@keyframes rainbowEdge{50%{rotate:1.6deg}}
+/* 記念は小さな写真 */
+.sticker.memo{background:#fffdf6;border-radius:3px}
+.sticker.memo>div{position:absolute;left:8%;right:8%;top:8%;bottom:18%;width:auto;height:auto;filter:none;overflow:hidden;background:linear-gradient(#a9dcea,#e4f1bd)}
+.sticker b{font-size:1.25em;color:#e2412f;-webkit-text-stroke:1px #7a1a10}

@@ -1,15 +1,15 @@
-#buddy{left:4px;top:5px;width:236px;height:164px;display:block;isolation:isolate;border:2px solid #53362a;border-radius:22px;overflow:hidden;box-shadow:0 2px #53362a;background:#ffeece;--ridge:#88bdae;--hill:#6ea47b;--wood:#388265;--meadow:#bada65;--road:#f2d393;--verge:#86bd4a;--grass:#418747;--top:#65c5ec;--mist:#ffefaf}
-#buddy[data-sky="1"]{--top:#995d9a;--mist:#ffbc7a;--ridge:#cb7777;--hill:#aa575f;--wood:#703e5e;--meadow:#dc9558;--road:#ffc888;--verge:#b27346;--grass:#743946}
-#buddy[data-sky="2"]{--top:#101440;--mist:#666ec4;--ridge:#504e9b;--hill:#393875;--wood:#192656;--meadow:#38788b;--road:#738db3;--verge:#245070;--grass:#152f5c}
-#buddy[data-sky=gold],#buddy[data-sky=rush]{--top:#fa7864;--mist:#fff9aa;--ridge:#eda64e;--hill:#bd783b;--wood:#97432d;--meadow:#ffde56;--verge:#e7a53a;--grass:#ae5b1f}
-#buddy[data-sky=rush]{--top:#78277d;--mist:#ff8096;--wood:#782d58}
+#buddy{left:4px;top:5px;width:236px;height:164px;display:block;isolation:isolate;border:2px solid #53362a;border-radius:22px;overflow:hidden;box-shadow:0 2px #53362a;background:#ffeece;--ridge:#a9d2cb;--hill:#8fc48f;--wood:#63a680;--meadow:#c2de88;--road:#f4deb2;--verge:#98ca66;--grass:#5c9f58;--top:#8ad2f0;--mist:#fff2d0;--dusk:#1d2352;--dim:0%;--lit:#a9cbd8;--cloud:#fff;--sea:#78c6de;--seaDeep:#5fb0d0;--trunk:#93694c;--beam:0;--halo:0;--star:0;--dHill:#c4a878;--dWood:#94805f;--dMeadow:#dcc48c;--dVerge:#c9a468;--dGrass:#a98a4c;--twig:#8a6a45}
+#buddy[data-sky="1"]{--dusk:#8d3f58;--dim:24%;--lit:#ffdc86;--cloud:#ffd8c0;--sea:#cf8a98;--seaDeep:#b0708c;--trunk:#6b4138;--beam:.3;--halo:.22;--star:.2;--top:#995d9a;--mist:#ffbc7a;--ridge:#cb7777;--hill:#aa575f;--wood:#703e5e;--meadow:#dc9558;--road:#ffc888;--verge:#b27346;--grass:#743946;--dHill:#a8716a;--dWood:#71525a;--dMeadow:#cf9d73;--dVerge:#a87558;--dGrass:#8c5c4a;--twig:#6b4138}
+#buddy[data-sky="2"]{--dusk:#1b2255;--dim:48%;--lit:#ffe08a;--cloud:#5f6cb0;--sea:#35569a;--seaDeep:#294684;--trunk:#2f2844;--beam:.42;--halo:.4;--star:.75;--top:#101440;--mist:#666ec4;--ridge:#504e9b;--hill:#393875;--wood:#192656;--meadow:#38788b;--road:#738db3;--verge:#245070;--grass:#152f5c;--dHill:#4b456f;--dWood:#373252;--dMeadow:#6a6283;--dVerge:#564c6c;--dGrass:#463c58;--twig:#2f2844}
+#buddy[data-sky=gold],#buddy[data-sky=rush]{--dusk:#c25a2a;--dim:20%;--lit:#fff0a0;--cloud:#fff3bd;--sea:#f5bd66;--seaDeep:#e39c50;--trunk:#8a4528;--halo:.2;--top:#fa7864;--mist:#fff9aa;--ridge:#eda64e;--hill:#bd783b;--wood:#97432d;--meadow:#ffde56;--verge:#e7a53a;--grass:#ae5b1f}
+#buddy[data-sky=rush]{--dusk:#6b2560;--dim:34%;--cloud:#ffb0c4;--sea:#b9609a;--seaDeep:#9a4b88;--top:#78277d;--mist:#ff8096;--wood:#782d58}
 #vista{position:absolute;inset:0;background:linear-gradient(var(--top),var(--mist) 58%);-webkit-app-region:drag}
 #vista span{position:absolute;left:154px;top:20px;width:30px;height:30px;background:#fffde2;border-radius:50%;box-shadow:0 0 30px 9px #fff4a9a6}
 #buddy[data-sky="2"] #vista span{mask-image:radial-gradient(circle 13px at 21px 10px,transparent 96%,#000 100%);box-shadow:none}
 #vista div{position:absolute;inset:0 auto 0 0;width:600px;display:flex;animation:travel 38s linear infinite paused}
 #vista svg{width:300px;height:160px}
-#vista .stars{position:absolute;fill:#fff6b9;opacity:.52}
-#vista .pine{animation-duration:21s}
+#vista .stars{position:absolute;fill:#fff6b9;opacity:var(--star)}
+#vista .pine{animation-duration:19s}
 #vista .road{animation-duration:10s}
 #vista .flowers{animation-duration:7s}
 .moving #vista div{animation-play-state:running}
@@ -87,3 +87,24 @@
 @keyframes foeBlink{0%,72%,76%,100%{transform:scaleY(1)}74%{transform:scaleY(.08)}}
 @keyframes foeShine{0%,100%{opacity:.35;transform:scale(.6)}50%{opacity:1;transform:scale(1.18)}}
 @media(prefers-reduced-motion:reduce){#rival svg,#rival svg *{animation:none}}
+
+/* 草のもどりぐあい。--k は 0（枯れ野）〜1（草原）。ATの金色の野では、いつも満ちている */
+#vista{--g:var(--k,1);--p:calc(var(--g)*100%)}#buddy:is([data-sky=gold],[data-sky=rush]) #vista{--g:1}
+#vista>div{--roadNow:var(--road);--hillNow:color-mix(in oklab,var(--hill) var(--p),var(--dHill));--woodNow:color-mix(in oklab,var(--wood) var(--p),var(--dWood));--meadowNow:color-mix(in oklab,var(--meadow) var(--p),var(--dMeadow));--vergeNow:color-mix(in oklab,var(--verge) var(--p),var(--dVerge));--grassNow:color-mix(in oklab,var(--grass) calc(30% + var(--g)*70%),var(--dGrass))}
+/* 雪の里は、草がもどっても雪がのこる。雲の上は、足もとが雲の色 */
+#vista>div{--snowNow:color-mix(in oklab,#f7fbff,var(--dusk) var(--dim))}
+#buddy:is([data-town="2"],[data-town="4"]) #vista>div{--s:calc(80% - var(--g)*46%);--roadNow:color-mix(in oklab,var(--road),var(--snowNow) 62%);--hillNow:color-mix(in oklab,color-mix(in oklab,var(--hill) var(--p),var(--dHill)),var(--snowNow) calc(var(--s) - 6%));--meadowNow:color-mix(in oklab,color-mix(in oklab,var(--meadow) var(--p),var(--dMeadow)),var(--snowNow) var(--s));--vergeNow:color-mix(in oklab,color-mix(in oklab,var(--verge) var(--p),var(--dVerge)),var(--snowNow) calc(var(--s) - 12%))}
+#buddy[data-town="4"]:not([data-sky="1"],[data-sky="2"],[data-sky=gold],[data-sky=rush]){--top:#9ccbf6;--mist:#ffe7ee;--ridge:#cfc4ec;--road:#f6d9e2}
+#buddy[data-town="3"]:not([data-sky="1"],[data-sky="2"],[data-sky=gold],[data-sky=rush]){--halo:.12;--lit:#ffe3a0}
+#vista .tuft{scale:clamp(0,(var(--g) - var(--at))*9,1)}
+#vista .twig{opacity:clamp(0,1 - var(--g)*1.5,1)}
+#vista.growing .tuft{transition:scale .7s calc(var(--at)*1s) cubic-bezier(.3,1.7,.5,1)}
+#vista.growing path{transition:fill 1.5s,opacity 1s}
+
+/* 手放した種が、弧をえがいて落ち、花になる */
+#rival .gift{position:absolute;left:-30px;bottom:0;width:46px;height:56px}
+#rival .gift svg{animation:none;display:block}
+#rival .gift>b{position:absolute;left:11px;bottom:-1px;width:24px;height:26px;filter:drop-shadow(0 0 6px #fff3a8);animation:seedX .75s .12s linear both,seedY .75s .12s cubic-bezier(.3,0,.7,1) both,seedOff .12s .86s forwards}
+@keyframes seedX{from{transform:translateX(64px)}}@keyframes seedY{from{translate:0 -10px}45%{translate:0 -78px;animation-timing-function:ease-in}to{translate:0 0;rotate:-200deg}}@keyframes seedOff{to{opacity:0;scale:0}}
+#rival .gift>div{width:100%;height:100%;transform-origin:50% 100%;animation:giftGrow .6s .88s cubic-bezier(.3,1.7,.5,1) both;filter:drop-shadow(0 0 5px #fff3a8)}@keyframes giftGrow{from{transform:scale(.1,0)}}
+#rival[data-mood="2"]>svg{animation:slumber 2.6s ease-in-out infinite}@keyframes slumber{50%{scale:1.03 .97}}

@@ -1,0 +1,130 @@
+@font-face{font-family:Zen;src:url(ZenMaruGothic-Bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box;user-select:none}
+body{margin:0;height:650px;position:relative;overflow:hidden;background:#3a2417;color:#4a2d1b;font:700 13px/1.4 Zen,Meiryo,sans-serif}
+body>*{position:absolute}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid #ffe28a;outline-offset:1px;border-radius:8px}
+[hidden]{display:none!important}
+/* 木のうろ。両脇は幹、奥は暗い板壁 */
+#hollow{inset:0 0 auto;height:400px;background:radial-gradient(ellipse 62% 78% at 50% 50%,transparent 82%,#24140b 100%),url(bark.svg),linear-gradient(90deg,#6d4629,#7d5433 30%,#73492b 70%,#5b3820)}
+#glow{inset:0 0 auto;height:400px;pointer-events:none;background:radial-gradient(circle 190px at 290px 66px,#ffd98077,transparent),radial-gradient(circle 150px at 374px 170px,#ffe6a733,transparent);animation:sway 4s infinite ease-in-out}
+@keyframes sway{50%{opacity:.8}}
+#sign{left:22px;top:0;width:150px;height:47px;transform-origin:50% 0;animation:swing 7s infinite ease-in-out;z-index:6}
+@keyframes swing{0%,100%{rotate:-.7deg}50%{rotate:.7deg}}
+#sign i{position:absolute;top:0;left:26px;width:3px;height:14px;background:repeating-linear-gradient(20deg,#cfa66a 0 3px,#8c6435 3px 5px)}#sign i+i{left:auto;right:26px}
+#sign b{position:absolute;inset:11px 0 0;display:grid;place-items:center;font-size:20px;letter-spacing:3px;color:#fbeabb;text-shadow:0 -1px #2c180d,0 2px 1px #0005;background:url(wood.svg),#8a5a33;border:3px solid #3f2517;border-radius:9px 13px 8px 14px/12px 8px 13px 9px;box-shadow:inset 0 2px #b98450,0 4px 5px #0006}
+#ivy{left:0;top:0;width:450px;height:70px;z-index:4;pointer-events:none}
+#lamp{left:273px;top:-4px;width:34px;height:62px;filter:drop-shadow(0 0 9px #ffcf6a);transform-origin:50% 0;animation:swing 5s -2s infinite ease-in-out}
+/* 棚 */
+#shelves{left:14px;top:48px;width:282px}
+.shelf{position:relative;height:86px;display:flex;padding:0 3px}
+.shelf:after,#tray:after{content:'';position:absolute;left:-6px;right:-4px;height:13px;background:url(wood.svg) 0 40px,#a06c3d;border:2.5px solid #3f2517;border-radius:4px 7px 5px 6px;box-shadow:inset 0 2px #cd9a62,0 6px 7px #0007}
+.shelf:after{top:67px}
+.ware{position:relative;flex:1;z-index:1;height:86px}
+.ware span{position:absolute;left:50%;bottom:19px;width:62px;height:58px;translate:-50% 0;transition:translate .16s,filter .16s;display:flex;align-items:end;filter:drop-shadow(0 3px 1px #0006)}
+.ware.s0 span{height:36px;width:70px}
+.ware:hover span{translate:-50% -3px}
+.ware[aria-pressed=true] span{translate:-50% -6px;filter:drop-shadow(0 0 5px #fff2b0) drop-shadow(0 0 11px #ffce5c)}
+.ware.out span{opacity:.24;filter:grayscale(1) brightness(.3)}
+/* 値札。持っている品は木の札 */
+.tag{position:absolute;left:50%;top:63px;translate:-50% 0;rotate:var(--r,-2deg);min-width:46px;padding:1px 7px 1px 13px;font-size:11.5px;line-height:17px;white-space:nowrap;background:#fdf0cf;border:2px solid #5a3a24;border-radius:9px 3px 3px 9px;box-shadow:0 2px 2px #0005}
+.tag:before{content:'';position:absolute;left:4px;top:6px;width:5px;height:5px;border-radius:50%;background:#5a3a24}
+.tag.poor{color:#a88a68;background:#e9dbbb}
+.tag.own{background:#c4904f;color:#40240f;border-radius:4px;padding:1px 6px;letter-spacing:-1px}.tag.own:before{display:none}
+.tag.worn{background:#d7584a;color:#fff6da;border-radius:4px;padding:1px 6px}.tag.worn:before{display:none}
+/* 掘り出し物の札。値切った跡を残す */
+.tag.hot{padding:2px 8px 2px 14px;background:#ffd34f;border-color:#b7352b;color:#a8231b;font-size:13px;box-shadow:0 0 9px #ffdf76aa,0 2px 2px #0005}.tag.hot:before{background:#b7352b}
+.tag.hot s{font-size:9.5px;color:#8d6a45;margin-right:3px;text-decoration-thickness:1.5px;text-decoration-color:#b7352b}.tag.hot.poor{filter:saturate(.45)}
+.ware.deal span{animation:shine 2.6s infinite}
+/* 荷ほどき。上の棚から順に、ことんと置かれる */
+.shelf.new .ware{animation:drop .42s both cubic-bezier(.4,0,.6,1.5)}.shelf.new .ware:nth-child(2){animation-delay:.07s}.shelf.new .ware:nth-child(3){animation-delay:.14s}
+.shelf.new:nth-child(2) .ware{animation-delay:.22s}.shelf.new:nth-child(3) .ware{animation-delay:.42s}
+@keyframes drop{from{translate:0 -26px;opacity:0}60%{opacity:1}}
+body.own #next{display:none}
+#next{left:50px;top:50px;height:21px;display:flex;align-items:center;gap:5px;padding:0 9px;font-size:11.5px;color:#fbeabb;white-space:nowrap;background:#5e3c22;border:2px solid #3f2517;border-radius:4px 6px 5px 7px;box-shadow:0 3px 3px #0005;z-index:3}
+#next svg{width:19px;height:14px}
+/* つづら。集めた物の居場所。まだの物は影だけ */
+.bin{position:relative;height:83px;margin:0 0 4px -6px;width:292px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:3px;border:2.5px solid #3f2517;border-radius:6px;background:repeating-linear-gradient(90deg,#0002 0 2px,transparent 2px 13px),repeating-linear-gradient(#0002 0 2px,transparent 2px 9px),#b27f45;box-shadow:inset 0 3px 8px #0007}
+.bin button{position:relative;border-radius:5px;background:#5b381faa;box-shadow:inset 0 2px 4px #0006}
+.bin span{position:absolute;left:50%;top:50%;width:31px;height:31px;translate:-50% -50%;transition:.15s;filter:drop-shadow(0 2px 1px #0007)}.bin.s0 span{width:36px;height:20px}
+.bin .none span{filter:brightness(0) opacity(.42)}.bin button:hover span{translate:-50% -58%}
+.bin [aria-pressed=true]{background:#7b5128;box-shadow:inset 0 0 11px #ffd46c,inset 0 0 0 2px #ffdc85}
+.bin .worn:after{content:'';position:absolute;right:3px;top:3px;width:9px;height:9px;border-radius:50%;background:#d7584a;border:2px solid #fff0c8}
+.bin em{position:absolute;left:4px;bottom:0;font:700 10.5px/14px Zen;color:#ffe59a;text-shadow:0 1px 2px #2b170c}
+#basket{left:240px;top:311px;width:58px;height:66px;z-index:2}
+#basket svg{width:56px;height:47px;display:block;filter:drop-shadow(0 4px 3px #0007);transition:translate .15s}#basket:hover svg{translate:0 -2px}
+#basket .lid{transition:transform .2s;transform-origin:8px 24px}#basket[aria-pressed=true] .lid{transform:rotate(-19deg)}
+#basket b{position:absolute;left:50%;bottom:0;translate:-50% 0;padding:0 6px;font-size:11px;line-height:16px;white-space:nowrap;background:#c4904f;color:#40240f;border:2px solid #3f2517;border-radius:4px 6px 5px 4px}#basket[aria-pressed=true] b{background:#fdf0cf}
+/* 魔石の木箱 */
+#tray{left:14px;top:310px;width:222px;height:66px;display:flex;gap:3px;padding:0 5px}
+#tray:after{top:44px;height:15px}
+#tray button{position:relative;flex:1;height:44px;border-radius:9px 9px 3px 3px;background:radial-gradient(circle at 50% 78%,#0003,#0007);box-shadow:inset 0 3px 6px #0009,inset 0 0 0 2px #3f2517}
+#tray span{position:absolute;left:50%;bottom:4px;width:28px;height:28px;translate:-50% 0;transition:translate .15s;filter:drop-shadow(0 2px 2px #0007)}
+#tray .none span{filter:brightness(0) opacity(.4)}
+#tray button:hover span{translate:-50% -3px}
+#tray [aria-pressed=true]{box-shadow:inset 0 0 14px #ffd46c,inset 0 0 0 2px #ffdc85}
+#tray .set:after{content:'';position:absolute;z-index:2;left:50%;bottom:-9px;width:9px;height:9px;translate:-50% 0;border-radius:50%;background:#d7584a;border:2px solid #fff0c8}
+#tray .r3 span,#tray .r4 span{animation:shine 2.6s infinite}
+@keyframes shine{50%{filter:brightness(1.25) drop-shadow(0 0 6px #fff3b0)}}
+/* 姿見 */
+#mirror{left:313px;top:46px;width:124px;height:164px;border-radius:62px 62px 14px 14px;background:linear-gradient(115deg,transparent 40%,#ffffff4d 41% 48%,transparent 49% 53%,#ffffff33 54% 57%,transparent 58%),linear-gradient(#cfe6d6,#e9efd2 74%,#c39a68 75%);box-shadow:inset 0 0 0 3px #3f2517,inset 0 6px 12px 2px #35513f77,0 0 0 8px #96633a,0 0 0 11px #3f2517,0 8px 12px 9px #0006}
+#mirror:after{content:'';position:absolute;inset:-8px;border-radius:69px 69px 20px 20px;border:8px solid transparent;background:url(wood.svg) border-box;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+#doll{position:absolute;left:0;bottom:7px;width:124px;height:124px;filter:drop-shadow(0 4px 1px #573a2255)}
+#doll img{width:100%}
+#doll.hop{animation:hop .38s}@keyframes hop{35%{translate:0 -10px;scale:.97 1.05}75%{scale:1.04 .95}}
+#trying{position:absolute;right:-6px;bottom:4px;rotate:-8deg;font-style:normal;font-size:12px;padding:1px 8px;background:#fdf0cf;border:2px solid #5a3a24;border-radius:4px;box-shadow:0 2px 2px #0004}
+/* 切り株の上で待つ３匹 */
+#heroes{left:304px;top:221px;width:142px;height:56px;display:flex}
+#heroes button{position:relative;flex:1}
+#heroes button:before{content:'';position:absolute;left:4px;right:4px;bottom:3px;height:15px;border:2.5px solid #3f2517;border-radius:50%/42%;background:radial-gradient(ellipse,#f0cf94 20%,#d9a867 22% 45%,#f0cf94 47% 68%,#b27c47 70%);box-shadow:0 4px 0 -1px #7d5030,0 6px 3px #0006}
+#heroes img{position:absolute;left:50%;bottom:9px;width:41px;translate:-50% 0;filter:brightness(.72);transition:.15s}
+#heroes button:hover img{filter:none}#heroes [aria-pressed=true] img{filter:none;width:47px}
+/* 梁から下がるお守り */
+#hooks{left:12px;top:0;width:0}
+#keeper{left:307px;top:281px;width:132px;height:137px}
+#keeper .head{transform-origin:75px 108px;animation:nod 5.5s infinite ease-in-out}
+#keeper .joy .head{animation:glad .42s 3}@keyframes glad{50%{transform:translateY(-7px) rotate(3deg)}}
+#keeper .sorry .head{animation:none;transform:rotate(-5deg)}
+@keyframes nod{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.8deg) translateY(-1px)}}
+.blink{transform-origin:75px 67px;animation:blink 4.7s infinite}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+/* 一枚板の帳場 */
+#counter{inset:392px 0 0;background:linear-gradient(#0000 24px,#0003 25px,#0000 40px),url(wood.svg),linear-gradient(#bd8650,#9c673a);border-top:4px solid #3f2517;box-shadow:inset 0 5px #dfae74,0 -7px 14px #0006}
+#card{left:14px;top:406px;width:286px;height:158px;display:flex;align-items:center;gap:10px;padding:16px 12px 10px 14px;background:url(paper.svg),#f3dfb2;clip-path:polygon(0 3px,3% 0,8% 2px,15% 0,24% 3px,33% 0,45% 2px,58% 0,71% 3px,84% 0,93% 2px,100% 0,100% 97%,94% 100%,84% 98%,70% 100%,55% 98%,40% 100%,26% 98%,12% 100%,0 98%);rotate:-.8deg}
+#card.flip{animation:deal .22s}@keyframes deal{from{translate:0 -9px;rotate:-3deg;opacity:.4}}
+#big{width:78px;height:84px;align-self:center;flex-shrink:0;filter:drop-shadow(0 4px 2px #5a3a2466)}
+#big.s0{height:48px}
+#note{flex:1;min-width:0}
+#name{font-size:19px;line-height:24px;white-space:nowrap}
+#effect{margin-top:5px;font-size:14px;line-height:20px}
+#stats{font-size:12.5px;color:#8a5c38;min-height:18px}
+#stats i,#effect i{font-style:normal;color:#3c8544}
+#nuts{display:flex;gap:3px;margin-top:6px;height:22px}#nuts svg{width:19px;height:22px}
+#nuts .no{opacity:.2;filter:grayscale(1)}
+/* 店主の言葉 */
+#talk{margin:0;left:308px;top:420px;width:134px;min-height:58px;display:grid;place-items:center;padding:6px 7px;text-align:center;font-size:12.5px;line-height:17px;word-break:auto-phrase;background:#fffaea;border:2.5px solid #43281c;border-radius:17px 15px 18px 14px;box-shadow:0 3px 0 #0003}
+#talk:before{content:'';position:absolute;top:-10px;left:54px;border:8px solid transparent;border-bottom:10px solid #43281c;border-top:0}
+#talk:after{content:'';position:absolute;top:-6px;left:56px;border:6px solid transparent;border-bottom:8px solid #fffaea;border-top:0}
+/* 巾着 */
+#purse{left:308px;top:511px;width:134px;height:58px;display:flex;align-items:center;gap:3px;white-space:nowrap;color:#fff3cd;text-shadow:0 2px 2px #35180b,0 0 3px #35180b}
+#purse svg{width:46px;flex-shrink:0;filter:drop-shadow(0 4px 2px #0005)}#purse b{font-size:18px;letter-spacing:-.5px}#purse small{align-self:end;margin-bottom:16px;font-size:11px}
+#purse.pay svg{animation:hop .35s}
+/* 支払いは葉の束で、着替えは布で */
+#deal{left:14px;right:14px;top:580px;height:58px;display:flex;gap:12px}
+#deal button{flex:1;position:relative;font-size:17px;height:50px;transition:translate .1s}
+#deal button:hover:not(:disabled){translate:0 -2px}#deal button:active:not(:disabled){translate:0 3px}
+#deal .wear{background:repeating-linear-gradient(90deg,#fff1 0 9px,transparent 9px 18px),repeating-linear-gradient(#fff1 0 9px,transparent 9px 18px),#a9463d;color:#fff3d6;border:3px solid #43281c;border-radius:8px 11px 9px 12px;box-shadow:0 5px 0 #5c241d,0 8px 6px #0005}
+#deal .pay{flex:1.35;color:#fffbe2;text-shadow:0 2px 0 #26481f,0 0 4px #26481f}
+#deal .pay svg{position:absolute;inset:-8px -4px;width:calc(100% + 8px);height:66px;z-index:-1;filter:drop-shadow(0 6px 3px #0005)}
+#deal .pay{z-index:0}
+#deal .pay small{font-size:12.5px;margin-left:7px}
+#deal .pay:disabled{cursor:default;color:#f1e4c4;text-shadow:0 1px 3px #35180b}#deal .pay:disabled svg{filter:grayscale(.75) brightness(.72)}
+#deal .best{flex:1.35;display:grid;place-items:center;color:#fbe7b4;font-size:14px;text-shadow:0 2px 2px #35180b}
+#fly svg{position:absolute;width:24px;offset-path:path('M345 520 Q 300 430 372 372');animation:fly .62s both cubic-bezier(.3,.1,.5,1)}
+@keyframes fly{from{offset-distance:0;scale:.5}85%{opacity:1}to{offset-distance:100%;opacity:0;rotate:200deg}}
+.charm.c0,.charm.c1{position:absolute;top:0;width:30px;height:0;z-index:5}
+.charm svg{position:absolute;left:0;top:0;width:30px;height:45px;transform-origin:50% 0;animation:swing 4s infinite ease-in-out;filter:drop-shadow(0 3px 2px #0007)}
+.charm.c0{left:182px}.charm.c1{left:219px}.charm.c1 svg{animation-delay:-1.6s}
+.charm[aria-pressed=true] svg{filter:drop-shadow(0 0 7px #ffe07c)}
+.charm.have svg{opacity:.32;filter:grayscale(1)}
+#big.charm{position:static;width:58px;height:88px}#big.charm svg{position:static;width:58px;height:88px;animation:none}
+#big.gem{height:78px}#big .dim{filter:brightness(0) opacity(.35);height:100%}#big.gem>div{height:100%}

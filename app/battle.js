@@ -148,7 +148,13 @@ const battle=(()=>{
    s.grass+=b.reward
    if(b.king)s.kingWins=(s.kingWins||0)+1
    else s.wins[b.id]++
-   if(b.id===2&&!b.king)s.slain=Math.max(s.slain??-1,b.tier)
+   if(b.id===2&&!b.king){
+    s.slain=Math.max(s.slain??-1,b.tier)
+    // 手放した種は、その町で花になる。夜逃げしても枯れない
+    const here=((s.town||1)-1)%5
+    s.blooms??={}
+    ;(s.blooms[here]??=[0,0,0,0,0])[b.tier]++
+   }
    if(b.elite)s.cleared[b.id]=Math.max(s.cleared[b.id],b.elite)
   }else if(!b.hp||b.turn>=(b.cz?8:b.king||b.elite?b.limit:Infinity))b.status='lost'
  }

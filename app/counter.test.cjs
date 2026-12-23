@@ -69,7 +69,7 @@ const before=get().net
 host.buy()
 a.equal(get().net,before);a.equal(get().points.at(-1)[1],before-80)
 host.burn()
-a.equal(get().net,before-60)
+a.equal(get().net,before-70)
 host.reload();host.finish()
 a.equal(get().games,9)
 a.equal(get().points.at(-1)[1],get().net-80)

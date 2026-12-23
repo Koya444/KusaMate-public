@@ -124,6 +124,7 @@ function arrive(power){
  stage.animate(Array.from({length:13},(_,i)=>({translate:i%12?(i%2?big:-big)*(1-i/13)+'px '+(i%3-1)*big*.5*(1-i/13)+'px':'0 0'})),500+power*110)
 }
 mate.listen(s=>{
+ $('shop').classList.toggle('fresh',!!s.market?.fresh)
  document.body.classList.toggle('stacked',s.layout==='vertical')
  signal(s)
  blackout(s)
@@ -155,7 +156,7 @@ mate.listen(s=>{
  pause.dataset.mode=String(s.active)
  const need=debt.bill(s),rest=debt.left(s),price=debt.price(s)
  $('info').textContent=s.err||(!s.active?'計測停止':s.spins%2&&rest||s.burn?.last?'返済 '+need.toLocaleString():'取立まで '+rest+'回')
- $('info').title='クリックでデータカウンターを開く ｜ '+(s.dun+1)+'回目の取り立て　あと'+rest+'回転 ・ '+need.toLocaleString()+' くさ'+(s.grass<need?'（あと '+(need-s.grass).toLocaleString()+' 足りない）':'（足りています）')
+ $('info').title='クリックで通帳を開く ｜ '+(s.dun+1)+'回目の取り立て　あと'+rest+'回転 ・ '+need.toLocaleString()+' くさ'+(s.grass<need?'（あと '+(need-s.grass).toLocaleString()+' 足りない）':'（足りています）')
  $('info').classList.toggle('short',s.active&&rest<=60&&s.grass<need)
  const spare=Math.floor(s.total/10)+(s.extra||0)-s.spins-Number(!!s.pending)
  // くさ回し中でも、ストックが残っている間はそちらを先に使う

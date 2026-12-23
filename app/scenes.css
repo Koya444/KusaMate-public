@@ -1,28 +1,45 @@
 #scene{position:absolute;inset:5px 4px 7px;z-index:41;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 3px #53362a;background:linear-gradient(#ffe7b0,#ffcf8a);cursor:pointer}
+#scene:after{content:'';position:absolute;inset:0;z-index:9;border-radius:inherit;box-shadow:inset 0 0 0 3px #53362a;pointer-events:none}
+#scene .back{position:absolute;inset:0;width:100%;height:100%}
 #scene .crow{position:absolute;left:10px;bottom:22px;width:118px;height:118px;filter:drop-shadow(0 3px 2px #3216184d);animation:sceneBob 1.5s ease-in-out infinite}
 #scene .trio{position:absolute;right:8px;bottom:25px;display:flex}
 #scene .trio img{width:72px;height:72px;margin-left:-10px}
-#scene .slip{position:absolute;left:128px;top:9px;min-width:138px;padding:5px 12px 7px;text-align:center;background:#fffdf2;border:2px solid #53362a;border-radius:8px;box-shadow:0 2px #53362a}
+/* 伝票：通帳とおなじ、うす緑の紙。下は切りとり */
+#scene .slip{position:absolute;left:130px;top:9px;min-width:138px;padding:6px 14px 11px;text-align:center;border-radius:7px 7px 0 0;background:radial-gradient(circle at 50% 100%,transparent 3.4px,#f3f8e6 3.8px) 0 100%/11px 7px repeat-x,linear-gradient(#7fae8c 0 4px,#f3f8e6 4px) 0 0/100% calc(100% - 7px) no-repeat;filter:drop-shadow(0 0 .8px #43281c) drop-shadow(0 0 .8px #43281c) drop-shadow(0 2px 2px #43281c55)}
 #scene .slip small{display:block;font-size:12px;color:#7d5b46}
 #scene .slip strong{font-size:18px;color:#9c3a2c;white-space:nowrap}
-#scene .slip i{position:absolute;right:-13px;top:-9px;width:44px;height:44px;border-radius:50%;border:3px solid #d9412f;color:#d9412f;background:none;font:700 13px/38px Zen,sans-serif;rotate:-16deg;opacity:0}
+#scene .slip i{position:absolute;right:-27px;top:-3px;width:46px;height:46px;border-radius:50%;border:2.5px solid #d9604f;box-shadow:inset 0 0 0 2.5px #f3f8e6,inset 0 0 0 3.7px #d9604f;color:#d9604f;background:#fff4ead9;font:700 13px/41px Zen,sans-serif;rotate:-14deg;opacity:0}
 #scene .slip.done i{opacity:1;animation:stamp .26s ease-in}
 #scene .slip em{display:block;font-style:normal;font-size:12px;color:#d9412f}
 #scene .line{position:absolute;left:50%;bottom:9px;translate:-50% 0;max-width:95%;padding:3px 14px;border-radius:13px;background:#2a1b2ee6;color:#fff7dc;font-size:14px;white-space:nowrap}
-#scene.stand{background:repeating-conic-gradient(from 0deg at 50% 60%,#c22f2f 0 10deg,#e2574c 10deg 20deg)}
+#scene.stand{background:radial-gradient(circle at 50% 60%,#ffd9a0 0,#ffd9a000 34%),radial-gradient(circle at 50% 60%,transparent 45%,#8a2f3f99),repeating-conic-gradient(from 0deg at 50% 60%,#dd6a5c 0 7deg,#e98573 9deg 16deg,#dd6a5c 18deg)}
 #scene.stand .trio img{animation:sceneBob .32s ease-in-out infinite}
-#scene.flee{background:linear-gradient(#141a48,#3d3a7a)}
+#scene.flee{background:radial-gradient(circle 1px at 12% 18%,#fff3cf 98%,#0000) 0 0/97px 61px,radial-gradient(circle 1.4px at 70% 60%,#fff3cfaa 98%,#0000) 0 0/143px 79px,linear-gradient(#222a63,#5b4d8c 75%,#8a6a9a)}
 #scene .moon{position:absolute;left:47%;top:12px;width:38px;height:38px;border-radius:50%;background:#fff3b8;box-shadow:0 0 26px 7px #fff3b866}
-#scene .roofs{position:absolute;left:0;bottom:0;width:200%;height:56px;background:linear-gradient(135deg,transparent 50%,#1b1a3c 50%) 0 0/60px 30px repeat-x,linear-gradient(225deg,transparent 50%,#1b1a3c 50%) 30px 0/60px 30px repeat-x,linear-gradient(transparent 30px,#1b1a3c 30px)}
-#scene.go .roofs{animation:sceneRun 1.1s linear infinite}
+#scene .roofs{position:absolute;left:0;bottom:0;width:200%;height:56px;background:url(roofs.svg) 0 100%/150px 56px repeat-x}
+#scene .line:empty{display:none}
+#scene.go .roofs{animation:sceneRun 1.5s linear infinite}
 #scene.go .run img{animation:sceneBob .22s ease-in-out infinite}
 #scene.go .run img:nth-child(2){animation-delay:-.08s}#scene.go .run img:nth-child(3){animation-delay:-.15s}
 #scene.go .crow{animation:sceneChase 1.4s ease-in-out infinite}
 #scene.arrive{background:linear-gradient(var(--a),var(--b))}
 #scene .place{position:absolute;left:14px;bottom:26px;width:116px;height:116px}
-#scene .keep{position:absolute;left:140px;bottom:32px;width:42px;height:42px}
+#scene .crow .keep{position:absolute;right:-20px;bottom:26px;width:46px;height:46px;animation:sceneBob .5s ease-in-out infinite}
+#scene .seed{position:relative;width:48px}#scene .seed svg{display:block;width:48px;height:53px}#scene .seed small{position:absolute;left:50%;top:-15px;translate:-50% 0;padding:0 6px;font-size:10.5px;line-height:15px;white-space:nowrap;color:#40240f;background:#fdf0cf;border:1.5px solid #5a3a24;border-radius:4px;rotate:-4deg;opacity:0;transition:opacity .4s .3s}
+#scene .crow .seed small{display:none}#scene.dawn .left .seed small{opacity:1}
+/* 朝の場面：枯れた地面。まだ、なにも生えていない */
+#scene .ground{position:absolute;left:-4%;right:-4%;bottom:-18px;height:58px;border-radius:50% 50% 0 0/26px 26px 0 0;transition:filter 1.1s;background:#d9bd8c;border-top:0}
+#scene .scape{display:block;width:100%;height:100%;overflow:visible}
+#scene .night{position:absolute;inset:0;background:linear-gradient(#1a2258,#5a4d85);transition:opacity 1.1s}#scene.dawn .night{opacity:0}
+#scene.arrive .place{inset:0 0 34px;width:auto;height:auto;filter:brightness(.42) saturate(.8);transition:filter 1.1s}#scene.dawn .place{filter:none!important}
+#scene.arrive:not(.dawn) .ground{filter:brightness(.52) saturate(.8)}
+#scene.arrive .trio img{filter:brightness(.68);transition:filter 1.1s}#scene.dawn .trio img{filter:none}
+#scene .left{position:absolute;left:43%;bottom:24px;translate:-50% 0;display:flex;align-items:end;gap:7px}#scene .left .keep{width:42px;height:42px}
+#scene.arrive .left{animation:leave .3s 1.25s both}@keyframes leave{from{opacity:0;translate:-50% -16px}}
+#scene.arrive .crow{left:104px;bottom:24px;width:88px;height:88px;animation:sceneSneak 1.3s ease-out both;z-index:2}@keyframes sceneSneak{from{translate:-130px -80px;rotate:-14deg}55%{translate:0 0;rotate:0deg}78%{rotate:13deg}to{rotate:0deg}}
+#scene.gone .crow{animation:sceneAway 1.5s ease-in forwards}@keyframes sceneAway{20%{translate:-6px 6px;scale:1.06 .92}to{translate:-190px -190px;scale:.55;rotate:-20deg}}
 #scene.pack{background:radial-gradient(circle at 50% 45%,#fff6cf,#ffb7a8 75%)}
-#scene .bag{position:absolute;left:50%;top:14px;width:92px;height:112px;margin-left:-46px;border-radius:8px;border:3px solid #53362a;background:linear-gradient(#fff 0 12px,transparent 12px),repeating-linear-gradient(135deg,#ff8f7c 0 12px,#ffb35c 12px 24px);display:grid;place-items:center;animation:sceneShake .25s linear 3}
+#scene .bag{position:absolute;left:50%;top:14px;width:92px;height:112px;margin-left:-46px;border-radius:5px 5px 12px 12px;border:3px solid #43281c;background:repeating-linear-gradient(90deg,#fff8e8 0 5px,#e9d9bd 5px 7px) 0 0/100% 12px no-repeat,linear-gradient(#43281c,#43281c) 0 12px/100% 2.5px no-repeat,repeating-linear-gradient(135deg,#f7b3a6 0 12px,#ffdca6 12px 24px);display:grid;place-items:center;animation:sceneShake .25s linear 3}
 #scene .bag span{padding:2px 9px;border-radius:9px;background:#fffdf2;color:#9c3a2c;font-size:15px}
 #scene.open .bag{animation:sceneBurst .3s forwards}
 #scene .got{position:absolute;left:0;right:0;top:9px;display:flex;justify-content:center;gap:26px;opacity:0;scale:.5}
@@ -31,31 +48,24 @@
 #scene .got small{display:block;margin-top:2px;font-size:13px;color:#7a2f22}
 .stacked #scene .crow{bottom:150px;left:8px}
 .stacked #scene .trio{bottom:62px;right:6px}
-.stacked #scene .line{white-space:normal;width:91%;text-align:center;font-size:13px;text-wrap:balance}
+.stacked #scene .line{white-space:normal;width:91%;text-align:center;font-size:13px;text-wrap:balance;word-break:auto-phrase}
 .stacked #scene .got{flex-direction:column;align-items:center;gap:8px;top:18px}
 .stacked #scene .bag{top:90px}
 .stacked #scene .place{bottom:150px}
-.stacked #scene .keep{left:166px;bottom:170px}
+.stacked #scene.arrive .place{inset:auto -34% 152px;height:150px}.stacked #scene.arrive .ground{height:178px}.stacked #scene.arrive .crow{left:26px;bottom:150px}.stacked #scene .left{bottom:140px;left:58%}
 .stacked #scene .slip{left:50%;top:14px;translate:-50% 0}
-.stacked #scene.paid .slip{top:9px}
+.stacked #scene.paid .slip{top:9px}.stacked #scene:is(.paid,.stand) .crow{bottom:132px}.stacked #scene.paid .trio{bottom:58px}
 #stuck{position:absolute;left:8px;top:8px;z-index:42;display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border-radius:30px;background:#fffdf2;border:2px solid #c98612;box-shadow:0 2px 5px #0004;font-size:14px;pointer-events:none}
 #stuck .sticker{width:46px;flex:none}
 #stuck small{display:block;font-size:11px;color:#a0661a}
 #info.short{color:#d9412f!important;animation:sceneBlink 1s steps(2) infinite}
 #stock.burning{background:#d9694e!important;color:#fff!important}
 #stock{line-height:19px}
-#landmark{position:absolute!important;inset:auto auto 46px 92px!important;width:56px!important;height:56px;animation:none!important;opacity:.92}
-#landmark svg{width:56px!important;height:56px!important}
-.stacked #landmark{left:100px!important}
-#buddy[data-town="1"] #vista>.layer,#buddy[data-town="1"] .peaks{filter:hue-rotate(40deg)}
-#buddy[data-town="2"] .peaks,#buddy[data-town="2"] .pine,#buddy[data-town="2"] .road,#buddy[data-town="2"] .flowers{filter:saturate(.35) brightness(1.3)}
-#buddy[data-town="3"] .peaks,#buddy[data-town="3"] .pine,#buddy[data-town="3"] .road{filter:hue-rotate(-60deg) saturate(1.1) brightness(.86)}
-#buddy[data-town="4"] .peaks,#buddy[data-town="4"] .pine,#buddy[data-town="4"] .road,#buddy[data-town="4"] .flowers{filter:hue-rotate(150deg) saturate(.6) brightness(1.25)}
-#buddy.parade #landmark{display:none}
+#buddy[data-town="3"] :is(.road,.flowers){filter:hue-rotate(calc(-26deg + var(--g)*18deg)) saturate(1.1) brightness(.88)}
 @keyframes sceneBob{50%{translate:0 -5px}}
 @keyframes sceneShake{25%{rotate:-5deg}75%{rotate:5deg}}
 @keyframes sceneBurst{to{scale:1.7;opacity:0}}
-@keyframes sceneRun{to{translate:-60px 0}}
+@keyframes sceneRun{to{translate:-150px 0}}
 @keyframes sceneChase{50%{translate:46px -10px}}
 @keyframes sceneBlink{50%{opacity:.45}}
 @keyframes stamp{from{scale:2.4;opacity:0}}
@@ -87,3 +97,6 @@
 #cinema .trio3 .fighter{left:4px}#cinema .trio3 .fighter+.fighter{left:auto;right:4px;animation-delay:.12s}#cinema .trio3 .fighter+.fighter+.fighter{left:50%;right:auto;margin-left:-84px;top:9px;z-index:3;animation-delay:.24s}
 #cinema .trio3 .rays{transform-origin:50% 50%}#cinema .trio3 .halo{left:50%;margin-left:-64px}
 .stacked #cinema .trio3 .fighter{width:150px;height:150px;left:-8px;top:24px}.stacked #cinema .trio3 .fighter+.fighter{left:auto;right:-8px}.stacked #cinema .trio3 .fighter+.fighter+.fighter{left:50%;right:auto;width:190px;height:190px;margin-left:-95px;top:128px}
+
+/* 前に返しきった町へ戻ったときは、草が残っている */
+#scene .ground.rooted{background:#b9d585}

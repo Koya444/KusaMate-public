@@ -26,7 +26,7 @@ a.equal(n,Math.floor(3000/cost));a.equal(t.extra,n);a.equal(m.stock(t),200+n);a(
 t.burn=null;const total=t.total,spins=t.spins,extra=t.extra
 x=d.collect(t,()=>1);a.equal(x.type,'flee');a.deepEqual(x.keep,{id:'bag',lv:2});a.equal(x.dun,4);a(x.record)
 a.deepEqual(t.levels,{bag:2});a.deepEqual(t.outfits,[[null,null,null],[null,null,'bag'],[null,null,null]]);a(t.stones.every(v=>!v))
-a.deepEqual([t.grass,t.dun,t.best,t.town,t.flights,t.clock,t.slain,t.burn,t.dust],[0,0,4,2,1,0,undefined,null,0])
+a.deepEqual([t.grass,t.dun,t.best,t.town,t.flights,t.clock,t.slain,t.burn,t.dust],[0,0,4,1,1,0,undefined,null,0])
 a.deepEqual([t.total,t.spins,t.extra,t.trips],[total,spins,extra,1],'クリックと旅の回数は残る')
 a.deepEqual(t.album,{'0-1':[1,0,0,0]});a.deepEqual(t.memos,{seven:1},'シール帳は必ず残る')
 // 魔石をつかんだ場合・何も無い場合・勝負を切った場合

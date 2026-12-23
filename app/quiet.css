@@ -1,6 +1,6 @@
 #quietNote{position:absolute;z-index:12;top:6px;left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;padding:2px 10px;background:#213934ef;color:#fff9dc;font:700 13px/17px Zen,Meiryo,sans-serif;border-radius:12px}
 #buddy.fighting #quietNote{top:23px;font-size:12px}
-body.quiet :is(#blackout,#thaw,#cinema,#award,#grand,#sure,#magic,#strike,#pop,#scene,#onsen,#stuck,.forecast,.pollen,.firmament i,.crownRay,.mill),body.quiet #harvest:after{display:none!important}
+body.quiet :is(#blackout,#thaw,#cinema,#award,#grand,#sure,#magic,#strike,#pop,#scene,#sky,#ton,#onsen,#stuck,.forecast,.pollen,.firmament i,.crownRay,.mill),body.quiet #harvest:after{display:none!important}
 body.quiet :is(#buddy,#box,#hush),body.quiet :is(#buddy,#box,#hush) *{animation:none!important;transition:none!important}
 body.quiet :is(#buddy,#box,#slot)::after,body.quiet #buddy *::before,body.quiet #buddy *::after{animation:none!important}
 body.quiet #buddy .runner{bottom:25px}

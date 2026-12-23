@@ -1,11 +1,11 @@
 const {app,BrowserWindow,Menu,Tray,ipcMain,screen,nativeImage}=require('electron')
 const {spawn}=require('node:child_process'),fs=require('node:fs'),path=require('node:path')
 const {fresh,play,finish,stock}=require('./model')
-const gear=require('./gear'),debt=require('./debt'),stickers=require('./stickers')
+const gear=require('./gear'),debt=require('./debt'),ton=require('./ton'),stickers=require('./stickers')
 const battle=require('./battle')
 const cycle=require('./cycle'),omen=require('./omen')
 const {randomInt}=require('node:crypto')
-const rules=require('./reels'),daily=require('./daily'),counter=require('./counter')
+const rules=require('./reels'),daily=require('./daily'),counter=require('./counter'),market=require('./market')
 let rustling=false,resting=null
 // 答えの直前。画面を止め、次のクリックで開く。judged：もう開いた回転
 let hush=null,judged=-1
@@ -49,6 +49,7 @@ function arrange(layout){
  save();send('layout');menu()
 }
 function switchView(next,event='state'){
+ if(next==='shop'){market.refresh(s,Date.now(),randomInt);s.market.fresh=false;save()}
  if(next!==view){
   if(view==='mini')anchor=win.getBounds()
   view=next
@@ -59,11 +60,17 @@ function switchView(next,event='state'){
  send(event)
  if(next==='mini')pump()
 }
+// 新しい荷。店を開いていなければ、バッグの印でそっと知らせる
+function restock(){
+ if(loadError||!market.refresh(s,Date.now(),randomInt))return
+ if(view==='shop')s.market.fresh=false
+ save();send('stock')
+}
 function transact(op){
  const old=s
  s=structuredClone(old)
  const quest=op.type==="retreat"
- if(!(quest?battle:gear).change(s,op)||!save()){s=old;send('rejected');return}
+ if(!(quest?battle:gear).change(s,op)||(quest||counter.book(s,'shop'),!save())){s=old;send('rejected');return}
  if(!loadError)err=err==='保存できません'?'':err
  if(quest){
   fieldHand=false
@@ -157,15 +164,18 @@ function happen(){
  let scene=null
  // 返済で受け取った袋は元の町で開き、くさ回し中でも旅立てる。
  if(s.packs>0)scene=debt.gift(s,randomInt)
+ else if(ton.ready(s))scene=ton.find(s)
  else if(s.packed)scene=debt.travel(s)
  else if(due)scene=debt.collect(s,randomInt)
  else if(debt.canPack(s))scene=debt.buyPack(s,randomInt)
  if(!scene)return false
  if(scene.type==='flee')s.nextRank=battle.rank(randomInt,0,s)
+ market.refresh(s,Date.now(),randomInt)
+ counter.book(s,scene.type==='flee'?'flee':scene.type==='pack'?'seal':'debt')
  const stuck=stickers.commemorate(s)
  if(!save()){s=old;send();return true}
  clearTimeout(resting)
- resting=setTimeout(()=>{resting=null;pump()},debt.hold[scene.type])
+ resting=setTimeout(()=>{resting=null;pump()},debt.lasts(scene))
  send('scene',0,{scene,stuck});menu()
  return true
 }
@@ -190,7 +200,7 @@ function pump(){
   if(!burning&&happen())return
   if(stock(s)>0&&daily.roll(s,randomInt))menu()
   if(!play(s))return
-  if(burning)counter.init(s,before).net+=s.grass-before
+  if(burning){counter.init(s,before).net+=s.grass-before;counter.book(s,'fuel')}
   s.pending.burn=burning
  }
  s.pending.hand=manual()
@@ -307,8 +317,8 @@ function menu(){
  {label:'BGMを流す場面',submenu:[['rush','豊穣ラッシュだけ'],['at','ATと豊穣ラッシュ'],['all','通常時も流す']].map(([value,label])=>({label,type:'radio',checked:(s.bgmScope??'at')===value,click:()=>action({type:'bgmScope',value})}))},
  {label:'フリーズ効果音',type:'checkbox',checked:!!s.freezeSound,click:()=>action('freezeSound')},
  {label:'目押しチャンス',type:'checkbox',checked:s.aim!==false,click:()=>action('aimToggle')},
- {label:'装備のお店',click:()=>action('shop')},
- {label:'データカウンター',click:()=>action('counter')},
+ {label:'ぽんの店（装備）',click:()=>action('shop')},
+ {label:'くさの通帳と日記',click:()=>action('counter')},
  {label:'今日の設定示唆',submenu:daily.history(s).map(label=>({label,enabled:false}))},
  {label:'シール帳',click:()=>action('album')},
  {type:'separator'},
@@ -334,7 +344,7 @@ app.whenReady().then(async()=>{
  // 夜逃げのない版（v0.22まで）のセーブは、初回だけ控えを残してから引き継ぐ
  if(s.town===undefined&&!loadError&&fs.existsSync(file))try{fs.copyFileSync(file,path.join(dir,'progress-before-v0.23.json'),fs.constants.COPYFILE_EXCL)}catch{}
  s.trips??=0
- debt.init(battle.init(gear.init(s)))
+ ton.init(debt.init(battle.init(gear.init(s))))
  rules.restore(s.pending)
  let exchanged=0
  if(s.upper&&!loadError){
@@ -348,6 +358,7 @@ app.whenReady().then(async()=>{
   // A rush saved before the update still uses its original reel result.
   if(s.rush&&s.pending?.at)s.pending.boosts=cycle.boosts(randomInt,true,true)
  }
+ market.refresh(s,Date.now(),randomInt)
  if(!loadError&&(daily.roll(s,randomInt)||!s.daily.counter))save()
  s.nextRank??=s.fight?.id===2&&battle.active(s)?1:battle.rank(randomInt,0,s)
  const a=screen.getPrimaryDisplay().workArea
@@ -367,6 +378,7 @@ app.whenReady().then(async()=>{
  await win.loadFile('index.html')
  send('state',0,{exchanged})
  if(s.asked&&s.enabled)start()
+ setInterval(restock,15000)
  win.showInactive()
 })
 }

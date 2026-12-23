@@ -1,0 +1,42 @@
+#sky{position:absolute;inset:5px 4px 7px;z-index:42;border-radius:20px;overflow:hidden;background:#bfe0f7;box-shadow:inset 0 0 0 3px #53362a}
+#sky[hidden]{display:none}
+#sky:after{content:'';position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 0 0 3px #53362a;z-index:9;pointer-events:none}
+#sky .part,#sky .part>svg{position:absolute;inset:0;width:100%;height:100%}
+#sky .say{position:absolute;left:50%;bottom:10px;translate:-50% 0;z-index:8;padding:3px 16px;border-radius:14px;background:#2a1b2ed9;color:#fff7dc;font-size:15px;white-space:nowrap}
+/* のぼる */
+#sky .climb{background:linear-gradient(#cfe6fb,#7fb2e4)}
+#sky .haze svg{position:absolute;animation:skyFall var(--d) var(--w) linear infinite}@keyframes skyFall{from{transform:translate(20px,-190px)}to{transform:translate(-40px,260px)}}
+#sky .walkers{position:absolute;left:50%;top:50%;translate:-50% -72%;display:flex;rotate:-13deg}
+#sky .walkers img{width:74px;height:74px;margin:0 -5px;animation:sceneBob .42s ease-in-out infinite}#sky .walkers img:nth-child(2){animation-delay:-.14s}#sky .walkers img:nth-child(3){animation-delay:-.28s}
+#sky .light{position:absolute;inset:0;z-index:7;background:#fffdf0;animation:skyLight 2.3s both}@keyframes skyLight{0%{opacity:0}34%,46%{opacity:1}100%{opacity:0}}
+/* はじまりの草原 */
+#sky .meadow{background:linear-gradient(#8fcaf5,#fbe8ef 62%)}
+#sky .sun{position:absolute;right:15%;top:9%;width:44px;height:44px;border-radius:50%;background:#fff6c4;box-shadow:0 0 34px 16px #fff3b0}
+#sky .part>.far,#sky .part>.g1,#sky .part>.g2,#sky .part>.g3{inset:auto -5% 0;width:110%;height:78%}
+#sky .g1{animation:skySway 3.4s ease-in-out infinite}#sky .g2{animation:skySway 2.8s -1s ease-in-out infinite}#sky .g3{animation:skySway 2.3s -.4s ease-in-out infinite;z-index:3}
+@keyframes skySway{0%,100%{transform:skewX(-3deg)}50%{transform:skewX(4deg)}}
+#sky .friends{position:absolute;right:26%;bottom:17px;translate:50% 0;display:flex;transition:right 1s}#sky .friends img{width:84px;height:84px;margin:0 -6px}
+#sky .meadow:not(.visit) .friends{right:50%}
+#sky .home{position:absolute;left:12%;bottom:20px;width:96px;height:96px;translate:-240px -150px;opacity:0}
+#sky .visit .home{opacity:1;translate:0 0;transition:translate 1.2s cubic-bezier(.2,.7,.3,1)}
+#sky .hat{position:absolute;left:12%;bottom:88px;margin-left:21px;width:54px;opacity:0}
+#sky .bow .hat{opacity:1;animation:skyHat .8s cubic-bezier(.3,0,.5,1) both;z-index:2}@keyframes skyHat{40%{translate:26px -26px;rotate:30deg}to{translate:62px 58px;rotate:12deg}}
+#sky .bow .home svg{animation:skyNod 1.1s .5s ease-in-out both;transform-origin:50% 90%}@keyframes skyNod{45%{transform:rotate(9deg) translateY(3px)}}
+#sky .motes i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff8c0;box-shadow:0 0 6px 2px #fff2a0;animation:skyMote 4s linear infinite}@keyframes skyMote{0%,100%{opacity:0}40%{opacity:.95}to{transform:translate(40px,-34px)}}
+/* 見おろす */
+#sky .below{z-index:5;background:#dcc48f;animation:skyDown 1.1s cubic-bezier(.4,0,.2,1) both}@keyframes skyDown{from{transform:translateY(100%)}}
+#sky.down .meadow{transition:transform 1.1s cubic-bezier(.4,0,.2,1);transform:translateY(-100%)}
+#sky .road{stroke-dasharray:1;stroke-dashoffset:1;animation:skyRoad 2.1s .7s ease-in-out forwards}@keyframes skyRoad{to{stroke-dashoffset:0}}
+#sky .sprout{opacity:0;animation:skySprout .4s both;transform-box:fill-box;transform-origin:50% 100%}@keyframes skySprout{from{opacity:0;transform:scale(0)}70%{transform:scale(1.35)}to{opacity:1;transform:none}}
+#sky .town{position:absolute;left:var(--x);top:var(--y);width:50px;height:50px;translate:-50% -74%;filter:drop-shadow(0 3px 2px #4a35205c);animation:skyTown .5s both}@keyframes skyTown{from{scale:.72;opacity:.5}60%{scale:1.15}}
+#sky .seeds i{position:absolute;top:-12px;width:7px;height:10px;border-radius:60% 60% 50% 50%;background:#ffe27a;box-shadow:0 0 6px #fff3a8;animation:skySeed 2.4s linear infinite}@keyframes skySeed{to{transform:translate(-30px,360px) rotate(240deg)}}
+#sky .part>.veil{inset:auto;width:190px;height:101px;opacity:.86;animation:skyVeil 5s ease-in-out both}
+#sky .part>.v0{left:-60px;top:-34px}#sky .part>.v1{right:-54px;top:-40px}#sky .part>.v2{left:-70px;bottom:-46px;animation-delay:-.6s}#sky .part>.v3{right:-60px;bottom:-50px;animation-delay:-.6s}
+@keyframes skyVeil{from{transform:scale(2)}}
+.stacked #sky .friends{right:50%!important;bottom:22px}.stacked #sky .friends img{width:76px;height:76px}
+.stacked #sky .home,.stacked #sky .hat{left:27%}.stacked #sky .home{bottom:112px}.stacked #sky .hat{bottom:180px}
+.stacked #sky .walkers img{width:66px;height:66px}
+.stacked #sky .town{width:44px;height:44px}
+#sky .v0 path,#sky .v1 path{transform:scale(1,-1)}
+.stacked #sky .part>.g3{height:52%}
+#sky .part>.veil{overflow:visible}

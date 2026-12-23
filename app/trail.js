@@ -3,15 +3,13 @@ const trail=(()=>{
  const el=id=>document.getElementById(id)
  const stage=el('buddy'),walk=el('walker'),enemy=el('rival'),hp=el('vitals')
  const stops=[...el('fieldStops').children]
- const layer=(name,art)=>'<div class="'+name+'">'+('<svg viewBox="0 0 300 160" preserveAspectRatio="none">'+art+'</svg>').repeat(2)+'</div>'
- const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
- const dots=repeat(26,i=>'<circle cx="'+(i*67%300)+'" cy="'+(i*31%76+6)+'" r="'+(.6+i%3*.35)+'"/>')
- const hills='<path fill="var(--ridge)" d="M0 78L33 52 45 59 86 32 138 81 182 49 200 60 238 41 300 78V120H0Z"/><path fill="#fff9dc" opacity=".7" d="M61 49L86 32 105 50 88 44 81 50 75 45Z"/><path fill="var(--hill)" d="M0 86Q70 46 150 86T300 86V120H0Z"/>'
- const grove=repeat(20,i=>'<g transform="translate('+(i*15+7)+' 103) scale('+(0.48+(i*7%11)/20)+')"><path fill="var(--wood)" d="M-16 0L-8 -17H-13L-5 -30H-9L0 -54 10 -30H6L14 -17H9L17 0Z"/><path fill="#fff" opacity=".14" d="M0 -54L0 -7 -13 -2 -6 -17 -10 -17 -4 -31 -7 -31Z"/></g>')
- const path='<path fill="var(--meadow)" d="M0 98Q55 88 150 98T300 98V160H0Z"/><path fill="var(--road)" d="M0 112Q75 106 150 112T300 112V137H0Z"/>'+repeat(32,i=>'<ellipse cx="'+(i*53%300)+'" cy="'+(115+i*7%17)+'" rx="'+(i%4+1)+'" ry=".95" fill="#713723" opacity=".18"/>')
- const grass='<path fill="var(--verge)" d="M0 133Q72 125 150 133T300 133V160H0Z"/>'+repeat(27,i=>'<g transform="translate('+(i*11+6)+' '+(139+i*7%20)+')"><path d="M0 1Q-7 -2 -6 -9L0 -4 5 -12 3 -2Z" fill="var(--grass)"/>'+(i%3?'':'<circle cy="-9" r="3.3" fill="'+(i%2?'#fff6d1':'#ffd05d')+'"/><circle cy="-9" r="1.4" fill="#ea915a"/>')+'</g>')
- el('vista').innerHTML='<span></span><svg viewBox="0 0 300 160" class="stars">'+dots+'</svg>'+layer('peaks',hills)+layer('pine',grove)+layer('road',path)+layer('flowers',grass)
- let current,prevRun=-1,vanish
+ const strip=art=>('<svg viewBox="0 0 300 160" preserveAspectRatio="none">'+art+'</svg>').repeat(2)
+ const layer=(name,art='')=>'<div class="'+name+'">'+strip(art)+'</div>'
+ el('vista').innerHTML='<span></span><svg viewBox="0 0 300 160" class="stars">'+vistaArt.dots+'</svg>'+layer('peaks')+layer('pine')+layer('road',vistaArt.road)+layer('flowers',vistaArt.grass)
+ // 町が変わると、山なみ・家なみ・木立が入れかわる
+ const visit=t=>{const v=vistaArt.towns[t];el('vista').querySelector('.peaks').innerHTML=strip(vistaArt.clouds+v.peaks);el('vista').querySelector('.pine').innerHTML=strip(v.town+v.pine)}
+ visit(0)
+ let current,prevRun=-1,vanish,settle
  const mode=el('fieldMode')
  mode.onclick=()=>mate.act('fieldMode')
  stops.forEach((btn,index)=>{
@@ -53,8 +51,23 @@ const trail=(()=>{
    el('moveInfo').textContent=s.back?'777で12G復帰。最終回転は救済抽選あり。':s.upper&&s.at>30?'上乗せは1Gにつき300くさに換算':s.rush?'ATを消費せず毎回上乗せ。計 ＋'+s.rushTotal+'G':s.upper?'配当10倍・残り上限50G':s.challenged?'黄金草原・配当５倍':'黄金獣を倒すと上位ATへ。配当５倍。'
   }
  }
+ // ヌシの表情。残りが少なくなると、種をなくすのをこわがる
+ const guardian=f=>f.id===2&&!f.king
+ const mood=f=>!guardian(f)?0:f.status==='won'?2:f.left/(f.maxLife||1)<.35?1:0
+ function face(f,m=mood(f)){
+  if(enemy.dataset.mood===String(m))return
+  enemy.dataset.mood=m
+  enemy.innerHTML=foe(f.id,f.tier,f.elite,m)
+ }
+ // 戦いのおわり。ヌシは消えずに眠り、手放した種がとんで、花になる
+ function rest(f){
+  face(f)
+  enemy.firstChild.animate([{transform:'none'},{transform:'translateY(5px) scale(1.1,.84)',offset:.35},{transform:'translateY(1px) scale(.98,1.02)',offset:.7},{transform:'none'}],{duration:520,easing:'ease-out'})
+  enemy.insertAdjacentHTML('beforeend','<div class="gift"><b>'+foe.seed+'</b><div>'+foe.flower(f.tier)+'</div></div>')
+ }
  function attack(f){
   if(current.quiet){
+   face(f)
    if(f.status==='won')enemy.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'})
    return
   }
@@ -67,9 +80,13 @@ const trail=(()=>{
   if(!f.missed)el('strike').animate([{opacity:0,scale:.2},{opacity:1,scale:1.15,rotate:'-14deg',offset:.38},{opacity:0,scale:1.45}],{duration:290,delay:delay+165})
   const moves=f.missed?[{translate:'0 0'},{translate:'14px -24px'},{translate:'0 0'}]:[{translate:'0 0'},{translate:'14px -5px',filter:'brightness(2)'},{translate:'-3px 0'},{translate:'0 0'}]
   enemy.animate(moves,{duration:305,delay:delay+175})
-  if(f.status==='won'){
+  if(f.status==='won'&&guardian(f))settle=setTimeout(rest,delay+520,f)
+  else if(f.status==='won'){
    enemy.animate([{opacity:1},{opacity:0,translate:'36px -30px',rotate:'40deg',scale:.4}],{duration:340,delay:delay+450,fill:'forwards'})
-  }else if(f.hit){
+  }else{
+   settle=setTimeout(face,delay+480,f)
+  }
+  if(f.status!=='won'&&f.hit){
    enemy.animate([{translate:'0 0'},{translate:'-47px -6px'},{translate:'0 0'}],{duration:295,delay:delay+465})
    walk.animate([{translate:'0 0'},{translate:'-9px 0',filter:'brightness(1.5)'},{translate:'0 0'}],{duration:220,delay:delay+600})
   }
@@ -92,9 +109,9 @@ const trail=(()=>{
   if(manual)brakes(s,Date.now()-s.started)
   if(active||hit){
    if(prevRun!==s.run){
-    clearTimeout(vanish)
+    clearTimeout(vanish);clearTimeout(settle)
     enemy.getAnimations().forEach(a=>a.cancel())
-    enemy.innerHTML=foe(f.id,f.tier,f.elite)
+    enemy.dataset.mood='';face(f,active&&!hit?mood(f):0)
     enemy.hidden=false
     enemy.dataset.tier=f.id===2?f.tier:''
     enemy.dataset.size=f.id===2?'boss':f.elite?'elite':'small'
@@ -108,11 +125,11 @@ const trail=(()=>{
    hp.title='HP '+f.hp+' ／ '+e.name+' '+f.left
    if(hit){
     attack(f)
-    if(!active)vanish=setTimeout(()=>{enemy.hidden=hp.hidden=true},!s.quiet&&f.special?2600:930)
+    if(!active)vanish=setTimeout(()=>{enemy.hidden=hp.hidden=true},(!s.quiet&&f.special?2600:930)+(s.quiet?0:reelRules.sure.lull(f)))
    }
   }else if(s.event==='spin'||s.event==='quest'||!f||f.status==='retreat'){
    enemy.hidden=hp.hidden=true
   }
  }
- return {update,brakes,step}
+ return {update,brakes,step,visit}
 })()

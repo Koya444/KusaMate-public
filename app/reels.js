@@ -7,7 +7,9 @@ const reelRules=(()=>{
  // AT確定から黄金草原まで。land：確定音の着地、lead：二次演出の始まり、burst：噴き上がり、end：終わり
  const sure={
   land:n=>190*(n-1)+130,
-  lead:(n,f)=>Math.max(190*(n-1)+430,f?(f.special?skillHit+900:1000):0),
+  // ヌシに勝ったときは、眠って花が咲くのを見せてから始める
+  lull:f=>f?.cz&&f.status==='won'?1900:0,
+  lead:(n,f)=>Math.max(190*(n-1)+430,f?(f.special?skillHit+900:1000)+sure.lull(f):0),
   drops:n=>(n===5?[0,300,600]:[]).concat([350,720,1090].map(t=>t+(n===5?1250:0))),
   burst:n=>n===5?2850:1600,
   end:n=>n===5?5700:4000

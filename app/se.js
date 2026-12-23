@@ -111,7 +111,10 @@ const se=(()=>{
    else if(same){snd(0,'chance',.34*soft(s));snd(150,'payout',.42*soft(s))}
    else if(pair&&reelsOn(s))snd(0,'paysmall',.32*soft(s))
   }
-  if(s.find?.spin===s.spins){snd(wait+250,'sparkle',.26,1.2);snd(wait+300,'replay',.28,1.25)}
+  // ヌシが眠り、種がとんで、花が咲く
+  const lull=turn?reelRules.sure.lull(f):0
+  if(lull&&won){const t=(f.special?reelRules.skillHit:0)+520;snd(t,'voice0',.2,.5);snd(t+140,'rise',.28,1.2);snd(t+900,'grass',.5,.9);snd(t+980,'sparkle',.4,.9)}
+  if(s.find?.spin===s.spins){snd(wait+lull+250,'sparkle',.26,1.2);snd(wait+lull+300,'replay',.28,1.25)}
   // ATの節目
   if(s.notice==='at')grand(s,n,f)
   else if(s.notice==='rush')snd(0,'impact',.95)

@@ -55,14 +55,15 @@ footer{margin:3px 1px 2px;font-size:12px;color:#795d49;line-height:19px}
 #box.ice #cue{background:linear-gradient(110deg,#612953,#371843);color:#ffe970;letter-spacing:2px}
 #box.ice header svg{stroke:#ebaa52}
 body.expanded>:not(#workspace){display:none!important}
-#workspace{position:absolute;inset:0;overflow:hidden;background:#102a28;border-radius:14px}
+#workspace{position:absolute;inset:0;overflow:hidden;background:#3a2417;border-radius:14px}
 #workspace iframe{width:100%;height:calc(100% - 40px);display:block;border:none}
-#dock{height:40px;display:flex;gap:11px;align-items:center;padding:0 10px;background:linear-gradient(#214f43,#112f29);-webkit-app-region:drag}
+#dock{height:40px;display:flex;gap:11px;align-items:center;padding:0 10px;background:url(wood.svg),linear-gradient(#8a5a33,#5f3b21);border-bottom:3px solid #35200f;box-shadow:inset 0 2px #b98450;-webkit-app-region:drag}
 #dock button{-webkit-app-region:no-drag;color:#ffecc5;background:transparent;height:28px;padding:0 13px;border-radius:10px}
-#dock button:hover{background:#ffffff23}
-#dock div{background:#0a251f;border-radius:11px;padding:1px}
-#dock button[aria-pressed=true]{background:#ffdb83;color:#4f3214}
-#dock span{flex:1;height:5px;border-block:1px solid #8abdab66}
+#dock button:hover{background:#0003}
+#dock div{gap:4px}#dock div button{height:27px;padding:0 11px 1px;border-radius:4px 6px 5px 7px;background:#c4904f;color:#40240f;border:2px solid #3f2517;box-shadow:0 2px #3f251799;transition:translate .12s}
+#dock div button:hover{background:#dcab68}
+#dock div button[aria-pressed=true]{background:#fdf0cf;translate:0 5px;height:30px;border-bottom:0;border-radius:4px 6px 0 0;box-shadow:none}
+#dock span{flex:1}
 #dock button:last-child{letter-spacing:1px}
 #hunt.gold{background:linear-gradient(120deg,#fffacf,#ffbd3b,#fff4b3);border-color:#a95005}
 #hunt.chance{background:#92273c;color:#fff6d5;border-color:#ffd567}
@@ -90,3 +91,6 @@ header button svg{pointer-events:none}
 #info{background:transparent;color:inherit;padding:0;line-height:19px;white-space:nowrap}
 #info:hover{text-decoration:underline}
 #dock div{display:flex;white-space:nowrap}
+
+/* 新しい荷が着いた印 */
+#shop{position:relative}#shop.fresh:after{content:'';position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:60% 0 60% 40%;background:#8ed152;border:2px solid #2f4d24;pointer-events:none}

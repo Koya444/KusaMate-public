@@ -1,71 +1,22 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><title>草物語 ｜ 装備のお店</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'unsafe-inline'">
-<style>
-@font-face{font-family:Zen;src:url(ZenMaruGothic-Bold.ttf);font-weight:700;font-display:swap}
-*{box-sizing:border-box;user-select:none}
-body{margin:0;background:#fff9eb;color:#214939;font:700 14px Zen,Meiryo,sans-serif}
-header,nav,section,footer,article{display:flex;align-items:center;gap:8px}
-header{height:55px;background:#17493e;color:#fff6d6;padding:0 20px;justify-content:space-between;font-size:18px}
-#money{border-radius:20px;background:#0c372f;color:#ffdf90;padding:5px 14px;font-size:16px}
-main{padding:12px 18px}
-button{cursor:pointer;border:none;color:inherit;background:#efe9d7;border-radius:12px;font:inherit;flex:1;padding:7px 2px}
-button:hover:not(:disabled){filter:brightness(1.055);transform:translateY(-1px)}
-button[aria-pressed=true]{background:#296b52;color:white}
-button:disabled{cursor:default;background:#ddd9ca;color:#746f61}
-#heroes img{width:31px;vertical-align:middle;margin:-3px 6px -3px 0}
-section{height:178px;margin:10px 0;background:radial-gradient(ellipse 70% 46% at 24% 115%,#aaca68 99%,transparent),radial-gradient(ellipse 80% 46% at 78% 106%,#bcd986 99%,transparent),radial-gradient(circle at 12% 25%,#fff9cf 18px,transparent 19px),linear-gradient(#a8e5dd,#fff9d4);border-radius:18px;position:relative;justify-content:space-around}
-#doll{width:164px;height:164px;position:relative;filter:drop-shadow(0 4px 2px #25412733)}
-#doll img{width:100%}
-aside{width:173px}
-#badge{display:inline-block;background:#17493e;color:white;padding:3px 12px;border-radius:14px;font-size:12px}
-#list button{display:flex;width:100%;background:#fffef4e8;margin-top:4px;padding:4px 8px;align-items:center;gap:7px;font-size:13px}
-#list span{width:30px;height:28px}
-#cards{margin:9px 0 12px}
-#cards button{background:#fffef8;border:2px solid #e5dcc1;padding:7px 0;font-size:13px}
-#cards button[aria-pressed=true]{background:#fff1c8;border-color:#cb882e;color:#65420d}
-#cards span{display:block;height:55px;width:82px;margin:auto}
-small{display:block;color:#92601c;font-size:12px;margin-top:3px}
-article{justify-content:space-between;font-size:17px}
-#level{font-size:14px;color:#9a631a}
-#effect{margin:5px 0 10px;font-size:14px}
-footer button{height:44px;background:#21654c;color:white}
-footer button:last-child:enabled{background:#ffcb60;color:#583508;box-shadow:0 3px #cf8e2d}
-#msg{text-align:center;color:#62654e;margin:12px 0 0;font-size:13px}
-[hidden]{display:none!important}
-#slots button:last-child{color:#89542a;background:#ffdf91}
-#slots button:last-child[aria-pressed=true]{background:#694473;color:white}
-#cabinet{margin-top:8px}
-#stones{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:7px 0}
-#stones button{font-size:12px;border:2px solid #e8dbb8;background:#fffef7;color:#224537}
-#stones button[aria-pressed=true]{border-color:#89549e;background:#f3e5f5}
-#stones button span{display:block;height:33px}
-#stones small{font-size:11px;margin-top:0}
-#stones .unknown svg{filter:grayscale(1);opacity:.28}
-#stones .quality4{box-shadow:inset 0 0 14px #ffca55}
-#stoneInfo{font-size:13px;height:45px}
-#cabinet article{font-size:13px}
-#gemActions{margin-top:4px}
-#gemActions button{height:38px}
-#stoneHelp{font-size:12px;margin:7px 0;color:#6c614e}
-#badge{cursor:pointer}
-#slots button{font-size:13px}
-#charms{margin-top:14px}
-#charms button{display:flex;align-items:center;text-align:left;width:100%;padding:14px 9px;margin:9px 0;gap:9px;background:#fff2cb;border:2px solid #ebc36c}
-#charms button:disabled{background:#f3efe5;border-color:#ddd6c4}
-#charms strong{margin-left:auto;font-size:13px}
-#charms b{font-size:23px}
-#charms p{font-size:12px;text-align:center}
-</style>
-<header>装備のお店 <span id="money"></span></header>
-<main>
-<nav id="heroes"></nav>
-<section><div id="doll"></div><aside><div id="badge"></div><div id="list"></div></aside></section>
-<nav id="slots"></nav><div id="cabinet" hidden>
-<article><span id="lastGem"></span><span id="dust"></span></article>
-<div id="stones"></div><div id="stoneInfo"></div><footer id="gemActions"></footer>
-<div id="stoneHelp">３匹で共有 ・ 重複は結晶に自動変換</div></div>
-<div id="charms" hidden></div><div id="regular"><nav id="cards"></nav>
-<article><span id="title"></span><span id="level"></span></article>
-<div id="effect"></div>
-<div id="stats" style="font-size:13px;margin:0 0 9px;color:#965023"></div><footer></footer><div id="msg" role="status"></div>
-</div></main><script src="panel.js"></script><script src="gear.js"></script><script src="wear.js"></script><script src="shop.js"></script></html>
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>草物語 ｜ ぽんの店</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="shop.css">
+<div id="hollow"></div><div id="glow"></div>
+<div id="sign"><i></i><i></i><b>ぽんの店</b></div>
+<svg id="ivy" viewBox="0 0 450 70" aria-hidden="true"></svg>
+<div id="lamp" aria-hidden="true"><svg viewBox="0 0 34 62"><path d="M17 0V18" stroke="#2f1c12" stroke-width="2"/><path d="M8 24Q17 12 26 24V46Q17 55 8 46Z" fill="#ffe08a" stroke="#43281c" stroke-width="3"/><path d="M6 24H28M7 47H27" stroke="#43281c" stroke-width="5" stroke-linecap="round"/><path d="M17 27Q24 36 17 43Q10 36 17 27Z" fill="#fff8d8"/></svg></div>
+<div id="next" title="つぎの荷が着くまで"></div>
+<div id="shelves"></div>
+<div id="tray"></div>
+<button id="basket" aria-pressed="false" aria-label="つづら（持っている装備）"><svg viewBox="0 0 64 54"><g stroke="#43281c" stroke-width="3.4" stroke-linejoin="round"><path fill="#a8743c" d="M7 23H57L53 51H11Z"/><path fill="none" stroke="#7a4f28" stroke-width="2.4" d="M9 32H55M10 41H54M18 24L20 50M27 24L28 50M37 24L36 50M46 24L44 50"/><path class="lid" fill="#d39c56" d="M4 24Q6 6 32 5T60 24Z"/><path class="lid" fill="#e2574c" d="M28 5H36V26H28Z"/></g></svg><b>つづら</b></button>
+<div id="mirror"><div id="doll"></div><em id="trying" hidden>試着</em></div>
+<div id="heroes"></div>
+<div id="hooks"></div>
+<div id="keeper" aria-hidden="true"></div>
+<div id="counter"></div>
+<div id="card"><div id="big"></div><div id="note"><strong id="name"></strong><div id="effect"></div><div id="stats"></div><div id="nuts"></div></div></div>
+<p id="talk" role="status"></p>
+<div id="purse" title="手持ちのくさ"><svg viewBox="0 0 60 56" aria-hidden="true"><g stroke="#43281c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#6fae4d" d="M30 18Q14 14 15 3Q28 1 31 13Q36 1 48 4Q47 17 30 18Z"/><path fill="#b98652" d="M20 17Q4 28 5 42Q7 54 30 54Q53 54 55 42Q56 28 40 17Q30 22 20 17Z"/><path fill="none" stroke="#e2574c" d="M18 18Q30 25 42 18"/></g></svg><b id="money"></b><small>くさ</small></div>
+<div id="deal"></div>
+<div id="fly" aria-hidden="true"></div>
+<script src="panel.js"></script><script src="gear.js"></script><script src="market.js"></script><script src="wear.js"></script><script src="keeper.js"></script><script src="ton.js"></script><script src="shop.js"></script></html>

@@ -6,8 +6,6 @@ const scenes=(()=>{
  const later=(fn,ms)=>timers.push(setTimeout(fn,ms))
  const snd=(ms,...a)=>later(()=>sounds.play(...a),ms)
  function clear(){timers.forEach(clearTimeout);timers=[];if(!host.hidden)sounds.hush();host.hidden=true;host.replaceChildren()}
- const mark=document.createElement('div')
- mark.id='landmark';el('vista').querySelector('.peaks').after(mark)
  function show(kind,html,ms){
   clear()
   host.className=kind;host.innerHTML=html;host.hidden=false
@@ -18,7 +16,7 @@ const scenes=(()=>{
  const line=t=>{const box=host.querySelector('.line');if(box){box.textContent=t;box.animate([{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:220})}}
  const trio=(p,cls='')=>'<div class="trio '+cls+'">'+[1,0,2].map(h=>stickerArt.hero(h,p)).join('')+'</div>'
  function paid(x){
-  show('paid','<div class="crow">'+stickerArt.crow()+'</div>'+trio(7)+'<div class="slip"><small>'+x.dun+'回目</small><strong>−'+num(x.cost)+' くさ</strong><i>返済</i></div><div class="line">まいど！ たしかに、いただきました</div>',debt.hold.paid)
+  show('paid',scenery.field(x.dun%3||3)+'<div class="crow">'+stickerArt.crow()+'</div>'+trio(7)+'<div class="slip"><small>'+x.dun+'回目</small><strong>−'+num(x.cost)+' くさ</strong><i>返済</i></div><div class="line">'+(x.dun%3?'まいど！ ひとうねぶん、まいておきますよ':'まいど！ これで、となり町まで草がつながる')+'</div>',debt.hold.paid)
   later(()=>host.querySelector('.slip').classList.add('done'),900)
   // 太鼓とひと鳴きで登場 → 小銭を払う → 判子 → 記録更新 → 機嫌よく鳴いて帰る
   snd(0,'taiko',.35);snd(60,'crow',.6);snd(3050,'crowfar',.5);snd(450,'payout',.5);snd(1000,'lever',.75)
@@ -33,23 +31,37 @@ const scenes=(()=>{
   if(!k)return ''
   return k.id?wearArt.svg(k.id,k.lv):wearArt.jewel(k.gem)
  }
- function flee(x){
-  const to=stickers.towns[x.to]
-  show('flee','<div class="moon"></div><div class="roofs"></div><div class="crow">'+stickerArt.crow(false)+'</div>'+trio(5,'run')+'<div class="line">は、払えない……！</div>',debt.hold.flee)
+ // カラスが追ってくるのは、怒っているからではない。落とし物と、つぎの種を届けにくる
+ const packet=n=>stickerArt.seed(['さいごの種','ほんとに さいごの種','これで さいごの種'][n-1]||'また さいごの種')
+ function flee(x,flights=1){
+  const to=stickers.towns[x.to],gift=x.keep?'<div class="keep">'+keepArt(x.keep)+'</div>':''
+  show('flee','<div class="moon"></div><div class="roofs"></div><div class="crow">'+stickerArt.crow(false)+(gift||'<div class="keep">'+packet(flights)+'</div>')+'</div>'+trio(5,'run')+'<div class="line">は、払えない……！</div>',debt.hold.flee)
   snd(0,'taiko',.55,{rate:.8})
-  // 怒って鳴き、追いかけながらまた鳴く。だんだん遠くなる
-  snd(200,'crow',.8,{rate:.84});snd(2500,'crow',.7,{rate:1.05});snd(3150,'crow',.55,{rate:1.12});snd(4800,'crow',.32,{rate:.96})
+  // 鳴きながら追ってくる。近づいたり、離れたり
+  snd(200,'crow',.8,{rate:.84});snd(2500,'crow',.7,{rate:1.05});snd(3150,'crow',.55,{rate:1.12});snd(4500,'crow',.32,{rate:.96})
   ;[1,0,2].forEach((h,i)=>snd(1450+i*150,'voice'+h,.45,{rate:1.15}))
   // ３匹ぶんの、ぱたぱたした足音
-  for(let i=0;i<26;i++)snd(1950+i*150,'stop',.3+(i%3)*.06,{rate:.62+(i%3)*.09})
-  snd(3700,'replay',.4);snd(6000,'chance',.45);snd(6350,'sparkle',.22)
+  for(let i=0;i<24;i++)snd(1950+i*150,'stop',.3+(i%3)*.06,{rate:.62+(i%3)*.09})
+  snd(3700,'replay',.4)
   later(()=>{host.classList.add('go');line('')},1500)
+  // 夜明け前。眠る３匹の枕もとに、そっと置いて、飛んでいく
   later(()=>{
    host.classList.remove('go');host.classList.add('arrive')
    host.style.setProperty('--a',to.sky[0]);host.style.setProperty('--b',to.sky[1])
-   host.innerHTML='<div class="place">'+stickerArt.marks[x.to]+'</div>'+trio(1)+(x.keep?'<div class="keep">'+keepArt(x.keep)+'</div>':'')+'<div class="slip"><small>'+(x.record?'★ 耐えた回数':'耐えた回数')+'</small><strong>'+x.dun+' 回</strong></div><div class="line"></div>'
+   host.innerHTML='<div class="night"></div><div class="place">'+vistaArt.scape(x.to,x.rooted?.8:.08)+'</div><div class="ground'+(x.rooted?' rooted':'')+'"></div>'+trio(8)+'<div class="left">'+gift+packet(flights)+'</div><div class="crow">'+stickerArt.crow()+'</div>'
+  },5700)
+  snd(7000,'grass',.4);snd(7900,'crowfar',.42)
+  later(()=>host.classList.add('gone'),7700)
+  later(()=>{
+   host.classList.add('dawn')
+   host.querySelectorAll('.trio img').forEach((img,i)=>img.outerHTML=stickerArt.hero([1,0,2][i],5))
+   ;[1,0,2].forEach((h,i)=>sounds.play('voice'+h,.3,{rate:1+i*.05}))
+  },9000)
+  snd(9100,'sparkle',.25)
+  later(()=>{
+   host.insertAdjacentHTML('beforeend','<div class="slip"><small>'+(x.record?'★ 耐えた回数':'耐えた回数')+'</small><strong>'+x.dun+' 回</strong></div><div class="line"></div>')
    line(to.name)
-  },6000)
+  },9700)
  }
  function pack(x){
   show('pack','<div class="bag"><span>シール</span></div><div class="got">'+x.got.map(g=>'<div>'+stickerArt.town(g.town,g.i,g.up??g.finish)+'<small>'+(g.up!=null?'▲ '+stickers.finishes[g.up]:(g.isNew?'NEW ':'')+stickers.finishes[g.finish])+'</small></div>').join('')+'</div><div class="line">'+(x.cost?'−'+num(x.cost)+' くさ':'')+'</div>',debt.hold.pack)
@@ -73,25 +85,47 @@ const scenes=(()=>{
   sounds.play('lever',.5,{rate:1.25,loose:true});setTimeout(()=>sounds.play('replay',.3,{rate:1.2,loose:true}),130)
  }
  host.onclick=clear
- let town
+ let town,green,waiting=false,growTimer
+ // 返した町の景色。返済の場面が閉じてから、目の前で草がのびる
+ function grow(s){
+  const k=debt.bloom(s),same=green?.town===s.town
+  if(same&&green.k===k)return
+  const leap=same&&k-green.k>.1,vista=el('vista'),set=()=>el('buddy').style.setProperty('--k',green.k)
+  green={town:s.town,k}
+  if(!leap){
+   if(!same){clearTimeout(growTimer);waiting=false;vista.classList.remove('growing')}
+   if(!waiting){set();folk.show(s)}
+   return
+  }
+  clearTimeout(growTimer);waiting=true
+  growTimer=setTimeout(()=>{
+   waiting=false;vista.classList.add('growing');set();folk.show(s,true)
+   if(!s.quiet){sounds.play('grass',.4,{rate:.85});setTimeout(()=>sounds.play('sparkle',.2),350)}
+   growTimer=setTimeout(()=>vista.classList.remove('growing'),2400)
+  },s.scene&&!s.quiet?debt.hold.paid-250:0)
+ }
  mate.listen(s=>{
   const t=stickers.page(s)
-  if(town!==t){town=t;el('buddy').dataset.town=t;mark.innerHTML=stickerArt.marks[t]}
+  if(town!==t){town=t;el('buddy').dataset.town=t;trail.visit(t)}
+  if(s.scene?.type!=='trip'&&s.scene?.type!=='flee')grow(s)
+  else setTimeout(grow,1200,s)
+  if(!waiting&&!s.scene)folk.show(s)
   if(s.quiet){
    clearTimeout(memoTimer);clearTimeout(stuckTimer);stuck.hidden=true
-   if(s.event==='quiet'){clear();onsen.clear()}
+   if(s.event==='quiet'){clear();onsen.clear();sky.clear()}
    return
   }
   const x=s.scene
-  if(x?.type==='trip')onsen.play(s)
+  if(x?.type==='trip'){sky.clear();onsen.play(s);if(x.sky)sky.play(debt.hold.trip-60,x.again)}
   else if(x?.type==='paid')paid(x)
   else if(x?.type==='stand')stand(x)
-  else if(x?.type==='flee')flee(x)
+  else if(x?.type==='flee')flee(x,s.flights)
   else if(x?.type==='pack')pack(x)
   else if(x?.type==='burnEnd'){
    if(x.end==='goal')flash(el('cash'),3)
    sounds.play(x.end==='goal'?'flare':'replay',x.end==='goal'?.6:.35,{rate:x.end==='goal'?1:.65,loose:true})
   }
+  if(s.event==='win'&&(s.notice||reelRules.windfall(s)))setTimeout(folk.cheer,450)
   if(s.event==='burn')sounds.play(s.burn?'lever':'stop',.5,{loose:true})
   if(s.event==='burnNo')sounds.play('stop',.4,{rate:.6,loose:true})
   // 最後の勝負の間だけ、払うたびにチャリン

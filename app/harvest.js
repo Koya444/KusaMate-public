@@ -90,7 +90,7 @@ const harvest=(()=>{
    return
   }
   if(!s.quiet&&s.event==='win'&&(s.notice==='upper'||s.notice==='escape'||s.notice==='at'&&!previous)){
-   const ms=s.fight?.special?2600:1000
+   const ms=(s.fight?.special?2600:1000)+(s.notice==='at'&&s.lastBattleSpin===s.spins?reelRules.sure.lull(s.fight):0)
    entry=setTimeout(()=>{entry=null;show(s);if(s.active&&s.notice==='upper')ascend(s)},ms)
   }else if(!entry)show(s)
   previous=s.at

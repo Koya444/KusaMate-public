@@ -8,7 +8,7 @@ function quietResult(s){
    case 'paid':return '返済済み　−'+x.cost.toLocaleString()
    case 'stand':return '最後の勝負'
    case 'trip':return x.destination?'温泉旅行 → '+x.destination:'温泉旅行'
-   case 'flee':return '夜逃げ　次の町へ'
+   case 'flee':return '夜逃げ　'+stickers.towns[s.scene.to].name+'へ'
    case 'pack':return 'シール ＋'+x.got.length+'枚'+(x.cost?'　−'+x.cost.toLocaleString():'')
    case 'burnEnd':return 'くさ回し終了'
   }

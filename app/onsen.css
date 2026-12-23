@@ -11,12 +11,29 @@
 #onsen .towel{position:absolute;left:50%;top:9%;width:36px;margin-left:-18px}
 #onsen .b0 .towel{top:7%}#onsen .b2 .towel{margin-left:-27px;top:13%}
 #onsen .steam i{position:absolute;bottom:34px;width:26px;height:26px;border-radius:50%;background:#fff;filter:blur(8px);opacity:0;animation:onsenSteam 4.4s linear infinite}
-#onsen .tripNo{position:absolute;left:12px;top:9px;padding:2px 11px;border-radius:12px;background:#9c3a2ce6;color:#fff3d0;font-size:12px}
-#onsen .story{position:absolute;left:50%;bottom:11px;translate:-50% 0;max-width:94%;padding:4px 16px;border-radius:14px;background:#2a1b2ee0;color:#fff7dc;font-size:15px;white-space:nowrap}
+#onsen .tripNo{position:absolute;left:12px;bottom:9px;z-index:3;padding:2px 11px;border-radius:12px;background:#9c3a2ce6;color:#fff3d0;font-size:12px}
+#onsen .story{position:absolute;left:50%;top:9px;translate:-50% 0;padding:5px 14px;border-radius:14px;background:#fffaea;border:2px solid #53362a;color:#4a2d1b;font-size:14.5px;line-height:19px;white-space:nowrap;opacity:0;z-index:3}
+#onsen .story:after{content:'';position:absolute;left:clamp(12px,var(--tip,50%),calc(100% - 12px));bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top:8px solid #53362a;border-bottom:0}
+#onsen .story.told{background:#2a1b2ee0;color:#fff7dc;border-color:transparent}#onsen .story.told:after{display:none}
+#onsen .guest{width:104px;height:104px;align-self:end;margin-left:-6px;animation-delay:-1.9s}
+#onsen:has(.guest) .bather:not(.guest){width:108px;height:108px}
+#onsen.shy .guest{filter:blur(1.6px) brightness(.55);opacity:.6}
 .stacked #onsen .bathers{bottom:58px}
 .stacked #onsen .bather{width:98px;height:98px;margin:0 -12px}
 .stacked #onsen .pool{height:116px}
-.stacked #onsen .story{white-space:normal;width:90%;text-align:center;bottom:22px;font-size:13px;padding:4px 8px;text-wrap:balance;word-break:auto-phrase}
+.stacked #onsen .story{top:14px;max-width:93%;font-size:14px}
+.stacked #onsen .story.told{white-space:normal;width:90%;text-align:center;word-break:auto-phrase}
+.stacked #onsen:has(.guest) .bather:not(.guest){width:98px;height:98px}
+.stacked #onsen .guest{position:absolute;right:16px;bottom:104px;width:92px;height:92px}
 @keyframes onsenIn{from{opacity:0;scale:.94}}
 @keyframes onsenBob{50%{translate:0 4px}}
 @keyframes onsenSteam{0%{opacity:0;transform:none}25%{opacity:.5}100%{opacity:0;transform:translate(14px,-110px) scale(2.1)}}
+.stacked #onsen .guest:after{content:'';position:absolute;left:-2px;right:2px;top:82px;height:92px;z-index:-1;border-radius:46% 54% 18% 22%/34% 30% 20% 20%;background:linear-gradient(100deg,#8b86a0 38%,#77718c 62%);border:2px solid #3b3448}
+.stacked #onsen .bather:not(.guest){z-index:1}.stacked #onsen .guest{z-index:0;bottom:122px}
+.stacked #onsen .bathers{z-index:0}
+/* 次の町の種 */
+#onsen .lend{position:absolute;left:46%;bottom:22px;z-index:4;animation:lend 1.2s ease-in-out both}@keyframes lend{from{left:78%;opacity:0;rotate:12deg}20%{opacity:1}50%{rotate:-8deg}to{rotate:0deg}}
+#onsen .seed{position:relative;width:46px;animation:lendBob 1.5s ease-in-out infinite}@keyframes lendBob{50%{translate:0 4px;rotate:4deg}}
+#onsen .seed svg{display:block;width:46px;height:51px;clip-path:inset(0 0 9% 0)}
+#onsen .seed small{position:absolute;left:50%;top:-15px;translate:-50% 0;padding:0 7px;font-size:11px;line-height:16px;white-space:nowrap;color:#40240f;background:#fdf0cf;border:1.5px solid #5a3a24;border-radius:4px;rotate:-4deg}
+.stacked #onsen .lend{left:40%;bottom:52px}
