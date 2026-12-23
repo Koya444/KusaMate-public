@@ -13,7 +13,7 @@ const scenes=(()=>{
   later(()=>host.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}),ms-330)
   later(()=>{clear();host.getAnimations().forEach(a=>a.cancel())},ms-20)
  }
- const line=t=>{const box=host.querySelector('.line');if(box){box.textContent=t;box.animate([{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:220})}}
+ const line=t=>{const box=host.querySelector('.line');if(box){box.textContent=t;box.animate([{opacity:0,translate:'-50% 4px'},{opacity:1,translate:'-50% 0'}],{duration:220,easing:'ease-out'})}}
  const trio=(p,cls='')=>'<div class="trio '+cls+'">'+[1,0,2].map(h=>stickerArt.hero(h,p)).join('')+'</div>'
  function paid(x){
   show('paid',scenery.field(x.dun%3||3)+'<div class="crow">'+stickerArt.crow()+'</div>'+trio(7)+'<div class="slip"><small>'+x.dun+'回目</small><strong>−'+num(x.cost)+' くさ</strong><i>返済</i></div><div class="line">'+(x.dun%3?'まいど！ ひとうねぶん、まいておきますよ':'まいど！ これで、となり町まで草がつながる')+'</div>',debt.hold.paid)

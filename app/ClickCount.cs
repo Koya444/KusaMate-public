@@ -1,8 +1,14 @@
-﻿// Windows x64. Build with the .NET Framework compiler using /platform:x64.
+﻿// Windows x64. Build with the .NET Framework compiler using /target:winexe /platform:x64 /win32icon:icon.ico.
 using System;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
 using System.Threading;
+using System.Reflection;
+[assembly:AssemblyTitle("草物語（左クリックの回数だけを数える部品）")]
+[assembly:AssemblyProduct("草物語")]
+[assembly:AssemblyCompany("Koya444")]
+[assembly:AssemblyCopyright("© 2026 Koya444")]
+[assembly:AssemblyVersion("1.0.0.0")]
 sealed class ClickCount : NativeWindow {
  [StructLayout(LayoutKind.Sequential)] struct Device { public ushort page, usage; public uint flags; public IntPtr target; }
  [DllImport("user32.dll",SetLastError=true)] static extern bool RegisterRawInputDevices(Device[] devices,uint count,uint size);

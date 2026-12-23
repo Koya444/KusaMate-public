@@ -1,4 +1,4 @@
-草物語 クリックで使用している音声素材
+草物語で使用している音声素材
 
 効果音：効果音ラボ  https://soundeffect-lab.info/
   se_payout.mp3   お金がジャラジャラ

@@ -74,7 +74,7 @@ const host={
 }
 const source=fs.readFileSync(__dirname+'/main.js','utf8').split('if(!app.requestSingleInstanceLock())')[0]
 vm.runInNewContext(source+`
- tray={setToolTip(){},setContextMenu:items=>{this.items=items}}
+ tray={setToolTip(){},setImage(){},setContextMenu:items=>{this.items=items}}
  win={isDestroyed:()=>false,webContents:{send:(_,data)=>{this.payload=data}}}
  save=()=>{this.snapshot=JSON.stringify(s);return true}
  debt.init(battle.init(gear.init(s)))

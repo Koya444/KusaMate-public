@@ -1,4 +1,4 @@
-const {app,BrowserWindow,Menu,Tray,ipcMain,screen,nativeImage}=require('electron')
+const {app,BrowserWindow,Menu,Tray,ipcMain,screen}=require('electron')
 const {spawn}=require('node:child_process'),fs=require('node:fs'),path=require('node:path')
 const {fresh,play,finish,stock}=require('./model')
 const gear=require('./gear'),debt=require('./debt'),ton=require('./ton'),stickers=require('./stickers')
@@ -12,10 +12,11 @@ let hush=null,judged=-1
 const breath=1200
 let fieldHand=false
 let view='mini',started=0,anchor
+// セーブの置き場所。前からのセーブを読むため、名前を変えない（KusaStoryは別のゲームが使っている）
 const dir=path.join(app.getPath('appData'),'KusaMate')
 app.setPath('userData',dir)
 const file=path.join(dir,'progress.json'),names=['もこ','カッパ','くるり']
-let s=fresh(),win,tray,proc,active=false,quitting=false,err='',timer,queue,loadError=false
+let s=fresh(),win,tray,trayIcons=[],proc,active=false,quitting=false,err='',timer,queue,loadError=false
 function save(){
  if(loadError)return
  counter.sample(s)
@@ -331,6 +332,7 @@ function menu(){
  {label:'常に手前に表示',type:'checkbox',checked:s.top,click:()=>action('top')},
  {label:'トレイにしまう',click:()=>action('hide')},{label:'終了',click:()=>app.quit()}])
  tray.setContextMenu(m)
+ tray.setImage(trayIcons[active?1:0])
  tray.setToolTip('草物語 ｜ '+names[s.hero]+(active?' ・ 計測中':' ・ 停止中'))
  return m
 }
@@ -365,14 +367,16 @@ app.whenReady().then(async()=>{
  const size=dimensions(s.layout)
  const saved=Number.isFinite(s.x)&&Number.isFinite(s.y)
  const initial=fit(saved?{x:s.x,y:s.y,...size}:{x:a.x+a.width-size.width-10,y:a.y+a.height-size.height-10,...size},size)
- win=new BrowserWindow({...initial,transparent:true,frame:false,resizable:false,maximizable:false,show:false,skipTaskbar:true,alwaysOnTop:s.top,hasShadow:false,webPreferences:{preload:path.join(__dirname,'bridge.js'),backgroundThrottling:false}})
+ win=new BrowserWindow({...initial,icon:path.join(__dirname,'icon.ico'),transparent:true,frame:false,resizable:false,maximizable:false,show:false,skipTaskbar:true,alwaysOnTop:s.top,hasShadow:false,webPreferences:{preload:path.join(__dirname,'bridge.js'),backgroundThrottling:false}})
  win.on('moved',()=>{if(view!=='mini')return;[s.x,s.y]=win.getPosition();save()})
  win.on('close',e=>{if(!quitting){e.preventDefault();if(view==='mini')win.hide();else switchView('mini')}})
  win.on('show',()=>{send();pump()});win.on('restore',()=>send())
  win.on('hide',()=>{fieldHand=false;syncControl();send()})
  win.on('minimize',()=>{fieldHand=false;syncControl();send()})
  win.webContents.setWindowOpenHandler(()=>({action:'deny'}))
- tray=new Tray(nativeImage.createFromPath(path.join(__dirname,'cast/Moko/01_base.png')).resize({width:24}))
+ // 計測を止めているあいだは、トレイの「草」の色が抜ける
+ trayIcons=['tray-off.ico','tray.ico'].map(f=>path.join(__dirname,f))
+ tray=new Tray(trayIcons[0])
  tray.on('click',()=>win.isVisible()?win.hide():win.showInactive())
  ipcMain.on('action',(_,a)=>action(a));menu()
  await win.loadFile('index.html')

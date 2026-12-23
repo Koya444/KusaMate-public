@@ -7,7 +7,7 @@ const host={structuredClone,setTimeout:()=>1,clearTimeout(){},
  n==='node:crypto'?{randomInt:n=>n===1000?25:n-1}:require(n)}
 const main=fs.readFileSync(__dirname+'/main.js','utf8').split('if(!app.requestSingleInstanceLock())')[0]
 vm.runInNewContext(main+`
- tray={setContextMenu(){},setToolTip(){}}
+ tray={setContextMenu(){},setToolTip(){},setImage(){}}
  win={isDestroyed:()=>false,webContents:{send:(_,payload)=>{this.payload=payload}}}
  debt.init(battle.init(gear.init(s)))
  s.grass=1000;s.total=10000;s.nextRank=1
