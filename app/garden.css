@@ -1,0 +1,22 @@
+@font-face{font-family:Zen;src:url(ZenMaruGothic-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;user-select:none}
+body{margin:0;height:650px;position:relative;overflow:hidden;color:#6b4637;font:700 13px/1.4 Zen,Meiryo,sans-serif;background:repeating-linear-gradient(0deg,#ffb9cd3d 0 16px,transparent 16px 32px),repeating-linear-gradient(90deg,#ffb9cd3d 0 16px,transparent 16px 32px),#fff6f3}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}button:focus-visible{outline:2px solid #e0668c;outline-offset:2px}
+/* そのまま人に見せられるように、画面のふちまで写真の紙にしてある */
+#photo{position:absolute;left:15px;top:14px;width:420px;height:384px;background:#fffdf9;border-radius:4px;box-shadow:0 3px 10px #7a3b4a40,0 0 0 1px #f0d9d2;overflow:hidden}
+#field,#friends,#front{position:absolute;left:10px;top:10px;width:400px;height:340px;overflow:hidden;border-radius:3px}
+#field svg{display:block}#front,#friends{pointer-events:none}
+#friends button{position:absolute;width:104px;height:104px;pointer-events:auto}#friends img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#friends button:before{content:'';position:absolute;left:18%;bottom:6%;width:64%;height:8px;border-radius:50%;background:#3e27293a}
+#caption{position:absolute;left:14px;right:14px;bottom:5px;display:flex;justify-content:space-between;align-items:center;font-size:14px}#caption b{color:#e0668c;letter-spacing:2px}
+/* 写真に写りこまないよう、ボタンも知らせも写真の外に置く */
+#shutter{position:absolute;left:200px;top:589px;z-index:1;width:50px;height:50px;padding:7px;border-radius:50%;background:#fffaf0;border:3px solid #43281c;box-shadow:0 3px #43281c;transition:.1s}
+#shutter:hover{background:#ffe3ec}#shutter:active{translate:0 3px;box-shadow:none}#shutter svg{display:block}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#done{position:absolute;left:50%;top:556px;translate:-50% 0;padding:5px 16px;border-radius:16px;background:#43281ce8;color:#fff7dc;white-space:nowrap}
+#shelf{position:absolute;left:15px;top:412px;width:420px;display:grid;grid-template-columns:repeat(10,1fr);gap:6px 2px;padding:9px 6px 7px;border-radius:14px;background:#fffdf9;box-shadow:0 0 0 2px #f7cbd6}
+#shelf button{position:relative;height:74px;padding:3px 2px 14px;border-radius:9px;transition:.12s}#shelf button:hover{background:#ffeaf0}#shelf [aria-pressed=true]{background:#ffdbe6}
+#shelf small{position:absolute;left:0;right:0;bottom:0;font-size:11px;line-height:14px;color:#a8697a}
+#shelf .none svg{filter:brightness(0);opacity:.13}
+#shelf .new:after{content:'';position:absolute;right:3px;top:3px;width:9px;height:9px;border-radius:50%;background:#ff6f98;border:2px solid #fff}
+footer{position:absolute;left:24px;right:24px;top:602px;display:flex;justify-content:space-between;align-items:center;font-size:15px}#found{font-size:13px;color:#a8697a}

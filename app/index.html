@@ -17,7 +17,7 @@
 <div id="pop"></div>
 <div id="brush" hidden aria-hidden="true"><div id="tufts"></div><i></i><i></i><i></i></div>
 <div id="perk" hidden aria-hidden="true"></div>
-<button id="hunt" hidden title="イベント詳細"></button><button id="fieldMode" hidden></button>
+<button id="meadow" hidden title="花畑" aria-label="花畑"><svg viewBox="0 0 30 34"><g stroke="#43281c" stroke-width="2.4" stroke-linejoin="round"><path fill="#a9d583" d="M15 32Q4 31 4 22Q14 22 15 32Q16 22 26 22Q26 31 15 32Z"/><path fill="#ff9dbb" d="M15 12C9 13 6 6 11 4C11 -1 19 -1 19 4C24 6 21 13 15 12C21 13 20 20 15 19C10 20 9 13 15 12Z"/><circle cx="15" cy="10" r="3" fill="#ffe27a" stroke-width="1.6"/></g></svg><span id="blooms"></span></button><button id="hunt" hidden title="イベント詳細"></button><button id="fieldMode" hidden></button>
 </div><section id="box">
 <header>
 <div id="cash" title="草物語 ・ ドラッグで移動"><svg viewBox="0 0 26 26"><path fill="#88cd79" d="M13 19Q1 20 2 7Q12 6 13 17Q12 3 24 3Q25 16 14 17L13 23Z"/></svg><span id="grass"></span><small>くさ</small></div>
@@ -28,12 +28,12 @@
 <button id="stopReel" hidden aria-label="右を止める"></button><div id="cue" hidden></div><div class="row track"><div id="meter"></div><span id="progress"></span></div>
 <footer><button id="info" aria-label="くさの通帳を開く"></button><button id="stock"></button></footer>
 </section>
-<div id="intro"><strong>枯れた草原に、さいごの種をひとつ</strong>
-<p>トン、と左クリック10回で、草が目をさます。<br>３匹から好きな相棒を選べます。</p>
-<p>他のアプリを含む左クリックの回数を数えます。クリック先やキー入力は記録しません。次回も自動で再開し、いつでも停止できます。</p>
+<div id="intro"><strong>だれといっしょに、草を育てる？</strong>
+<div id="pals"></div>
+<p>ほかのアプリでの左クリックも数えて進みます（次回も自動・停止できます）。<br>数えるのは回数だけ。クリック先やキー入力は記録しません。</p>
 <div class="row"><button id="closeApp">終了</button><button id="later">計測せず見る</button><button id="start">はじめる</button></div></div>
 <link rel="stylesheet" href="harvest.css"><link rel="stylesheet" href="onsen.css"><link rel="stylesheet" href="stickers.css"><link rel="stylesheet" href="scenes.css"><link rel="stylesheet" href="sky.css"><link rel="stylesheet" href="folk.css"><link rel="stylesheet" href="ton.css"><link rel="stylesheet" href="hush.css"><link rel="stylesheet" href="grand.css">
-<link rel="stylesheet" href="quiet.css"><link rel="stylesheet" href="ending.css">
+<link rel="stylesheet" href="bud.css"><link rel="stylesheet" href="hello.css"><link rel="stylesheet" href="quiet.css"><link rel="stylesheet" href="ending.css">
 <div id="award" hidden aria-live="polite"></div>
 <div id="cinema" class="burst"></div>
 <div id="hush" hidden aria-label="次のクリックで開く"><b></b><svg viewBox="0 0 40 56"><path class="shell" d="M20 2C9 2 3 10 3 20V36C3 47 10 54 20 54S37 47 37 36V20C37 10 31 2 20 2Z"/><path class="key" d="M19 3C9 3 4 11 4 20V24H19Z"/><path class="seam" d="M4 24H36M20 3V24"/></svg></div>
@@ -47,12 +47,13 @@
 <div id="workspace" hidden>
 <div id="dock">
 <button data-view="mini" title="常駐サイズに戻す（Esc）">‹ 草原へ</button>
-<div><button data-view="shop">お店</button> <button data-view="album">シール帳</button> <button data-view="counter">通帳</button></div>
+<div><button data-view="garden">花畑</button> <button data-view="shop">お店</button> <button data-view="album">シール帳</button> <button data-view="counter">通帳</button></div>
 <span aria-hidden="true"></span>
 <button data-view="menu" title="メニュー" aria-label="メニュー">•••</button>
 </div>
 <iframe id="counterPage" src="counter.html" title="くさの通帳"></iframe>
+<iframe id="gardenPage" src="garden.html" title="花畑"></iframe>
 <iframe id="shopPage" src="shop.html" title="ぽんの店"></iframe>
 <iframe id="albumPage" src="album.html" title="シール帳"></iframe>
 </div>
-<script src="dock.js"></script><script src="art.js"></script><script src="gear.js"></script><script src="wear.js"></script><script src="battle.js"></script><script src="stickers.js"></script><script src="debt.js"></script><script src="foes.js"></script><script src="fortune.js"></script><script src="reels.js"></script><script src="heat.js"></script><script src="impact.js"></script><script src="blackout.js"></script><script src="display.js"></script><script src="vista.js"></script><script src="scenery.js"></script><script src="trail.js"></script><script src="harvest.js"></script><script src="quiet.js"></script><script src="ui.js"></script><script src="sounds.js"></script><script src="grand.js"></script><script src="hush.js"></script><script src="bgm.js"></script><script src="se.js"></script><script src="onsen.js"></script><script src="sticker-art.js"></script><script src="sky.js"></script><script src="ton.js"></script><script src="folk.js"></script><script src="scenes.js"></script><script src="tonview.js"></script><script src="ending.js"></script></html>
+<script src="dock.js"></script><script src="art.js"></script><script src="gear.js"></script><script src="wear.js"></script><script src="battle.js"></script><script src="stickers.js"></script><script src="debt.js"></script><script src="foes.js"></script><script src="fortune.js"></script><script src="reels.js"></script><script src="heat.js"></script><script src="impact.js"></script><script src="blackout.js"></script><script src="display.js"></script><script src="vista.js"></script><script src="scenery.js"></script><script src="trail.js"></script><script src="harvest.js"></script><script src="quiet.js"></script><script src="ui.js"></script><script src="sounds.js"></script><script src="garden.js"></script><script src="flowers.js"></script><script src="bud.js"></script><script src="grand.js"></script><script src="hush.js"></script><script src="bgm.js"></script><script src="se.js"></script><script src="onsen.js"></script><script src="sticker-art.js"></script><script src="sky.js"></script><script src="ton.js"></script><script src="folk.js"></script><script src="scenes.js"></script><script src="tonview.js"></script><script src="ending.js"></script></html>

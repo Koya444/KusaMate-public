@@ -6,9 +6,11 @@ const debt=(()=>{
  const period=200,packGap=100,tripAt=3,stay=30
  // 前半は装備づくりの余裕を残し、後半は普段の収入ぎりぎりで少しずつ苦しくなる
  const bills=[2300,5500,11000,17000,24000,30000],rise=1.06
+ // はじめての旅に出るまでは、やさしい。装備をそろえながらでも、たいてい返せる
+ const first=[1000,2800,5000]
  const round=n=>n<10000?Math.round(n/100)*100:Math.round(n/1000)*1000
  // 取り立て屋の機嫌で±30%ぶれる。金額は前回の取り立て直後に決まっていて、ずっと見えている。
- const bill=s=>{const n=s.dun||0;return round((bills[n]??bills.at(-1)*rise**(n-bills.length+1))*(s.mood??100)/100)}
+ const bill=s=>{const n=s.dun||0;return round(((s.trips>0?bills:first)[n]??bills[n]??bills.at(-1)*rise**(n-bills.length+1))*(s.mood??100)/100)}
  const temper=(s,draw)=>{s.mood=70+draw(61)}
  const left=s=>Math.max(0,period-(s.clock||0))
  const busy=s=>!!(s.fight?.status==='active'||s.at||s.back||s.notice==='curtain'||s.omen||s.brew||s.pending)

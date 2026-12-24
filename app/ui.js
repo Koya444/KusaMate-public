@@ -139,6 +139,7 @@ mate.listen(s=>{
  $('hunt').classList.toggle('chance',battle.active(s)&&b.id===2)
  if(s.event==='intro')seen=false
  $('intro').hidden=s.asked||seen
+ ;[...$('pals').children].forEach((b,h)=>{b.setAttribute('aria-pressed',h===s.hero);if(h!==s.hero)b.firstChild.src='cast/'+dirs[h]+'/02_wave.png'})
 
  $('nameTag').textContent=names[s.hero]+' ▸'
  const pause=$('pause')
@@ -249,6 +250,17 @@ $('pause').onclick=e=>{
  if(!e.detail)mate.act(state.active?'pauseKey':state.asked?'resume':'intro')
 }
 $('start').onclick=()=>mate.act('pause')
+// はじめての画面の３匹。さわると喜んで、相棒になる
+$('pals').replaceChildren(...dirs.map((d,h)=>{
+ const b=document.createElement('button');b.setAttribute('aria-label',names[h])
+ b.innerHTML='<img alt="" draggable="false" src="cast/'+d+'/02_wave.png">'
+ b.onclick=()=>{
+  mate.act(h)
+  b.firstChild.src='cast/'+d+'/03_joy.png'
+  b.firstChild.animate([{transform:'none'},{transform:'translateY(2px) scale(1.1,.88)',offset:.2},{transform:'translateY(-12px) scale(.95,1.06)',offset:.5},{transform:'none'}],{duration:420,easing:'ease-out'})
+ }
+ return b
+}))
 $('info').onclick=()=>mate.act('counter')
 $('stock').onclick=()=>mate.act('burn')
 $('later').onclick=()=>{seen=true;$('intro').hidden=true}

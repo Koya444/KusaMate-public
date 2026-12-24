@@ -46,8 +46,10 @@ a.equal(c.ceiling,450)
 a.equal(f.next(2,3,()=>30,50).phase,0)
 a.equal(f.next(2,3,()=>30,10).phase,2)
 a.equal(f.next(2,10,()=>99,10).phase,0)
-a.deepEqual([0,1,2,3,4,5].map(dun=>debt.bill({dun})),[2300,5500,11000,17000,24000,30000])
-a.equal(debt.init({burn:{goal:5000}}).burn.goal,2300)
+a.deepEqual([0,1,2,3,4,5].map(dun=>debt.bill({dun,trips:1})),[2300,5500,11000,17000,24000,30000])
+// はじめての旅に出るまでは軽い
+a.deepEqual([0,1,2,3].map(dun=>debt.bill({dun})),[1000,2800,5000,17000])
+a.equal(debt.init({trips:1,burn:{goal:5000}}).burn.goal,2300)
 // Identical random streams must give identical AT results under every setting.
 function run(level,upper){
  let seed=78

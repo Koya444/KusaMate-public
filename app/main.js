@@ -1,10 +1,10 @@
-const {app,BrowserWindow,Menu,Tray,ipcMain,screen}=require('electron')
+const {app,BrowserWindow,Menu,Tray,ipcMain,screen,clipboard}=require('electron')
 const {spawn}=require('node:child_process'),fs=require('node:fs'),path=require('node:path')
 const {fresh,play,finish,stock}=require('./model')
 const gear=require('./gear'),debt=require('./debt'),ton=require('./ton'),stickers=require('./stickers')
 const battle=require('./battle')
 const cycle=require('./cycle'),omen=require('./omen')
-const {randomInt}=require('node:crypto')
+const {randomInt}=require('node:crypto'),garden=require('./garden')
 const rules=require('./reels'),daily=require('./daily'),counter=require('./counter'),market=require('./market')
 let rustling=false,resting=null
 // 答えの直前。画面を止め、次のクリックで開く。judged：もう開いた回転
@@ -29,10 +29,23 @@ function resumeField(){
  pump()
 }
 function send(event='state',amount=0,extra){
- if(win&&!win.isDestroyed())win.webContents.send('data',{...s,daily:undefined,report:view==='counter'&&event!=='tap'?counter.report(s):undefined,fieldHand,omen:undefined,brew:s.brew?{step:s.brew.step,total:s.brew.total,grade:s.brew.grade}:null,hush:hush?.kind||'',rustle:rustling?(s.omen.strong?2:1):0,eventOpen:inEvent(),view,active,err,event,amount,started,shown:win.isVisible?.()!==false&&!win.isMinimized?.(),scene:null,stuck:null,warn:0,...extra})
+ if(win&&!win.isDestroyed())win.webContents.send('data',{...s,daily:undefined,garden:view==='garden'&&event!=='tap'?s.garden:undefined,blooms:s.garden?.total,bud:null,report:view==='counter'&&event!=='tap'?counter.report(s):undefined,fieldHand,omen:undefined,brew:s.brew?{step:s.brew.step,total:s.brew.total,grade:s.brew.grade}:null,hush:hush?.kind||'',rustle:rustling?(s.omen.strong?2:1):0,eventOpen:inEvent(),view,active,err,event,amount,started,shown:win.isVisible?.()!==false&&!win.isMinimized?.(),scene:null,stuck:null,warn:0,...extra})
 }
+// 画面の大きさ。中身の並びは変えず、窓と絵をいっしょに拡大する
+const scales={small:1,mid:1.25,large:1.5,huge:2}
+const scale=()=>scales[s.size]||1
 function dimensions(layout){
- return layout==='vertical'?{width:244,height:342}:{width:450,height:176}
+ const [w,h]=layout==='vertical'?[244,342]:[450,176],k=scale()
+ return {width:Math.round(w*k),height:Math.round(h*k)}
+}
+// 店や帳面。たてに長いので、画面に入りきる倍率までにする
+function page(){
+ const high=screen.getDisplayMatching(anchor).workArea.height,k=Math.max(1,Math.min(scale(),high/690))
+ return {k,size:{width:Math.round(450*k),height:Math.min(Math.round(690*k),high)}}
+}
+function frame(){
+ const p=view==='mini'?{k:scale(),size:dimensions(s.layout)}:page()
+ win.setBounds(fit(anchor,p.size));win.webContents.setZoomFactor(p.k)
 }
 function fit(base,size){
  const area=screen.getDisplayMatching(base).workArea
@@ -40,12 +53,12 @@ function fit(base,size){
  const y=Math.max(area.y,Math.min(base.y+base.height-size.height,area.y+area.height-size.height))
  return {x,y,...size}
 }
-function arrange(layout){
- if(layout===s.layout)return
+function arrange(layout,size=s.size){
+ if(layout===s.layout&&size===s.size)return
  const base=view==='mini'?win.getBounds():anchor
- s.layout=layout
+ s.layout=layout;s.size=size
  anchor=fit(base,dimensions(layout))
- if(view==='mini')win.setBounds(anchor)
+ frame()
  s.x=anchor.x;s.y=anchor.y
  save();send('layout');menu()
 }
@@ -54,12 +67,25 @@ function switchView(next,event='state'){
  if(next!==view){
   if(view==='mini')anchor=win.getBounds()
   view=next
-  const size=next==='mini'?dimensions(s.layout):{width:450,height:Math.min(690,screen.getDisplayMatching(anchor).workArea.height)}
-  win.setBounds(fit(anchor,size))
+  frame()
  }
  if(!win.isVisible())win.showInactive()
  send(event)
  if(next==='mini')pump()
+}
+// 花畑の写真。そのまま貼りつけられるようにして、ピクチャにも残す
+async function photo({x,y,width,height}){
+ let ok=false
+ try{
+  const k=page().k,shot=await win.webContents.capturePage({x:Math.round(x*k),y:Math.round(y*k),width:Math.round(width*k),height:Math.round(height*k)})
+  if(!shot.isEmpty()){
+   clipboard.writeImage(shot);ok=true
+   const to=path.join(app.getPath('pictures'),'草物語'),d=new Date(),two=n=>String(n).padStart(2,'0')
+   fs.mkdirSync(to,{recursive:true})
+   fs.writeFileSync(path.join(to,'花畑_'+d.getFullYear()+two(d.getMonth()+1)+two(d.getDate())+'_'+two(d.getHours())+two(d.getMinutes())+two(d.getSeconds())+'.png'),shot.toPNG())
+  }
+ }catch{}
+ send('photo',0,{photo:ok})
 }
 // 新しい荷。店を開いていなければ、バッグの印でそっと知らせる
 function restock(){
@@ -99,8 +125,9 @@ function settle(){
  }
  debt.tick(s)
  const stuck=stickers.commemorate(s)
+ const bud=garden.step(s,randomInt,debt.busy(s)||!!s.notice||!watching())
  const warn=!s.burn&&debt.left(s)===30&&s.grass<debt.bill(s)?debt.bill(s)-s.grass:0
- save();send('win',reward+s.converted,{stuck,warn})
+ save();send('win',reward+s.converted,{stuck,warn,bud})
  queue=setTimeout(resumeField,s.notice==='curtain'?900:rules.after(s,p))
 }
 function beginRustle(){
@@ -256,7 +283,7 @@ function action(a){
  }
  if(a==='freezeSound'){s.freezeSound=!s.freezeSound;save();menu();return}
  if(active&&s.pending?.mode==='freeze'&&Date.now()-started<rules.ice.unlock){
-  if(Number.isInteger(a)||a==='shop'||a==='album'||a==='counter'||a==='reelStop'||a?.type==='brake'||a?.type==='retreat')return
+  if(Number.isInteger(a)||a==='shop'||a==='album'||a==='counter'||a==='garden'||a?.type==='photo'||a==='reelStop'||a?.type==='brake'||a?.type==='retreat')return
  }
  if(a==='fieldMode'){
   if(view!=='mini'||!battle.active(s)||s.fight.id!==2||s.pending?.replaying||s.pending?.mode==='freeze')return
@@ -285,7 +312,8 @@ function action(a){
  }
  if(a==='aimToggle'){s.aim=s.aim===false;save();menu();return}
  if(a==='intro')return switchView('mini','intro')
- if(a==='shop'||a==='mini'||a==='album'||a==='counter')return switchView(a)
+ if(['shop','mini','album','counter','garden'].includes(a))return switchView(a)
+ if(a?.type==='photo'){photo(a);return}
  if(a==='burn'){
   const ok=debt.toggle(s)
   if(ok)save()
@@ -293,6 +321,7 @@ function action(a){
  }
  if(a?.type==='sound'){s.sound=a.value;save();send('sound');menu();return}
  if(['bgm','bgmScope','seScope'].includes(a?.type)){s[a.type]=a.value;save();send('bgm');menu();return}
+ if(a?.type==='size'){if(scales[a.value])arrange(s.layout,a.value);return}
  if(a==='standToggle'){s.stand=!s.stand;save();menu();return}
  if(a?.type==='stopAt'){s.stopAt=a.value;save();menu();return}
  if(a&&typeof a==='object')return transact(a)
@@ -315,6 +344,7 @@ function menu(){
  const line={type:'separator'},title=label=>({label,enabled:false})
  const volume=[['off','切'],['small','小'],['mid','中'],['large','大']]
  const items=[
+  {label:'花畑',click:()=>action('garden')},
   {label:'シール帳',click:()=>action('album')},
   {label:'くさの通帳と日記',click:()=>action('counter')},
   {label:'今日の設定示唆',submenu:daily.history(s).map(title)},
@@ -325,7 +355,8 @@ function menu(){
    check('フリーズ効果音',s.freezeSound,()=>action('freezeSound'))]},
   {label:'BGM',submenu:[title('音量'),...pick('bgm',s.bgm??'small',volume),line,
    title('流す場面'),...pick('bgmScope',s.bgmScope??'at',[['rush','豊穣ラッシュだけ'],['at','ATと豊穣ラッシュ'],['all','通常時も流す']])]},
-  {label:'設定',submenu:[check('縦並び',s.layout==='vertical',()=>arrange(s.layout==='vertical'?'horizontal':'vertical')),
+  {label:'設定',submenu:[{label:'画面の大きさ',submenu:pick('size',s.size??'small',[['small','小'],['mid','中'],['large','大'],['huge','特大']])},
+   check('縦並び',s.layout==='vertical',()=>arrange(s.layout==='vertical'?'horizontal':'vertical')),
    check('常に手前に表示',s.top,()=>action('top')),line,
    check('目押しチャンス',s.aim!==false,()=>action('aimToggle')),
    check('取り立てに足りないとき、３匹が最後の勝負に出る',s.stand,()=>action('standToggle')),line,
@@ -349,7 +380,7 @@ app.whenReady().then(async()=>{
  // 夜逃げのない版（v0.22まで）のセーブは、初回だけ控えを残してから引き継ぐ
  if(s.town===undefined&&!loadError&&fs.existsSync(file))try{fs.copyFileSync(file,path.join(dir,'progress-before-v0.23.json'),fs.constants.COPYFILE_EXCL)}catch{}
  s.trips??=0
- ton.init(debt.init(battle.init(gear.init(s))))
+ garden.init(ton.init(debt.init(battle.init(gear.init(s)))),randomInt)
  rules.restore(s.pending)
  let exchanged=0
  if(s.upper&&!loadError){
@@ -370,7 +401,7 @@ app.whenReady().then(async()=>{
  const size=dimensions(s.layout)
  const saved=Number.isFinite(s.x)&&Number.isFinite(s.y)
  const initial=fit(saved?{x:s.x,y:s.y,...size}:{x:a.x+a.width-size.width-10,y:a.y+a.height-size.height-10,...size},size)
- win=new BrowserWindow({...initial,icon:path.join(__dirname,'icon.ico'),transparent:true,frame:false,resizable:false,maximizable:false,show:false,skipTaskbar:true,alwaysOnTop:s.top,hasShadow:false,webPreferences:{preload:path.join(__dirname,'bridge.js'),backgroundThrottling:false}})
+ win=new BrowserWindow({...initial,icon:path.join(__dirname,'icon.ico'),transparent:true,frame:false,resizable:false,maximizable:false,show:false,skipTaskbar:true,alwaysOnTop:s.top,hasShadow:false,webPreferences:{zoomFactor:scale(),preload:path.join(__dirname,'bridge.js'),backgroundThrottling:false}})
  win.on('moved',()=>{if(view!=='mini')return;[s.x,s.y]=win.getPosition();save()})
  win.on('close',e=>{if(!quitting){e.preventDefault();if(view==='mini')win.hide();else switchView('mini')}})
  win.on('show',()=>{send();pump()});win.on('restore',()=>send())
